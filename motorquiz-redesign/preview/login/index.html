@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="" />
+    <title>MotorQuiz</title>
+
+    
+    <link rel="icon" type="image/png" href="/img/motorquiz/motorquiz-icon.png" />
+
+    
+    <link rel="stylesheet" href="/theme/css/bootstrap.min.css?v=1796886617" />
+    <link rel="stylesheet" href="/theme/fontello/css/quizy-flash.css" />
+    <link rel="stylesheet" href="/theme/css/style.css?v=1797497685" />
+    <link rel="stylesheet" href="/theme/css/app.css?v=1797499848" />
+    <script src="/theme/js/theme.js?v=1797499556"></script>
+    <link rel="stylesheet" href="/theme/css/search.css?v=1797497685" />
+    <link rel="stylesheet" href="/theme/css/profile.css?v=1797497685" />
+    <link rel="stylesheet" href="/theme/css/leaderboard.css?v=1797497685" />
+    <link rel="stylesheet" href="/theme/css/pages.css?v=1797497685" />
+    <link rel="stylesheet" href="/theme/css/guest.css?v=1797497685" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="/theme/lucky-draw/ld.css?v=1797499556" />
+    <link rel="stylesheet" href="/theme/css/game.css?v=1797502647" />
+    <link rel="stylesheet" href="/theme/css/motorquiz.css?v=1797499848" />
+          </head>
+
+  
+  <body class="" data-preview="login">
+    
+    
+    <div class="content-wrapper">
+      
+      
+      <div class="container box-wrapper">
+        <div class="text-center pt-5 pb-4 text-white mq-on-bg">
+    <img src="/img/motorquiz/motorquiz-logo.webp" class="img-fluid mb-2 login-logo" width="160" alt="MotorQuiz">
+    <p class="mb-0">Ready to test your knowledge?</p>
+</div>
+
+<div class="card-simple">
+    <h1 class="login-title">Enter your cellcard number</h1>
+    <form action="/login" class="form" method="post">
+        <input type="hidden" name="_token" value="" autocomplete="off">        <div class="mb-3">
+            <input type="tel" class="form-control form-control-lg shadow-sm " name="phone_number" placeholder="012 345 678" aria-label="Phone Number" id="phone_number" value="" autocomplete="tel">
+                    </div>
+
+        <button type="submit" class="btn btn-lg button-primary w-100">Log in</button>
+    </form>
+    <p class="login-esim">Need a cellcard phone number? Get eSIM</p>
+</div>
+      </div>
+
+      
+      
+          </div>
+
+    
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="/theme/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Every app-bar back button carries a server-computed href as a
+        // same-origin fallback (a fixed parent route, or SafePreviousUrl's
+        // one-hop "previous page"/home) -- but url()->previous() only ever
+        // tracks ONE hop, so a page whose back target is itself dynamic
+        // (e.g. quiz.check <-> search.index) recomputes a fresh "previous"
+        // on every load: back-and-forth clicks between two such pages
+        // ping-pong forever instead of retreating further. Real browser
+        // history doesn't have that problem, so it's preferred whenever
+        // there's history to go back to; the href stays as the fallback for
+        // a fresh tab/direct link (history.length === 1) or JS disabled.
+        document.addEventListener('click', function (e) {
+            var link = e.target.closest('.page-header-back[href]');
+            // data-fixed-back opts out: pages that redirect to themselves after a
+            // POST (e.g. language) stack duplicate history entries, so history.back()
+            // would land on the same page instead of the parent.
+            if (link && !link.hasAttribute('data-fixed-back') && window.history.length > 1) {
+                e.preventDefault();
+                window.history.back();
+            }
+        });
+    </script>
+<script src="/_preview/auth.js"></script>
+</body>
+</html>

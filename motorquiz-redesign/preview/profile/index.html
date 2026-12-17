@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MotorQuiz</title>
+<link rel="icon" type="image/png" href="/img/motorquiz/motorquiz-icon.png">
+<link rel="stylesheet" href="/theme/fontello/css/quizy-flash.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FEF2E8; --ink:#0C092A; --text:#212529; --muted:#6C6A7C; --line:#EFEFF2;
+    --navy1:#13234F; --navy2:#2A4590;
+    --o1:#FFB547; --o2:#FF9E18; --o-soft:#FFF1E2;
+    --green:#3CC46A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)}
+  body{font-family:"Noto Sans Khmer",Nunito,sans-serif;color:var(--ink);min-height:100vh;padding-bottom:110px}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:456px;margin:0 auto}
+
+  /* ===== Header ===== */
+  .header{background:#fff;border-radius:0 0 24px 24px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+  .header .wrap{height:70px;display:flex;align-items:center}
+  .header img{width:66px;height:44px;object-fit:contain;margin-left:4px}
+
+  /* ===== Generic card ===== */
+  .card{background:#fff;border-radius:24px;box-shadow:0 6px 18px rgba(12,9,42,.08);margin:24px 0 0;overflow:hidden}
+
+  /* ===== Profile card ===== */
+  .profile{display:flex;align-items:center;gap:16px;padding:16px}
+  .avatar{position:relative;width:64px;height:64px;flex:none;cursor:pointer}
+  .avatar img{width:64px;height:64px;border-radius:50%;display:block}
+  .avatar .cam{position:absolute;right:-6px;bottom:-4px;width:24px;height:24px;border-radius:50%;
+       background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .avatar input{display:none}
+  .profile .name{font-size:16px;font-weight:700;color:var(--text);line-height:1.4}
+  .profile .phone{font-size:14px;color:var(--text);margin-top:2px}
+
+  /* ===== Subscription card ===== */
+  .sub-head{position:relative;overflow:hidden;color:#fff;padding:18px 18px 16px;
+       background:linear-gradient(135deg,var(--navy1) 0%,var(--navy2) 100%)}
+  .sub-head::before,.sub-head::after{content:"";position:absolute;border-radius:50%;border:22px solid rgba(255,255,255,.06)}
+  .sub-head::before{width:150px;height:150px;right:-40px;top:-40px}
+  .sub-head::after{width:130px;height:130px;right:-20px;bottom:-70px}
+  .sub-head > *{position:relative;z-index:1}
+  .sub-top{display:flex;justify-content:space-between;align-items:center}
+  .sub-top .label{font-size:12px;font-weight:600;opacity:.95}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);
+       font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:#4ADE80}
+  .sub-bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px}
+  .plan{font-family:Nunito,"Noto Sans Khmer",sans-serif;font-size:22px;font-weight:700;line-height:1}
+  .price{text-align:right}
+  .price b{display:block;font-family:Nunito,sans-serif;font-size:26px;font-weight:800;line-height:1}
+  .price small{font-size:12px;opacity:.9}
+
+  .sub-body{padding:12px 18px 18px}
+  .info{display:flex;align-items:center;gap:10px;padding:10px 0}
+  .info + .info{border-top:1px solid var(--line)}
+  .info .ic{width:30px;height:30px;border-radius:8px;background:var(--o-soft);
+       display:flex;align-items:center;justify-content:center;flex:none}
+  .info .lbl{font-size:14px;color:#4B4A5A}
+  .info .val{margin-left:auto;font-family:Nunito,sans-serif;font-weight:800;font-size:15px;color:var(--ink)}
+  .plays{display:flex;gap:2px;height:10px;border-radius:6px;overflow:hidden;margin:4px 0 16px}
+  .plays span{flex:1}
+  .plays span:nth-child(1){background:#F8B36B}
+  .plays span:nth-child(2){background:#F7AA5D}
+  .plays span:nth-child(3){background:#F6A04F}
+  .plays span:nth-child(4){background:#F59642}
+  .plays span:nth-child(5){background:#F48C35}
+  .plays span:nth-child(6){background:#F2822A}
+  .plays span:nth-child(7){background:#F07A20}
+  .plays span.off{background:#FBE6D2}
+  .btn{display:block;width:100%;text-align:center;padding:12px;border:0;border-radius:800px;cursor:pointer;
+       background:linear-gradient(160deg,var(--o1),var(--o2));color:#fff;font:inherit;font-weight:700;font-size:16px;
+       box-shadow:0 3px 0 #D97A0B}
+
+  /* ===== Menu ===== */
+  .menu{list-style:none}
+  .menu li + li{border-top:1px solid var(--line)}
+  .menu a{display:flex;align-items:center;gap:16px;height:61px;padding:0 20px;font-size:15px;color:var(--ink)}
+  .menu .ico{width:22px;height:22px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--o2);font-size:20px;line-height:1}
+  .menu .ico[class*="qf-icon-"]::before{margin:0}
+  .info .ic .fa{color:#F08A24;font-size:15px}
+  .menu .right{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .chev{width:9px;height:14px;margin-left:10px;flex:none}
+  .flag{width:18px;height:18px;border-radius:50%;object-fit:cover}
+  .dot-theme{width:14px;height:14px;border-radius:50%;border:2px solid #F9C99A;background:#FFF3E6}
+  .switch{position:relative;width:44px;height:26px;display:inline-block}
+  .switch input{opacity:0;width:0;height:0}
+  .switch span{position:absolute;inset:0;border-radius:26px;background:#D5D5DB;transition:.2s;cursor:pointer}
+  .switch span::before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s}
+  .switch input:checked + span{background:var(--green)}
+  .switch input:checked + span::before{transform:translateX(18px)}
+
+  /* ===== Bottom nav ===== */
+  .nav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;
+       border-radius:24px 24px 0 0;box-shadow:0 -4px 20px rgba(12,9,42,.08);display:flex;padding:14px 0 12px}
+  .nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#8D8C98}
+  .nav a .ni{display:block;height:28px;font-size:24px;line-height:28px}
+  .nav a .ni::before{margin:0}
+  .nav a svg.ni{width:26px;height:26px;margin:1px 0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .nav a.active{color:var(--o2)}
+
+  /* ===== Bottom sheets ===== */
+  .overlay{position:fixed;inset:0;background:rgba(12,9,42,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+  .overlay.show{display:flex}
+  .sheet{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:24px 20px 28px;text-align:center}
+  .sheet h3{font-size:20px;margin-bottom:6px}
+  .sheet p{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .actions{display:flex;gap:10px}
+  .actions > *{flex:1}
+  .btn-ghost{width:100%;padding:12px;border-radius:800px;border:2px solid #EEE;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+  .themes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+  .theme{display:flex;align-items:center;gap:10px;border:2px solid #EEE;border-radius:14px;padding:10px 12px;background:#fff;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+  .theme i{width:22px;height:22px;border-radius:50%;flex:none}
+  .theme.sel{border-color:var(--o2);background:#FFF8F0}
+
+  @media (max-width:480px){ .wrap{padding:0 16px} }
+</style>
+</head>
+<body data-preview="profile">
+
+<!-- Header -->
+<header class="header">
+  <div class="wrap">
+    <a href="/"><img src="/img/motorquiz/motorquiz-logo.webp" alt="MotorQuiz"></a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Profile -->
+  <section class="card profile">
+    <form>
+      <label class="avatar" title="Edit profile photo">
+        <img src="/img/ava-default.svg" alt="Avatar">
+        <span class="cam">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF9E18" stroke-width="2.2"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        </span>
+        <input type="file" accept="image/*">
+      </label>
+    </form>
+    <div>
+      <div class="name" data-preview-name></div>
+      <div class="phone" data-preview-number></div>
+    </div>
+  </section>
+
+  <!-- Subscription -->
+  <section class="card" aria-label="My Subscription">
+    <div class="sub-head">
+      <div class="sub-top">
+        <span class="label">My Subscription</span>
+        <span class="badge">Active</span>
+      </div>
+      <div class="sub-bottom">
+        <div class="plan">Daily Plan</div>
+        <div class="price"><b>$0.20</b><small>per day</small></div>
+      </div>
+    </div>
+
+    <div class="sub-body">
+      <div class="info">
+        <span class="ic"><span class="fa fa-calendar"></span></span>
+        <span class="lbl">Valid until</span>
+        <span class="val" id="validUntil"></span>
+      </div>
+      <div class="info">
+        <span class="ic"><span class="fa fa-tachometer"></span></span>
+        <span class="lbl">Plays left</span>
+        <span class="val">7/10</span>
+      </div>
+      <div class="plays" aria-label="7/10">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span class="off"></span><span class="off"></span><span class="off"></span>
+      </div>
+      <a class="btn" href="/subscribe/">Buy More Plays</a>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="card">
+    <ul class="menu">
+      <li><a href="#" data-preview-missing>
+        <span class="ico qf-icon-game"></span>
+        History
+        <span class="right"><svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
+
+      <li><a href="#" data-preview-missing>
+        <span class="ico fa fa-language"></span>
+        Language
+        <span class="right"><img class="flag" src="/img/flags/flag-en.png" alt="">English<svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
+
+      <li><a href="#" onclick="openSheet('theme');return false">
+        <span class="ico fa fa-paint-brush"></span>
+        Theme
+        <span class="right"><span class="dot-theme"></span><span id="themeName">Sunset Glow</span><svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
+
+      <li><a href="#" onclick="return false">
+        <span class="ico fa fa-volume-up"></span>
+        Sound
+        <span class="right"><label class="switch" onclick="event.stopPropagation()"><input type="checkbox" checked aria-label="Sound"><span></span></label></span></a></li>
+
+      <li><a href="#" data-preview-missing>
+        <span class="ico qf-icon-attention"></span>
+        Terms and Conditions
+        <span class="right"><svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
+
+      <li><a href="#" data-preview-missing>
+        <span class="ico qf-icon-mail"></span>
+        Contact Us
+        <span class="right"><svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
+
+      <li><a href="#" onclick="openSheet('logout');return false">
+        <span class="ico qf-icon-out"></span>
+        Logout
+        <span class="right"><svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- Bottom navigation -->
+<nav class="nav">
+  <a href="/">
+    <span class="ni qf-icon-game"></span>Play</a>
+  <a href="/prize/">
+    <svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M12 8v13M12 8S10.6 3.4 7.9 3.7C5.9 4 6.2 7.5 9 8M12 8s1.4-4.6 4.1-4.3c2 .3 1.7 3.8-1.1 4.3"/></svg>Prize</a>
+  <a href="/shop/">
+    <span class="ni fa fa-shopping-bag"></span>Shop</a>
+  <a href="/profile/" class="active">
+    <span class="ni qf-icon-profile"></span>Account</a>
+</nav>
+
+<!-- Logout sheet -->
+<div class="overlay" id="logout" onclick="if(event.target===this)closeSheet('logout')">
+  <div class="sheet">
+    <h3>Log out?</h3>
+    <p>You will need to log in again to play MotorQuiz and collect Lucky Draw entries.</p>
+    <div class="actions">
+      <button type="button" class="btn-ghost" onclick="closeSheet('logout')">Cancel</button>
+      <button type="button" class="btn" onclick="MQPreview.logout()">Yes, Log out</button>
+    </div>
+  </div>
+</div>
+
+<!-- Theme sheet -->
+<div class="overlay" id="theme" onclick="if(event.target===this)closeSheet('theme')">
+  <div class="sheet">
+    <h3>Theme</h3>
+    <p>Pick a color for the app</p>
+    <div class="themes">
+      <button type="button" class="theme sel"><i style="background:linear-gradient(135deg,#FFB547,#FF9E18)"></i><span>Sunset Glow</span></button>
+      <button type="button" class="theme"><i style="background:linear-gradient(135deg,#5EE7DF,#1E88E5)"></i><span>Ocean Breeze</span></button>
+      <button type="button" class="theme"><i style="background:linear-gradient(135deg,#A18CD1,#6A3093)"></i><span>Twilight Sky</span></button>
+      <button type="button" class="theme"><i style="background:linear-gradient(135deg,#7BE495,#1B7F4B)"></i><span>Tropical Forest</span></button>
+      <button type="button" class="theme"><i style="background:linear-gradient(135deg,#FBC2EB,#E86A9E)"></i><span>Cherry Blossom</span></button>
+      <button type="button" class="theme"><i style="background:linear-gradient(135deg,#2A4590,#13234F)"></i><span>Midnight Sky</span></button>
+    </div>
+    <button type="button" class="btn" onclick="closeSheet('theme')">Done</button>
+  </div>
+</div>
+
+<script>
+  function openSheet(id){document.getElementById(id).classList.add('show')}
+  function closeSheet(id){document.getElementById(id).classList.remove('show')}
+  document.querySelectorAll('.theme').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.theme').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    document.getElementById('themeName').textContent=b.querySelector('span').textContent;
+  }));
+  // Preview only: the Daily Plan runs for one day from now; pages that need the real app say so.
+  (function(){
+    var d=new Date(Date.now()+864e5),p=function(n){return(n<10?'0':'')+n};
+    document.getElementById('validUntil').textContent=p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes());
+    document.querySelectorAll('[data-preview-missing]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();alert('Preview: this page is not in the preview yet.');});});
+  })();
+</script>
+<script src="/_preview/auth.js"></script>
+</body>
+</html>

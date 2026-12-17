@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="shYrWhovsCeIVoNVWPZcC0OlNIKRXtjC2M5QaanN" />
+    <title>MotorQuiz</title>
+
+    
+    <link rel="icon" type="image/png" href="/img/motorquiz/motorquiz-icon.png" />
+
+    
+    <link rel="stylesheet" href="/theme/css/bootstrap.min.css?v=1796886617" />
+    <link rel="stylesheet" href="/theme/fontello/css/quizy-flash.css" />
+    <link rel="stylesheet" href="/theme/css/style.css?v=1797497685" />
+    <link rel="stylesheet" href="/theme/css/app.css?v=1797499848" />
+    <script src="/theme/js/theme.js?v=1797499556"></script>
+    <link rel="stylesheet" href="/theme/css/search.css?v=1797497685" />
+    <link rel="stylesheet" href="/theme/css/profile.css?v=1797497685" />
+    <link rel="stylesheet" href="/theme/css/leaderboard.css?v=1797497685" />
+    <link rel="stylesheet" href="/theme/css/pages.css?v=1797497685" />
+    <link rel="stylesheet" href="/theme/css/guest.css?v=1797497685" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="/theme/lucky-draw/ld.css?v=1797499556" />
+    <link rel="stylesheet" href="/theme/css/game.css?v=1797502647" />
+    <link rel="stylesheet" href="/theme/css/motorquiz.css?v=1797499848" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Poppins:ital,wght@0,500;0,700;0,800;1,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/theme/css/motorquiz-home.css" />
+          </head>
+
+  
+  <body class="mq-home" data-preview="home">
+    
+        <div class="splash" id="splash" aria-hidden="true">
+        <span class="splash-glow"></span>
+        <span class="splash-rays" aria-hidden="true"></span>
+        <span class="splash-ring" aria-hidden="true"></span>
+        <span class="splash-stage"><img class="splash-logo mq-logo-img mq-splash-logo" src="/img/motorquiz/motorquiz-logo.webp" alt="MotorQuiz"></span>
+        <span class="splash-bar"><i></i></span>
+    </div>
+    <script>
+        // Splash on every fresh open or refresh; skipped only when coming back from another page of the app
+        (function () {
+            var nav = performance.getEntriesByType('navigation')[0];
+            if (document.referrer.indexOf(location.origin) === 0 && !(nav && nav.type === 'reload')) document.getElementById('splash').remove();
+        })();
+    </script>
+
+    <div class="content-wrapper">
+      
+      
+      <div class="container box-wrapper">
+            <div class="mq-home-top">
+<div class="header mq-header-white">
+    <div class="row align-items-center">
+        <div class="col-6 text-start">
+            <div class="logo">
+                <a href="/">
+                    <img class="mq-logo-img" src="/img/motorquiz/motorquiz-logo.webp" alt="MotorQuiz">
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+    <div class="home-profile">
+                
+        <a href="/login" class="home-guest-link d-flex align-items-center text-reset text-decoration-none">
+            <div class="avatar guest-avatar"><span class="qf-icon-profile"></span></div>
+            <div class="flex-grow-1 ms-2 min-w-0">
+                <div class="home-profile-name">Hi, Guest!</div>
+                <div class="home-profile-status">Login to play &amp; win a motorbike</div>
+            </div>
+        </a>
+            </div>
+    </div>
+
+    <div class="comp-card mq-hero" id="quickPlay">
+    <span class="comp-shell" aria-hidden="true"></span>
+    <span class="comp-title mq-headline">
+        <span class="mq-hl-1">Play Quiz &amp;</span>
+        <span class="mq-hl-2"><span>Win 1 Motorbike</span></span>
+        <span class="mq-hl-3">Every Week!</span>
+        <span class="mq-hl-burst" aria-hidden="true"><i></i><i></i><i></i></span>
+    </span>
+    <span class="mq-banner mq-prize-stage">
+        <span class="mq-prize-stage-halo" aria-hidden="true"></span>
+        <span class="mq-prize-stage-bike">
+            <img src="/img/motorquiz/home-motorbike.webp" alt="Motorbike" width="1100" height="553">
+            <span class="mq-prize-stage-glint" aria-hidden="true"></span>
+            <span class="mq-sparkle s1" aria-hidden="true"></span><span class="mq-sparkle s2" aria-hidden="true"></span><span class="mq-sparkle s3" aria-hidden="true"></span><span class="mq-sparkle s4" aria-hidden="true"></span><span class="mq-sparkle s5" aria-hidden="true"></span>
+        </span>
+    </span>
+        <section class="mq-home-lb">
+        <div class="mq-home-lb-head">
+            <span class="mq-home-lb-ico" aria-hidden="true"><svg class="mq-laurel" viewBox="0 0 24 44"><path d="M17 42C7 36 3 22 9 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><path d="M15 38c-5 1-8-1-9-4 4-1 7 1 9 4z"/><path d="M10 31c-5 0-7-3-7-6 4 0 6 2 7 6z"/><path d="M7.5 23c-4-1-6-4-5-7 3 1 5 4 5 7z"/><path d="M7.5 15c-3-2-4-5-2-8 2 2 3 5 2 8z"/><path d="M12 35c1-4 4-6 7-6 0 3-3 6-7 6z"/><path d="M9 27c0-4 2-6 5-7 1 3-1 6-5 7z"/><path d="M8 19c-1-4 1-6 4-8 1 3 0 6-4 8z"/></g></svg><svg class="mq-trophy" viewBox="0 0 32 32"><defs><linearGradient id="mqTrophyGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#E39A1C"/></linearGradient></defs><path d="M8 6H4.5v2.5A5 5 0 0 0 10 13.4M24 6h3.5v2.5a5 5 0 0 1-5.5 4.9" fill="none" stroke="#E3A02A" stroke-width="2.2" stroke-linecap="round"/><path d="M8 3h16v8a8 8 0 0 1-16 0z" fill="url(#mqTrophyGold)"/><path d="M16 5.5l1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z" fill="#fff" opacity=".85"/><rect x="14.3" y="18" width="3.4" height="4.5" fill="#E3A02A"/><rect x="9.5" y="22.5" width="13" height="5.5" rx="1.6" fill="#C98516"/></svg></span>
+            <b>Weekly Leaderboard</b>
+            <a href="/leaderboard">View Full Leaderboard <span aria-hidden="true">&rarr;</span></a>
+        </div>
+            <ol class="mq-home-lb-rows">
+                    <li class="r1">
+                        <span class="mq-medal"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(1 3) scale(.8)"><path d="M17 42C7 36 3 22 9 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><path d="M15 38c-5 1-8-1-9-4 4-1 7 1 9 4z"/><path d="M10 31c-5 0-7-3-7-6 4 0 6 2 7 6z"/><path d="M7.5 23c-4-1-6-4-5-7 3 1 5 4 5 7z"/><path d="M7.5 15c-3-2-4-5-2-8 2 2 3 5 2 8z"/><path d="M12 35c1-4 4-6 7-6 0 3-3 6-7 6z"/><path d="M9 27c0-4 2-6 5-7 1 3-1 6-5 7z"/><path d="M8 19c-1-4 1-6 4-8 1 3 0 6-4 8z"/></g></g><g transform="translate(39 3) scale(-.8 .8)"><path d="M17 42C7 36 3 22 9 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><path d="M15 38c-5 1-8-1-9-4 4-1 7 1 9 4z"/><path d="M10 31c-5 0-7-3-7-6 4 0 6 2 7 6z"/><path d="M7.5 23c-4-1-6-4-5-7 3 1 5 4 5 7z"/><path d="M7.5 15c-3-2-4-5-2-8 2 2 3 5 2 8z"/><path d="M12 35c1-4 4-6 7-6 0 3-3 6-7 6z"/><path d="M9 27c0-4 2-6 5-7 1 3-1 6-5 7z"/><path d="M8 19c-1-4 1-6 4-8 1 3 0 6-4 8z"/></g></g></svg><b>1</b></span>
+                        <span class="mq-home-lb-ava"><span class="qf-icon-profile"></span></span>
+                        <span class="mq-home-lb-name">Player_001</span>
+                        <span class="mq-home-lb-pts">2,860</span>
+                    </li>
+                    <li class="r2">
+                        <span class="mq-medal"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(1 3) scale(.8)"><path d="M17 42C7 36 3 22 9 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><path d="M15 38c-5 1-8-1-9-4 4-1 7 1 9 4z"/><path d="M10 31c-5 0-7-3-7-6 4 0 6 2 7 6z"/><path d="M7.5 23c-4-1-6-4-5-7 3 1 5 4 5 7z"/><path d="M7.5 15c-3-2-4-5-2-8 2 2 3 5 2 8z"/><path d="M12 35c1-4 4-6 7-6 0 3-3 6-7 6z"/><path d="M9 27c0-4 2-6 5-7 1 3-1 6-5 7z"/><path d="M8 19c-1-4 1-6 4-8 1 3 0 6-4 8z"/></g></g><g transform="translate(39 3) scale(-.8 .8)"><path d="M17 42C7 36 3 22 9 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><path d="M15 38c-5 1-8-1-9-4 4-1 7 1 9 4z"/><path d="M10 31c-5 0-7-3-7-6 4 0 6 2 7 6z"/><path d="M7.5 23c-4-1-6-4-5-7 3 1 5 4 5 7z"/><path d="M7.5 15c-3-2-4-5-2-8 2 2 3 5 2 8z"/><path d="M12 35c1-4 4-6 7-6 0 3-3 6-7 6z"/><path d="M9 27c0-4 2-6 5-7 1 3-1 6-5 7z"/><path d="M8 19c-1-4 1-6 4-8 1 3 0 6-4 8z"/></g></g></svg><b>2</b></span>
+                        <span class="mq-home-lb-ava"><span class="qf-icon-profile"></span></span>
+                        <span class="mq-home-lb-name">Player_002</span>
+                        <span class="mq-home-lb-pts">2,540</span>
+                    </li>
+                    <li class="r3">
+                        <span class="mq-medal"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(1 3) scale(.8)"><path d="M17 42C7 36 3 22 9 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><path d="M15 38c-5 1-8-1-9-4 4-1 7 1 9 4z"/><path d="M10 31c-5 0-7-3-7-6 4 0 6 2 7 6z"/><path d="M7.5 23c-4-1-6-4-5-7 3 1 5 4 5 7z"/><path d="M7.5 15c-3-2-4-5-2-8 2 2 3 5 2 8z"/><path d="M12 35c1-4 4-6 7-6 0 3-3 6-7 6z"/><path d="M9 27c0-4 2-6 5-7 1 3-1 6-5 7z"/><path d="M8 19c-1-4 1-6 4-8 1 3 0 6-4 8z"/></g></g><g transform="translate(39 3) scale(-.8 .8)"><path d="M17 42C7 36 3 22 9 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><path d="M15 38c-5 1-8-1-9-4 4-1 7 1 9 4z"/><path d="M10 31c-5 0-7-3-7-6 4 0 6 2 7 6z"/><path d="M7.5 23c-4-1-6-4-5-7 3 1 5 4 5 7z"/><path d="M7.5 15c-3-2-4-5-2-8 2 2 3 5 2 8z"/><path d="M12 35c1-4 4-6 7-6 0 3-3 6-7 6z"/><path d="M9 27c0-4 2-6 5-7 1 3-1 6-5 7z"/><path d="M8 19c-1-4 1-6 4-8 1 3 0 6-4 8z"/></g></g></svg><b>3</b></span>
+                        <span class="mq-home-lb-ava"><span class="qf-icon-profile"></span></span>
+                        <span class="mq-home-lb-name">Player_003</span>
+                        <span class="mq-home-lb-pts">2,320</span>
+                    </li>
+            </ol>
+    </section>
+        <a href="/login" class="comp-btn"><span class="fa fa-play"></span> <span id="compBtn">Play Now</span></a>
+</div>
+
+<script>
+    // Play Now card: gentle tilt with the pointer, tap ripple.
+    // Null-safe for every variant (member form, Subscribe link, login link).
+    (function () {
+        var card = document.getElementById('quickPlay');
+        if (!card) return;
+        var btn = card.querySelector('.comp-btn');
+        // A double tap on Play Now must not start two runs: the first submit goes through, further ones are dropped.
+        if (card.tagName === 'FORM') {
+            card.addEventListener('submit', function (e) {
+                if (card.getAttribute('data-submitted') === '1') { e.preventDefault(); return; }
+                card.setAttribute('data-submitted', '1');
+            });
+            // Coming back through Back/forward cache: the page is usable again.
+            window.addEventListener('pageshow', function (e) {
+                if (e.persisted) { location.reload(); }
+            });
+        }
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        function follow(e) {
+            var r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+            card.style.setProperty('--px', x.toFixed(3));
+            card.style.setProperty('--py', y.toFixed(3));
+            card.classList.add('is-live');
+        }
+        function rest() {
+            card.classList.remove('is-live');
+            card.style.removeProperty('--px'); card.style.removeProperty('--py');
+        }
+        card.addEventListener('pointermove', follow);
+        card.addEventListener('pointerdown', follow);
+        card.addEventListener('pointerleave', rest);
+        card.addEventListener('pointercancel', rest);
+        if (btn) {
+            btn.addEventListener('pointerdown', function (e) {
+                var r = btn.getBoundingClientRect(), w = document.createElement('i');
+                w.className = 'comp-ripple';
+                w.style.left = (e.clientX - r.left) + 'px'; w.style.top = (e.clientY - r.top) + 'px';
+                btn.appendChild(w);
+                setTimeout(function () { w.remove(); }, 600);
+            });
+        }
+    })();
+</script>
+
+    
+      </div>
+
+      
+      
+              <div class="bottom-spacer" style="height: 65px;"></div>
+        <div class="bottom-nav">
+    <div class="bottom-nav-bg row gx-0 box-wrapper mx-auto container-fluid">
+                    <div class="col  active ">
+                <div class="nav-box">
+                    <a href="/" class="nav-box-ico">
+                                                    <span class="qf-icon-game"></span>
+                                                <span class="nav-label">Play</span>
+                    </a>
+                </div>
+            </div>
+                    <div class="col ">
+                <div class="nav-box">
+                    <a href="/prize" class="nav-box-ico">
+                                                    <svg class="ld-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7M12 8v13M12 8S10.6 3.4 7.9 3.7C5.9 4 6.2 7.5 9 8M12 8s1.4-4.6 4.1-4.3c2 .3 1.7 3.8-1.1 4.3"/></svg>
+                                                <span class="nav-label">Prize</span>
+                    </a>
+                </div>
+            </div>
+                    <div class="col ">
+                <div class="nav-box">
+                    <a href="/shop" class="nav-box-ico">
+                                                    <span class="fa fa-shopping-bag"></span>
+                                                <span class="nav-label">Shop</span>
+                    </a>
+                </div>
+            </div>
+                    <div class="col ">
+                <div class="nav-box">
+                    <a href="/profile" class="nav-box-ico">
+                                                    <span class="qf-icon-profile"></span>
+                                                <span class="nav-label">Account</span>
+                    </a>
+                </div>
+            </div>
+            </div>
+</div>
+          </div>
+
+    
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="/theme/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Every app-bar back button carries a server-computed href as a
+        // same-origin fallback (a fixed parent route, or SafePreviousUrl's
+        // one-hop "previous page"/home) -- but url()->previous() only ever
+        // tracks ONE hop, so a page whose back target is itself dynamic
+        // (e.g. quiz.check <-> search.index) recomputes a fresh "previous"
+        // on every load: back-and-forth clicks between two such pages
+        // ping-pong forever instead of retreating further. Real browser
+        // history doesn't have that problem, so it's preferred whenever
+        // there's history to go back to; the href stays as the fallback for
+        // a fresh tab/direct link (history.length === 1) or JS disabled.
+        document.addEventListener('click', function (e) {
+            var link = e.target.closest('.page-header-back[href]');
+            // data-fixed-back opts out: pages that redirect to themselves after a
+            // POST (e.g. language) stack duplicate history entries, so history.back()
+            // would land on the same page instead of the parent.
+            if (link && !link.hasAttribute('data-fixed-back') && window.history.length > 1) {
+                e.preventDefault();
+                window.history.back();
+            }
+        });
+    </script>
+    
+
+
+<script>
+    // Splash: it fades out after a moment and Home shows.
+    (function () {
+        var splash = document.getElementById('splash');
+        if (!splash) return;
+        setTimeout(function () {
+            splash.classList.add('out');
+            setTimeout(function () { splash.remove(); }, 350);
+        }, 3000);   // logo spins, rushes forward, then settles in slow motion
+    })();
+</script>
+  <script src="/_preview/auth.js"></script>
+</body>
+</html>

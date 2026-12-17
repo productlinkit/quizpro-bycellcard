@@ -1,0 +1,22 @@
+/* Profile page: edit shortcut on photo/name, subscription row, aligned menu icons */
+.min-w-0{min-width:0}
+.profile-avatar{position:relative;width:64px;height:64px}
+.profile-avatar img{object-fit:cover}
+.profile-avatar-edit{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background-color:#FF9E18;color:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
+.profile-sub-badge{flex-shrink:0;align-self:flex-start;margin-top:0.25rem}
+.profile-sub{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(150,150,150,0.25)}
+.profile-sub-text{font-size:0.8125rem;color:#969696}
+.profile-unsub{flex-shrink:0;background:none;border:1px solid rgba(150,150,150,0.5);color:#969696;border-radius:50rem;padding:6px 14px;font-size:0.875rem;font-weight:bold}
+.profile-unsub:hover,.profile-unsub:focus{border-color:#dc3545;color:#dc3545}
+.profile-unsub.is-subscribe{background-color:#47c475;border-color:#47c475;color:#fff}
+.unsub-modal{padding:24px;border-radius:24px;text-align:center}
+.unsub-modal-text{color:#969696;margin-bottom:24px}
+/* menu icons: same box, same size, centered */
+.menu-list-ico{width:28px;height:28px;margin-right:12px;font-size:1.125rem;flex-shrink:0}
+.menu-list-ico::before{margin:0 !important;width:auto !important}
+.menu-list a{align-items:center}
+.menu-list-ico.fa{display:flex;line-height:1;font-size:1.25rem}
+.profile-avatar .profile-avatar-edit{display:flex}
+/* The "Profile updated" confirmation toast is styled once, in app.css. */
+/* Account page menu: orange icons (business feedback), only on that menu */
+.mq-acct-menu .menu-list-ico{color:var(--mq-orange)}

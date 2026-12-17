@@ -1,0 +1,281 @@
+--- a/lang/en/portal.php
++++ b/lang/en/portal.php
+@@ -72,6 +72,11 @@
+         'play_now' => 'Play Now',
+         'quick_none' => 'No quizzes are available in your language yet',
+         'win_every_week' => 'Win 1 Motorbike every week',
++        // The three lines of the Home headline (redesign): "Play Quiz & / Win 1 Motorbike / Every Week!".
++        'hero_play_quiz' => 'Play Quiz &',
++        'hero_win_motorbike' => 'Win 1 Motorbike',
++        'hero_every_week' => 'Every Week!',
++        'view_full_leaderboard' => 'View Full Leaderboard',
+         'lb_prize_strip' => 'Weekly Leaderboard Prize',
+         'my_tickets' => 'My tickets',
+         'tickets_hint' => 'Collect tickets, win prizes',
+--- a/lang/km/portal.php
++++ b/lang/km/portal.php
+@@ -58,6 +58,10 @@
+         'play_now' => 'លេងឥឡូវ',
+         'quick_none' => 'មិនទាន់មានកម្រងសំណួរជាភាសារបស់អ្នកទេ',
+         'win_every_week' => 'ឈ្នះម៉ូតូ 1 គ្រឿង រៀងរាល់សប្តាហ៍',
++        'hero_play_quiz' => 'លេងកម្រងសំណួរ',
++        'hero_win_motorbike' => 'ឈ្នះម៉ូតូ 1 គ្រឿង',
++        'hero_every_week' => 'រៀងរាល់សប្តាហ៍!',
++        'view_full_leaderboard' => 'មើលតារាងពិន្ទុទាំងមូល',
+         'lb_prize_strip' => 'រង្វាន់តារាងពិន្ទុប្រចាំសប្តាហ៍',
+         'my_tickets' => 'សំបុត្ររបស់ខ្ញុំ',
+         'tickets_hint' => 'ប្រមូលសំបុត្រ ឈ្នះរង្វាន់',
+--- a/public/theme/css/motorquiz-home.css
++++ b/public/theme/css/motorquiz-home.css
+@@ -0,0 +1,138 @@
++/* MotorQuiz Home redesign: soft peach background, three-line headline, motorbike on a podium with a glint,
++   the weekly top 3 and a pulsing Play Now button with a shining stroke. Loaded on Home only and
++   scoped to body.mq-home, so no other page changes. */
++@property --mq-ring{syntax:'<angle>';initial-value:0deg;inherits:false}
++.mq-home{--mq-h-ink:#141A3A;--mq-h-text:#1C1F33;--mq-h-orange:#FF7A1E;--mq-h-orange-deep:#F2551A;--mq-h-font:"Poppins","Nunito",sans-serif;--mq-h-ui:"Inter","Nunito",sans-serif}
++html[lang="km"] body.mq-home{--mq-h-font:"Poppins","Noto Sans Khmer","Nunito",sans-serif;--mq-h-ui:"Inter","Noto Sans Khmer","Nunito",sans-serif}
++
++/* page background: the artwork (portrait on phones, landscape on wide screens), fixed behind the content whatever theme is chosen */
++html body.mq-home{background:#FBF6F3}
++html body.mq-home::before{content:'';position:fixed;inset:0;height:auto;z-index:0;background:url(../../img/motorquiz/home-bg.webp) center top/cover no-repeat}
++@media (min-aspect-ratio:1/1){html body.mq-home::before{background-image:url(../../img/motorquiz/home-bg-wide.webp);background-position:center}}
++
++/* header: the logo straight on the background (no white strip) */
++/* roomier page: 20px side gutters (instead of 12px) */
++.mq-home .content-wrapper>.container.box-wrapper{padding-left:20px;padding-right:20px}
++/* Home fits one screen (no scroll): the column is the viewport minus the fixed bottom nav (about 76px tall),
++   and the prize art is the flexible part, so the Play Now button always shows. Very short screens drop a few
++   extras (see the max-height query at the end); below 460px tall the page scrolls instead. */
++.mq-home .content-wrapper>.container.box-wrapper{display:flex;flex-direction:column;height:calc(100vh - 76px);height:calc(100dvh - 76px);min-height:460px}
++/* top row: the logo (smaller) beside a compact profile card */
++.mq-home-top{flex:none;display:flex;align-items:center;gap:12px;padding:12px 0 6px}
++.mq-home .header.mq-header-white{flex:none;margin:0;padding:0}
++.mq-home .header.mq-header-white .row{flex-wrap:nowrap;margin:0}
++.mq-home .header.mq-header-white .col-6{width:auto;padding:0}
++.mq-home .header.mq-header-white::before{display:none}
++.mq-home .logo{height:42px}
++
++/* guest / member card: frosted white */
++.mq-home .home-profile{flex:1;min-width:0;margin:0;padding:8px 12px 8px 8px;border-radius:18px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 12px 24px -16px rgba(150,80,30,.45),inset 0 0 0 1px #fff}
++.mq-home .home-profile .avatar{width:40px;height:40px}
++.mq-home .guest-avatar{background:#FFEFE3;color:var(--mq-h-orange);font-size:1.25rem}
++.mq-home .home-profile-name{font-family:var(--mq-h-ui);font-weight:700;font-size:1rem;line-height:1.2;color:var(--mq-h-ink)}
++.mq-home .home-profile-status{font-family:var(--mq-h-ui);font-weight:500;font-size:.75rem;line-height:1.25;color:var(--mq-h-text);margin-top:1px}
++/* a thin divider between the avatar and the text */
++.mq-home .home-guest-link .ms-2{margin-left:10px!important;padding-left:10px;border-left:1.5px solid #EDE6E0}
++
++/* the Play Now card has no white shell and no tilt here: it sits on the background */
++.mq-home .comp-card.mq-hero{flex:1 1 auto;min-height:0;margin:0;padding:0 0 clamp(10px,2dvh,22px);transform:none}
++.mq-home .comp-shell{display:none}
++
++/* headline: "Play Quiz & / Win 1 Motorbike / Every Week!" */
++.mq-headline{flex:none;display:flex;flex-direction:column;align-items:center;margin:clamp(2px,1dvh,10px) 0 0;font-family:var(--mq-h-font);font-style:italic;font-weight:800;line-height:1.08;letter-spacing:-.01em;color:var(--mq-h-ink);transform:rotate(-3deg);translate:none}
++.mq-hl-1,.mq-hl-3{font-size:clamp(1.25rem,min(7.6vw,4.1dvh),2.125rem)}
++.mq-hl-1{margin-left:8%}
++.mq-hl-2{position:relative;margin:2px 0 4px;padding:3px 20px 6px;font-size:clamp(1.4rem,min(8.6vw,4.6dvh),2.4rem);color:#fff;background:linear-gradient(90deg,var(--mq-h-orange-deep),#FF8E2B 60%,var(--mq-h-orange));border-radius:12px;transform:skewX(-10deg);box-shadow:0 10px 18px -10px rgba(220,80,10,.8),inset 0 2px 0 rgba(255,255,255,.3);overflow:hidden}
++.mq-hl-2>span{display:inline-block;transform:skewX(10deg);text-shadow:0 2px 0 rgba(150,40,0,.3)}
++.mq-hl-2::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:28%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:mqHlShine 4s 1s ease-in-out infinite}
++.mq-hl-3{margin-left:-4%}
++.mq-hl-burst{position:absolute;top:-4px;right:-6%;width:34px;height:30px}
++.mq-hl-burst i{position:absolute;left:12px;bottom:2px;width:4px;height:14px;border-radius:4px;background:var(--mq-h-orange);transform-origin:50% 100%;animation:mqBurst 2.4s ease-in-out infinite}
++.mq-hl-burst i:nth-child(1){transform:rotate(-38deg) translateY(-6px)}
++.mq-hl-burst i:nth-child(2){transform:rotate(8deg) translateY(-8px);height:17px}
++.mq-hl-burst i:nth-child(3){transform:rotate(55deg) translateY(-6px)}
++
++/* prize art: a glowing halo behind the motorbike, a moving glint over it and twinkling sparkles */
++.mq-home .mq-banner.mq-prize-stage{flex:1 1 0;min-height:150px;display:flex;align-items:center;justify-content:center;width:100%;margin:clamp(4px,1dvh,14px) 0 0;border-radius:0;overflow:visible;box-shadow:none;transform:none}
++.mq-prize-stage-halo{position:absolute;z-index:0;left:50%;top:-6%;height:110%;aspect-ratio:1;max-width:64%;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 50% 58%,#FFF8D9 0,#FFE3A0 30%,#FFC774 55%,rgba(255,190,100,.4) 68%,rgba(255,190,100,0) 72%);box-shadow:0 0 50px 10px rgba(255,236,200,.75);animation:mqHalo 3.6s ease-in-out infinite alternate}
++.mq-prize-stage-bike{position:relative;z-index:1;display:block;height:100%;max-width:100%;aspect-ratio:1100/553;animation:mqFloat 3.6s ease-in-out infinite}
++.mq-home .mq-prize-stage-bike img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(170,70,0,.28))}
++.mq-prize-stage-glint{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:150% 0;-webkit-mask:url(../../img/motorquiz/home-motorbike.webp) center/100% 100% no-repeat;mask:url(../../img/motorquiz/home-motorbike.webp) center/100% 100% no-repeat;animation:mqGlint 3.2s .6s ease-in-out infinite}
++.mq-sparkle{position:absolute;z-index:2;width:18px;height:18px;margin:-9px 0 0 -9px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #FFD36B);opacity:0;animation:mqTwinkle 2.6s ease-in-out infinite}
++.mq-sparkle.s1{left:61%;top:21%;animation-delay:.2s}
++.mq-sparkle.s2{left:83%;top:30%;width:14px;height:14px;animation-delay:1.1s}
++.mq-sparkle.s3{left:15%;top:38%;width:14px;height:14px;animation-delay:1.7s}
++.mq-sparkle.s4{left:47%;top:90%;animation-delay:.7s}
++.mq-sparkle.s5{left:44%;top:7%;width:12px;height:12px;animation-delay:2.1s}
++
++/* weekly top 3: white card, gold row for the leader, laurel medals */
++.mq-home-lb{position:relative;z-index:2;width:100%;flex:none;margin:clamp(4px,1dvh,12px) 0 clamp(10px,2dvh,22px);padding:clamp(10px,1.6dvh,16px) 12px clamp(8px,1.4dvh,12px);text-align:left;background:rgba(255,255,255,.94);border-radius:24px;box-shadow:0 18px 32px -20px rgba(150,80,30,.45),inset 0 0 0 1px #fff}
++.mq-home-lb-head{display:flex;align-items:center;gap:5px;margin:0 0 clamp(6px,1.2dvh,14px)}
++.mq-home-lb-ico{display:inline-flex;align-items:center;flex-shrink:0;color:#E3A02A}
++/* the 20px gutters leave no room for the small laurel next to the trophy */
++.mq-home-lb-ico .mq-laurel{display:none}
++.mq-trophy{width:26px;height:26px}
++.mq-home-lb-head b{flex:1;min-width:0;font-family:var(--mq-h-ui);font-weight:700;font-size:.9375rem;letter-spacing:-.015em;line-height:1.2;color:var(--mq-h-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.mq-home-lb-head a{flex-shrink:0;font-family:var(--mq-h-ui);font-weight:600;font-size:.6875rem;color:var(--mq-h-orange-deep);text-decoration:underline;text-underline-offset:3px}
++.mq-home-lb-rows{list-style:none;margin:0;padding:0;display:grid;gap:clamp(5px,1dvh,10px)}
++.mq-home-lb-rows li{display:flex;align-items:center;gap:12px;padding:clamp(2px,.6dvh,7px) 12px clamp(2px,.6dvh,7px) 8px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px #EFEDF0}
++.mq-home-lb-rows li.r1{background:linear-gradient(90deg,#FFF1CF,#FFF8E9);box-shadow:inset 0 0 0 1px #FBE6B3}
++.mq-medal{position:relative;flex-shrink:0;width:clamp(32px,4.6dvh,40px);height:clamp(32px,4.6dvh,40px);display:inline-flex;align-items:center;justify-content:center;color:#E3A02A}
++.mq-medal svg{position:absolute;inset:0;width:100%;height:100%}
++.mq-medal b{position:relative;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mq-h-ui);font-weight:800;font-size:.875rem;color:#3A2A00;background:radial-gradient(circle at 35% 30%,#FFF4C2,#F7C948 60%,#E0A21A);box-shadow:0 2px 4px -1px rgba(160,100,0,.5)}
++.r2 .mq-medal{color:#A6AEBB}
++.r2 .mq-medal b{color:#2E3440;background:radial-gradient(circle at 35% 30%,#fff,#DDE1E7 60%,#AEB5C1);box-shadow:0 2px 4px -1px rgba(80,90,110,.45)}
++.r3 .mq-medal{color:#D98A4E}
++.r3 .mq-medal b{color:#4A2205;background:radial-gradient(circle at 35% 30%,#FFE6CF,#F2A66B 60%,#C96F33);box-shadow:0 2px 4px -1px rgba(150,70,20,.45)}
++.mq-home-lb-ava{flex-shrink:0;width:clamp(28px,4dvh,34px);height:clamp(28px,4dvh,34px);border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:#E4E5EA;color:#fff;font-size:1.0625rem}
++.mq-home-lb-ava img{width:100%;height:100%;object-fit:cover}
++.mq-home-lb-ava .qf-icon-profile::before{margin:0}
++.mq-home-lb-name{flex:1;min-width:0;font-family:var(--mq-h-ui);font-weight:600;font-size:1rem;color:var(--mq-h-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.mq-home-lb-rows li.is-me .mq-home-lb-name{color:var(--mq-h-orange-deep)}
++.mq-home-lb-pts{flex-shrink:0;min-width:68px;text-align:center;padding:4px 12px;border-radius:50rem;font-family:var(--mq-h-ui);font-weight:700;font-size:.9375rem;color:var(--mq-h-text);background:#EEEEF1}
++.mq-home-lb-rows li.r1 .mq-home-lb-pts{background:linear-gradient(180deg,#FFE9A8,#FFD970)}
++.mq-home-lb-empty{margin:6px 0 4px;text-align:center;font-family:var(--mq-h-ui);font-size:.875rem;color:var(--mq-muted)}
++
++/* Play Now: breathing scale, a light running around its stroke, and the existing sweep shine */
++.mq-home .comp-btn{font-family:var(--mq-h-font);flex:none;font-weight:700;font-size:clamp(1.375rem,3.3dvh,1.75rem);line-height:1.2;gap:14px;padding:clamp(.55rem,1.4dvh,.8rem) 1.5rem;background:linear-gradient(180deg,#FFA040 0%,var(--mq-h-orange) 55%,var(--mq-h-orange-deep) 100%);box-shadow:0 5px 0 #C9470C,0 16px 26px -12px rgba(240,90,20,.8),inset 0 2px 0 rgba(255,255,255,.35);animation:mqPulse 1.6s ease-in-out infinite}
++.mq-home .comp-card:active .comp-btn{box-shadow:0 1px 0 #C9470C}
++.mq-home .comp-btn::before{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;padding:3px;background:conic-gradient(from var(--mq-ring),rgba(255,255,255,.3) 0deg,rgba(255,255,255,.3) 240deg,#FFF6C8 300deg,#fff 320deg,rgba(255,255,255,.3) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:mqRing 2.2s linear infinite}
++.mq-home .comp-btn .fa{font-size:1.5rem}
++.mq-home .comp-btn.is-disabled{animation:none}
++.mq-home .comp-btn.is-disabled::before{display:none}
++
++/* bottom nav: rounder top, orange active tab */
++.mq-home .bottom-nav-bg{border-radius:28px 28px 0 0;box-shadow:0 -10px 26px -14px rgba(200,90,20,.4)}
++.mq-home .bottom-nav .active .nav-box a{color:var(--mq-h-orange)}
++.mq-home .bottom-nav .nav-label{font-family:var(--mq-h-font);font-weight:500;font-size:.8125rem}
++
++@keyframes mqPulse{0%,100%{scale:1}50%{scale:1.045}}
++@keyframes mqRing{to{--mq-ring:360deg}}
++@keyframes mqGlint{0%,55%{background-position:150% 0}100%{background-position:-50% 0}}
++@keyframes mqTwinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(90deg)}}
++@keyframes mqFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
++@keyframes mqHalo{from{opacity:.85;scale:.97}to{opacity:1;scale:1.03}}
++@keyframes mqHlShine{0%,60%{left:-40%}100%{left:130%}}
++@keyframes mqBurst{0%,100%{opacity:1}50%{opacity:.55}}
++
++/* short screens (a phone in Safari, toolbars showing): the motorbike stays big, so the top 3 shows only the
++   leader and the headline is a little smaller; Play Now stays above the nav */
++@media (max-height:720px){
++  .mq-hl-1,.mq-hl-3{font-size:clamp(1.2rem,3.6dvh,1.75rem)}
++  .mq-hl-2{font-size:clamp(1.35rem,4dvh,2rem)}
++  .mq-home-lb-rows li:not(.r1){display:none}
++}
++/* very short screens (an iPhone SE in Safari): no hint under "Hi, Guest!" and a smaller prize art */
++@media (max-height:640px){
++  .mq-home .home-profile-status{display:none}
++  .mq-home .mq-banner.mq-prize-stage{min-height:110px}
++}
++/* narrow phones (an iPhone SE): 16px gutters so the leaderboard title fits */
++@media (max-width:380px){
++  .mq-home .content-wrapper>.container.box-wrapper{padding-left:16px;padding-right:16px}
++}
++
++@media (prefers-reduced-motion:reduce){
++  .mq-home .comp-btn,.mq-home .comp-btn::before,.mq-prize-stage-bike,.mq-prize-stage-halo,.mq-prize-stage-glint,.mq-sparkle,.mq-hl-2::after,.mq-hl-burst i{animation:none}
++  .mq-sparkle{opacity:.8}
++}
+--- a/resources/views/components/portal/qf-quick-play-card.blade.php
++++ b/resources/views/components/portal/qf-quick-play-card.blade.php
+@@ -28,14 +28,53 @@
+ <div class="comp-card mq-hero" id="quickPlay">
+ @endif
+     <span class="comp-shell" aria-hidden="true"></span>
+-    {{-- The banner is the picture of the running campaign's grand prize (CMS); the owl mascot is the default when there is none. --}}
+-    <span class="mq-banner{{ isset($grandPrize['image']) ? '' : ' is-default' }}"><img src="{{ $grandPrize['image'] ?? asset('theme/images/owl-happy.png') }}" alt="{{ $grandPrize['name'] ?? config('motorquiz.name') }}" width="900" height="507"><span class="mq-banner-shine" aria-hidden="true"></span></span>
+-    <span class="comp-title">{{ __('portal.home.win_every_week') }}</span>
+-    {{-- Business feedback v3: the winners link gave way to the weekly leaderboard podium prizes (display values from config). --}}
+-    @php $lbPrizes = array_slice(\App\Support\Leaderboard\WeeklyStandings::prizes(), 0, 3); @endphp
+-    @if ($lbPrizes)
+-        <a href="{{ route('lucky-draw.index') }}#mq-lb-prizes" class="mq-lb-strip"><b>{{ __('portal.home.lb_prize_strip') }}</b><span>@foreach ($lbPrizes as $i => $amount)<i>{{ ['🥇', '🥈', '🥉'][$i] }} {{ \App\Support\Leaderboard\WeeklyStandings::money($amount) }}</i>@endforeach</span></a>
+-    @endif
++    {{-- Redesign: the three-line headline sits above the prize art (styles in motorquiz-home.css). --}}
++    <span class="comp-title mq-headline">
++        <span class="mq-hl-1">{{ __('portal.home.hero_play_quiz') }}</span>
++        <span class="mq-hl-2"><span>{{ __('portal.home.hero_win_motorbike') }}</span></span>
++        <span class="mq-hl-3">{{ __('portal.home.hero_every_week') }}</span>
++        <span class="mq-hl-burst" aria-hidden="true"><i></i><i></i><i></i></span>
++    </span>
++    {{-- Redesign: fixed prize art (motorbike on a podium with gifts) instead of the CMS grand prize picture;
++         the grand prize name is still its alt text. The glint and sparkles are decoration only. --}}
++    <span class="mq-banner mq-prize-stage">
++        <span class="mq-prize-stage-halo" aria-hidden="true"></span>
++        <span class="mq-prize-stage-bike">
++            <img src="{{ asset('img/motorquiz/home-motorbike.webp') }}" alt="{{ $grandPrize['name'] ?? __('portal.home.hero_win_motorbike') }}" width="1100" height="553">
++            <span class="mq-prize-stage-glint" aria-hidden="true"></span>
++            <span class="mq-sparkle s1" aria-hidden="true"></span><span class="mq-sparkle s2" aria-hidden="true"></span><span class="mq-sparkle s3" aria-hidden="true"></span><span class="mq-sparkle s4" aria-hidden="true"></span><span class="mq-sparkle s5" aria-hidden="true"></span>
++        </span>
++    </span>
++    {{-- Redesign: the top 3 of the weekly leaderboard (read-only, WeeklyStandings as on the Prize tab), with a link
++         to the full board (members only: a guest is sent to login). --}}
++    @php
++        $top3 = \App\Support\Leaderboard\WeeklyStandings::top(3);
++        $myId = auth()->id() ? (int) auth()->id() : null;
++        // One laurel branch (stem and leaves), drawn in currentColor; mirrored for the other side.
++        $branch = '<path d="M17 42C7 36 3 22 9 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><g fill="currentColor"><path d="M15 38c-5 1-8-1-9-4 4-1 7 1 9 4z"/><path d="M10 31c-5 0-7-3-7-6 4 0 6 2 7 6z"/><path d="M7.5 23c-4-1-6-4-5-7 3 1 5 4 5 7z"/><path d="M7.5 15c-3-2-4-5-2-8 2 2 3 5 2 8z"/><path d="M12 35c1-4 4-6 7-6 0 3-3 6-7 6z"/><path d="M9 27c0-4 2-6 5-7 1 3-1 6-5 7z"/><path d="M8 19c-1-4 1-6 4-8 1 3 0 6-4 8z"/></g>';
++        $wreath = '<svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(1 3) scale(.8)">' . $branch . '</g><g transform="translate(39 3) scale(-.8 .8)">' . $branch . '</g></svg>';
++    @endphp
++    <section class="mq-home-lb">
++        <div class="mq-home-lb-head">
++            <span class="mq-home-lb-ico" aria-hidden="true"><svg class="mq-laurel" viewBox="0 0 24 44">{!! $branch !!}</svg><svg class="mq-trophy" viewBox="0 0 32 32"><defs><linearGradient id="mqTrophyGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#E39A1C"/></linearGradient></defs><path d="M8 6H4.5v2.5A5 5 0 0 0 10 13.4M24 6h3.5v2.5a5 5 0 0 1-5.5 4.9" fill="none" stroke="#E3A02A" stroke-width="2.2" stroke-linecap="round"/><path d="M8 3h16v8a8 8 0 0 1-16 0z" fill="url(#mqTrophyGold)"/><path d="M16 5.5l1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z" fill="#fff" opacity=".85"/><rect x="14.3" y="18" width="3.4" height="4.5" fill="#E3A02A"/><rect x="9.5" y="22.5" width="13" height="5.5" rx="1.6" fill="#C98516"/></svg></span>
++            <b>{{ __('portal.mq.weekly_leaderboard') }}</b>
++            <a href="{{ route('leaderboard.index') }}">{{ __('portal.home.view_full_leaderboard') }} <span aria-hidden="true">&rarr;</span></a>
++        </div>
++        @if ($top3->isEmpty())
++            <p class="mq-home-lb-empty">{{ __('portal.mq.no_players') }}</p>
++        @else
++            <ol class="mq-home-lb-rows">
++                @foreach ($top3 as $player)
++                    <li class="r{{ $player['position'] }}{{ $player['user_id'] === $myId ? ' is-me' : '' }}">
++                        <span class="mq-medal">{!! $wreath !!}<b>{{ $player['position'] }}</b></span>
++                        <span class="mq-home-lb-ava">@if ($player['avatar'])<img src="{{ $player['avatar'] }}" alt="">@else<span class="qf-icon-profile"></span>@endif</span>
++                        <span class="mq-home-lb-name">{{ $player['name'] }}</span>
++                        <span class="mq-home-lb-pts">{{ number_format($player['points']) }}</span>
++                    </li>
++                @endforeach
++            </ol>
++        @endif
++    </section>
+ @if ($canPlay)
+     <button type="submit" class="comp-btn border-0"><span class="fa fa-play"></span> <span id="compBtn">{{ $btnLabel }}</span></button>
+ </form>
+--- a/resources/views/portal/home/index.blade.php
++++ b/resources/views/portal/home/index.blade.php
+@@ -1,11 +1,21 @@
+ @extends('portal.layouts.main')
+ 
++{{-- Redesign: the Home look (background, headline, prize art, Play button) lives in motorquiz-home.css, scoped to body.mq-home. --}}
++@section('body_class', 'mq-home')
++
++@section('css')
++    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Poppins:ital,wght@0,500;0,700;0,800;1,800&display=swap" rel="stylesheet" />
++    <link rel="stylesheet" href="{{ asset('theme/css/motorquiz-home.css') }}?v={{ filemtime(public_path('theme/css/motorquiz-home.css')) }}" />
++@endsection
++
+ {{-- The splash is a direct child of <body>, before .content-wrapper, as in the design. --}}
+ @section('before_wrapper')
+     <x-portal.home-splash />
+ @endsection
+ 
+ @section('content')
++    {{-- Redesign: a small logo and the profile card share one row, leaving the height to the prize art. --}}
++    <div class="mq-home-top">
+     <x-portal.qf-home-header />
+ 
+     @php
+@@ -44,6 +54,7 @@
+         </div>
+         @endguest
+     </div>
++    </div>
+ 
+     <x-portal.qf-quick-play-card :allowance="$allowance" :grand-prize="$grandPrize" />
+ 
+--- a/resources/views/portal/lucky-draw/_prizes.blade.php
++++ b/resources/views/portal/lucky-draw/_prizes.blade.php
+@@ -14,11 +14,9 @@
+         </div>
+         <div class="ld-prize-grand">
+             <span class="ld-spark g1">{!! $spark !!}</span><span class="ld-spark g2">{!! $spark !!}</span>
+-            @if ($grand->image)
+-                <span class="ld-prize-ico lg photo"><img class="ld-ill" src="{{ asset('storage/' . $grand->image) }}" alt="{{ $grand->name }}"></span>
+-            @else
+-                <span class="ld-prize-ico lg" data-ld-icon="gift"></span>
+-            @endif
++            {{-- Redesign: the same fixed prize art as Home (motorbike on a podium with gifts) instead of the CMS
++                 picture, so both pages show one motorbike; the CMS name and winner count stay below. --}}
++            <span class="ld-prize-ico lg photo"><img class="ld-ill" src="{{ asset('img/motorquiz/home-motorbike.webp') }}" alt="{{ $grand->name }}"></span>
+             <div>
+                 <span class="ld-prize-tag">{{ $label($grand) }}</span>
+                 <div class="ld-prize-name">{{ $grand->name }}</div>
