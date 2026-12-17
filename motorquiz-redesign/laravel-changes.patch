@@ -157,6 +157,19 @@
 +  .mq-home .comp-btn,.mq-home .comp-btn::before,.mq-prize-stage-bike,.mq-prize-stage-halo,.mq-prize-stage-glint,.mq-sparkle,.mq-hl-2::after,.mq-hl-burst i{animation:none}
 +  .mq-sparkle{opacity:.8}
 +}
+--- a/public/theme/css/motorquiz-prize.css
++++ b/public/theme/css/motorquiz-prize.css
+@@ -0,0 +1,10 @@
++/* MotorQuiz Prize page: the Grand Prize banner is a slider of prize banners (swipe, dots, auto-advance).
++   Loaded on the Prize page only. */
++.ld-prize-grand .mq-prize-slider{display:block;position:relative;width:100%;height:auto;aspect-ratio:1200/757;padding:0;background:#FFF3E8;border-radius:14px;overflow:hidden;box-shadow:0 8px 16px -10px rgba(160,60,0,.6)}
++.mq-prize-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
++.mq-prize-track::-webkit-scrollbar{display:none}
++.ld-prize-grand .mq-prize-slider img.mq-prize-slide{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always;border-radius:0;filter:none;animation:none}
++.mq-prize-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;pointer-events:none}
++.mq-prize-dots button{pointer-events:auto;width:7px;height:7px;padding:0;border:0;border-radius:50rem;background:rgba(255,255,255,.75);box-shadow:0 1px 3px rgba(120,50,0,.35);transition:width .25s,background-color .25s}
++.mq-prize-dots button[aria-current]{width:20px;background:#FF7A1E}
++@media (prefers-reduced-motion:reduce){.mq-prize-track{scroll-behavior:auto}.mq-prize-dots button{transition:none}}
 --- a/resources/views/components/portal/qf-quick-play-card.blade.php
 +++ b/resources/views/components/portal/qf-quick-play-card.blade.php
 @@ -28,14 +28,53 @@
@@ -255,7 +268,7 @@
  
 --- a/resources/views/portal/lucky-draw/_prizes.blade.php
 +++ b/resources/views/portal/lucky-draw/_prizes.blade.php
-@@ -14,11 +14,9 @@
+@@ -14,11 +14,54 @@
          </div>
          <div class="ld-prize-grand">
              <span class="ld-spark g1">{!! $spark !!}</span><span class="ld-spark g2">{!! $spark !!}</span>
@@ -264,9 +277,68 @@
 -            @else
 -                <span class="ld-prize-ico lg" data-ld-icon="gift"></span>
 -            @endif
-+            {{-- Redesign: the same fixed prize art as Home (motorbike on a podium with gifts) instead of the CMS
-+                 picture, so both pages show one motorbike; the CMS name and winner count stay below. --}}
-+            <span class="ld-prize-ico lg photo"><img class="ld-ill" src="{{ asset('img/motorquiz/home-motorbike.webp') }}" alt="{{ $grand->name }}"></span>
++            {{-- Redesign: a slider of fixed prize banners instead of the CMS picture (the motorbike first, as on
++                 Home, then the other prizes); the CMS name and winner count stay below. Styles in
++                 motorquiz-prize.css; the script is just below. --}}
++            @php
++                $slides = [
++                    ['img/motorquiz/prize-slide-1.webp', $grand->name],
++                    ['img/motorquiz/prize-slide-2.webp', 'PlayStation 5'],
++                    ['img/motorquiz/prize-slide-3.webp', 'Smart Band'],
++                    ['img/motorquiz/prize-slide-4.webp', 'Redmi 5G'],
++                ];
++            @endphp
++            <div class="ld-prize-ico lg photo mq-prize-slider" id="mqPrizeSlider" aria-roledescription="carousel">
++                <div class="mq-prize-track">
++                    @foreach ($slides as $i => [$src, $alt])
++                        <img class="mq-prize-slide" src="{{ asset($src) }}" alt="{{ $alt }}" width="1200" height="757" @if ($i > 0) loading="lazy" @endif>
++                    @endforeach
++                </div>
++                <div class="mq-prize-dots">
++                    @foreach ($slides as $i => $slide)
++                        <button type="button" aria-label="{{ $i + 1 }} / {{ count($slides) }}"{!! $i === 0 ? ' aria-current="true"' : '' !!}></button>
++                    @endforeach
++                </div>
++            </div>
++            <script>
++                // Prize slider: swipe or tap a dot; it moves on by itself every 3.5 s, and waits while touched.
++                (function () {
++                    var box = document.getElementById('mqPrizeSlider');
++                    if (!box) return;
++                    var track = box.querySelector('.mq-prize-track'), dots = box.querySelectorAll('.mq-prize-dots button');
++                    var count = dots.length, current = 0, timer = null;
++                    function go(i) { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
++                    function mark() {
++                        current = Math.round(track.scrollLeft / track.clientWidth);
++                        dots.forEach(function (d, i) { d.toggleAttribute('aria-current', i === current); });
++                    }
++                    function start() {
++                        if (timer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
++                        timer = setInterval(function () { go((current + 1) % count); }, 3500);
++                    }
++                    function stop() { clearInterval(timer); timer = null; }
++                    track.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
++                    dots.forEach(function (d, i) { d.addEventListener('click', function () { stop(); go(i); start(); }); });
++                    box.addEventListener('pointerdown', stop);
++                    box.addEventListener('pointerup', start);
++                    box.addEventListener('pointerleave', start);
++                    start();
++                })();
++            </script>
              <div>
                  <span class="ld-prize-tag">{{ $label($grand) }}</span>
                  <div class="ld-prize-name">{{ $grand->name }}</div>
+--- a/resources/views/portal/lucky-draw/index.blade.php
++++ b/resources/views/portal/lucky-draw/index.blade.php
+@@ -3,6 +3,11 @@
+ {{-- The design's <body class="ld-page">: its "page rhythm" rules in ld.css (gutter and card spacing; the header is the shared logo header of the main pages). --}}
+ @section('body_class', 'ld-page')
+ 
++{{-- Redesign: the Grand Prize banner slider (_prizes.blade.php). --}}
++@section('css')
++    <link rel="stylesheet" href="{{ asset('theme/css/motorquiz-prize.css') }}?v={{ filemtime(public_path('theme/css/motorquiz-prize.css')) }}" />
++@endsection
++
+ @section('content')
+     {{-- Home's header, rendered where Home renders it (inside the container, before the page body): its white strip is
+          100vw wide, so it needs no slot outside the container, and the logo and top spacing match Home exactly. --}}

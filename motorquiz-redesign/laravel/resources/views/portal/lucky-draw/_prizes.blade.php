@@ -14,9 +14,54 @@
         </div>
         <div class="ld-prize-grand">
             <span class="ld-spark g1">{!! $spark !!}</span><span class="ld-spark g2">{!! $spark !!}</span>
-            {{-- Redesign: the same fixed prize art as Home (motorbike on a podium with gifts) instead of the CMS
-                 picture, so both pages show one motorbike; the CMS name and winner count stay below. --}}
-            <span class="ld-prize-ico lg photo"><img class="ld-ill" src="{{ asset('img/motorquiz/home-motorbike.webp') }}" alt="{{ $grand->name }}"></span>
+            {{-- Redesign: a slider of fixed prize banners instead of the CMS picture (the motorbike first, as on
+                 Home, then the other prizes); the CMS name and winner count stay below. Styles in
+                 motorquiz-prize.css; the script is just below. --}}
+            @php
+                $slides = [
+                    ['img/motorquiz/prize-slide-1.webp', $grand->name],
+                    ['img/motorquiz/prize-slide-2.webp', 'PlayStation 5'],
+                    ['img/motorquiz/prize-slide-3.webp', 'Smart Band'],
+                    ['img/motorquiz/prize-slide-4.webp', 'Redmi 5G'],
+                ];
+            @endphp
+            <div class="ld-prize-ico lg photo mq-prize-slider" id="mqPrizeSlider" aria-roledescription="carousel">
+                <div class="mq-prize-track">
+                    @foreach ($slides as $i => [$src, $alt])
+                        <img class="mq-prize-slide" src="{{ asset($src) }}" alt="{{ $alt }}" width="1200" height="757" @if ($i > 0) loading="lazy" @endif>
+                    @endforeach
+                </div>
+                <div class="mq-prize-dots">
+                    @foreach ($slides as $i => $slide)
+                        <button type="button" aria-label="{{ $i + 1 }} / {{ count($slides) }}"{!! $i === 0 ? ' aria-current="true"' : '' !!}></button>
+                    @endforeach
+                </div>
+            </div>
+            <script>
+                // Prize slider: swipe or tap a dot; it moves on by itself every 3.5 s, and waits while touched.
+                (function () {
+                    var box = document.getElementById('mqPrizeSlider');
+                    if (!box) return;
+                    var track = box.querySelector('.mq-prize-track'), dots = box.querySelectorAll('.mq-prize-dots button');
+                    var count = dots.length, current = 0, timer = null;
+                    function go(i) { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
+                    function mark() {
+                        current = Math.round(track.scrollLeft / track.clientWidth);
+                        dots.forEach(function (d, i) { d.toggleAttribute('aria-current', i === current); });
+                    }
+                    function start() {
+                        if (timer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                        timer = setInterval(function () { go((current + 1) % count); }, 3500);
+                    }
+                    function stop() { clearInterval(timer); timer = null; }
+                    track.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+                    dots.forEach(function (d, i) { d.addEventListener('click', function () { stop(); go(i); start(); }); });
+                    box.addEventListener('pointerdown', stop);
+                    box.addEventListener('pointerup', start);
+                    box.addEventListener('pointerleave', start);
+                    start();
+                })();
+            </script>
             <div>
                 <span class="ld-prize-tag">{{ $label($grand) }}</span>
                 <div class="ld-prize-name">{{ $grand->name }}</div>

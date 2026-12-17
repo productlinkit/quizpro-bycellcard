@@ -1,0 +1,10 @@
+/* MotorQuiz Prize page: the Grand Prize banner is a slider of prize banners (swipe, dots, auto-advance).
+   Loaded on the Prize page only. */
+.ld-prize-grand .mq-prize-slider{display:block;position:relative;width:100%;height:auto;aspect-ratio:1200/757;padding:0;background:#FFF3E8;border-radius:14px;overflow:hidden;box-shadow:0 8px 16px -10px rgba(160,60,0,.6)}
+.mq-prize-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mq-prize-track::-webkit-scrollbar{display:none}
+.ld-prize-grand .mq-prize-slider img.mq-prize-slide{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;scroll-snap-stop:always;border-radius:0;filter:none;animation:none}
+.mq-prize-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.mq-prize-dots button{pointer-events:auto;width:7px;height:7px;padding:0;border:0;border-radius:50rem;background:rgba(255,255,255,.75);box-shadow:0 1px 3px rgba(120,50,0,.35);transition:width .25s,background-color .25s}
+.mq-prize-dots button[aria-current]{width:20px;background:#FF7A1E}
+@media (prefers-reduced-motion:reduce){.mq-prize-track{scroll-behavior:auto}.mq-prize-dots button{transition:none}}
