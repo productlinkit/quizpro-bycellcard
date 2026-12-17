@@ -74,4 +74,5 @@ In Vercel: Add New, Project, import `productlinkit/quizpro-bycellcard`, then set
 - Framework Preset: Other (no build command, no install command, output directory left empty)
 
 Every push to `feature/motorquiz-redesign` then gets its own preview URL. `preview/vercel.json` adds a trailing
-slash to folder URLs (`/prize` goes to `/prize/`) and serves `/prize/status` as JSON.
+slash to folder URLs (`/prize` goes to `/prize/`). The live preview is at https://motorquiz-preview.vercel.app
+(Vercel project `motorquiz-preview`, deployed from this folder with the Vercel CLI).
