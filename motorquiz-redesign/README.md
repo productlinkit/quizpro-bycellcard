@@ -63,3 +63,13 @@ HTML files directly.
 - `login/verify/`, `profile/`: a dummy login. Any number of 8 or more digits and any code log in, and the state is
   kept in the browser (`_preview/auth.js`). The Account page follows the profile design that was supplied.
 - `theme/` and `img/` are copies of the Laravel app's `public/theme` and `public/img`.
+
+## Deploying the preview on Vercel
+
+In Vercel: Add New, Project, import `productlinkit/quizpro-bycellcard`, then set:
+
+- Root Directory: `motorquiz-redesign/preview`
+- Framework Preset: Other (no build command, no install command, output directory left empty)
+
+Every push to `feature/motorquiz-redesign` then gets its own preview URL. `preview/vercel.json` adds a trailing
+slash to folder URLs (`/prize` goes to `/prize/`) and serves `/prize/status` as JSON.

@@ -1,0 +1,6 @@
+{
+  "trailingSlash": true,
+  "headers": [
+    { "source": "/prize/status", "headers": [{ "key": "Content-Type", "value": "application/json" }] }
+  ]
+}
