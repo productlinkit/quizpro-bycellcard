@@ -46,7 +46,7 @@
         </span>
     </span>
     {{-- Redesign: the top 3 of the weekly leaderboard (read-only, WeeklyStandings as on the Prize tab), with a link
-         to the full board (members only: a guest is sent to login). --}}
+         to the Prize page: it opens on the grand prize (the motorbike), then the weekly leaderboard, for guests too. --}}
     @php
         $top3 = \App\Support\Leaderboard\WeeklyStandings::top(3);
         $myId = auth()->id() ? (int) auth()->id() : null;
@@ -58,7 +58,7 @@
         <div class="mq-home-lb-head">
             <span class="mq-home-lb-ico" aria-hidden="true"><svg class="mq-laurel" viewBox="0 0 24 44">{!! $branch !!}</svg><svg class="mq-trophy" viewBox="0 0 32 32"><defs><linearGradient id="mqTrophyGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#E39A1C"/></linearGradient></defs><path d="M8 6H4.5v2.5A5 5 0 0 0 10 13.4M24 6h3.5v2.5a5 5 0 0 1-5.5 4.9" fill="none" stroke="#E3A02A" stroke-width="2.2" stroke-linecap="round"/><path d="M8 3h16v8a8 8 0 0 1-16 0z" fill="url(#mqTrophyGold)"/><path d="M16 5.5l1.2 2.5 2.7.3-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.3z" fill="#fff" opacity=".85"/><rect x="14.3" y="18" width="3.4" height="4.5" fill="#E3A02A"/><rect x="9.5" y="22.5" width="13" height="5.5" rx="1.6" fill="#C98516"/></svg></span>
             <b>{{ __('portal.mq.weekly_leaderboard') }}</b>
-            <a href="{{ route('leaderboard.index') }}">{{ __('portal.home.view_full_leaderboard') }} <span aria-hidden="true">&rarr;</span></a>
+            <a href="{{ route('lucky-draw.index') }}">{{ __('portal.home.view_full_leaderboard') }} <span aria-hidden="true">&rarr;</span></a>
         </div>
         @if ($top3->isEmpty())
             <p class="mq-home-lb-empty">{{ __('portal.mq.no_players') }}</p>

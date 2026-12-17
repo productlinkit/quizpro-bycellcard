@@ -19,9 +19,6 @@ New files:
 - `public/img/motorquiz/home-bg.webp`: page background, portrait (phones)
 - `public/img/motorquiz/home-bg-wide.webp`: page background, landscape (wide screens)
 - `public/img/motorquiz/home-motorbike.webp`: prize art (motorbike on a podium with gifts)
-- `public/img/motorquiz/prize-slide-1.webp` to `prize-slide-4.webp`: the Prize page banner slides (motorbike,
-  PlayStation 5, smart band, Redmi phone)
-- `public/theme/css/motorquiz-prize.css`: the Prize page banner slider
 
 Changed files:
 
@@ -29,10 +26,9 @@ Changed files:
   Poppins and Inter fonts, and puts the logo and the profile card in one row (`mq-home-top`)
 - `resources/views/components/portal/qf-quick-play-card.blade.php`: three-line headline, the prize art with a glint
   and sparkles, and the weekly top 3 (`WeeklyStandings::top(3)`, read-only) with a "View Full Leaderboard" link
-  to `leaderboard.index`. This replaces the weekly prize strip.
-- `resources/views/portal/lucky-draw/_prizes.blade.php`: the Grand Prize card's picture is a slider of the four
-  prize banners (swipe, dots, moves on every 3.5 s, pauses while touched)
-- `resources/views/portal/lucky-draw/index.blade.php`: loads `motorquiz-prize.css`
+  to the Prize page (`lucky-draw.index`), which opens on the grand prize and then the weekly leaderboard, for
+  guests too. This replaces the weekly prize strip.
+- `resources/views/portal/lucky-draw/_prizes.blade.php`: the Grand Prize card shows the same prize art as Home
 - `lang/en/portal.php`, `lang/km/portal.php`: `home.hero_play_quiz`, `home.hero_win_motorbike`,
   `home.hero_every_week`, `home.view_full_leaderboard`
 

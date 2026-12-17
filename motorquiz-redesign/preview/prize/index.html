@@ -31,8 +31,7 @@
       <style>
         html[lang="km"] body { font-family: "Noto Sans Khmer", "Nunito", sans-serif; }
       </style>
-              <link rel="stylesheet" href="/theme/css/motorquiz-prize.css" />
-</head>
+          </head>
 
   
   <body class="ld-page">
@@ -68,45 +67,7 @@
         </div>
         <div class="ld-prize-grand">
             <span class="ld-spark g1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span><span class="ld-spark g2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg></span>
-                            <div class="ld-prize-ico lg photo mq-prize-slider" id="mqPrizeSlider" aria-roledescription="carousel">
-                <div class="mq-prize-track">
-                        <img class="mq-prize-slide" src="/img/motorquiz/prize-slide-1.webp" alt="Motorbike" width="1200" height="757">
-                        <img class="mq-prize-slide" src="/img/motorquiz/prize-slide-2.webp" alt="PlayStation 5" width="1200" height="757" loading="lazy">
-                        <img class="mq-prize-slide" src="/img/motorquiz/prize-slide-3.webp" alt="Smart Band" width="1200" height="757" loading="lazy">
-                        <img class="mq-prize-slide" src="/img/motorquiz/prize-slide-4.webp" alt="Redmi 5G" width="1200" height="757" loading="lazy">
-                </div>
-                <div class="mq-prize-dots">
-                        <button type="button" aria-label="1 / 4" aria-current="true"></button>
-                        <button type="button" aria-label="2 / 4"></button>
-                        <button type="button" aria-label="3 / 4"></button>
-                        <button type="button" aria-label="4 / 4"></button>
-                </div>
-            </div>
-            <script>
-                // Prize slider: swipe or tap a dot; it moves on by itself every 3.5 s, and waits while touched.
-                (function () {
-                    var box = document.getElementById('mqPrizeSlider');
-                    if (!box) return;
-                    var track = box.querySelector('.mq-prize-track'), dots = box.querySelectorAll('.mq-prize-dots button');
-                    var count = dots.length, current = 0, timer = null;
-                    function go(i) { track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' }); }
-                    function mark() {
-                        current = Math.round(track.scrollLeft / track.clientWidth);
-                        dots.forEach(function (d, i) { d.toggleAttribute('aria-current', i === current); });
-                    }
-                    function start() {
-                        if (timer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                        timer = setInterval(function () { go((current + 1) % count); }, 3500);
-                    }
-                    function stop() { clearInterval(timer); timer = null; }
-                    track.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
-                    dots.forEach(function (d, i) { d.addEventListener('click', function () { stop(); go(i); start(); }); });
-                    box.addEventListener('pointerdown', stop);
-                    box.addEventListener('pointerup', start);
-                    box.addEventListener('pointerleave', start);
-                    start();
-                })();
-            </script>
+                            <span class="ld-prize-ico lg photo"><img class="ld-ill" src="/img/motorquiz/home-motorbike.webp" alt="Motorbike"></span>
                         <div>
                 <span class="ld-prize-tag">រង្វាន់ធំ</span>
                 <div class="ld-prize-name">Motorbike</div>
