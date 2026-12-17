@@ -76,7 +76,7 @@
 +.mq-hl-2>span{display:inline-block;transform:skewX(10deg);text-shadow:0 2px 0 rgba(150,40,0,.3)}
 +.mq-hl-2::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:28%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:mqHlShine 4s 1s ease-in-out infinite}
 +.mq-hl-3{margin-left:-4%}
-+.mq-hl-burst{position:absolute;top:-4px;right:-6%;width:34px;height:30px}
++.mq-hl-burst{position:absolute;top:-14px;right:-7%;width:34px;height:30px}
 +.mq-hl-burst i{position:absolute;left:12px;bottom:2px;width:4px;height:14px;border-radius:4px;background:var(--mq-h-orange);transform-origin:50% 100%;animation:mqBurst 2.4s ease-in-out infinite}
 +.mq-hl-burst i:nth-child(1){transform:rotate(-38deg) translateY(-6px)}
 +.mq-hl-burst i:nth-child(2){transform:rotate(8deg) translateY(-8px);height:17px}

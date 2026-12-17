@@ -57,7 +57,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Then open http://127.0.0.1:8000. Pages are served from folders, so open `/prize/`, `/shop/` and so on, not the
 HTML files directly.
 
-- `index.html`: the new Home, in English
+All preview pages are in Khmer (`km`, the app's default language).
+
+- `index.html`: the new Home
 - `prize/`, `shop/`, `login/`: saved from the staging server as a guest (17 Dec 2026), pointed at local assets
 - `leaderboard/`: built from `leaderboard/index.blade.php` with sample players
 - `login/verify/`, `profile/`: a dummy login. Any number of 8 or more digits and any code log in, and the state is

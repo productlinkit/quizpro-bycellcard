@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="km">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,6 +24,13 @@
     <link rel="stylesheet" href="/theme/lucky-draw/ld.css?v=1797499556" />
     <link rel="stylesheet" href="/theme/css/game.css?v=1797502647" />
     <link rel="stylesheet" href="/theme/css/motorquiz.css?v=1797499848" />
+          
+      <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+      <style>
+        html[lang="km"] body { font-family: "Noto Sans Khmer", "Nunito", sans-serif; }
+      </style>
           </head>
 
   
@@ -36,19 +43,19 @@
       <div class="container box-wrapper">
         <div class="text-center pt-5 pb-4 text-white mq-on-bg">
     <img src="/img/motorquiz/motorquiz-logo.webp" class="img-fluid mb-2 login-logo" width="160" alt="MotorQuiz">
-    <p class="mb-0">Ready to test your knowledge?</p>
+    <p class="mb-0">ត្រៀមសាកល្បងចំណេះដឹងរបស់អ្នកហើយឬនៅ?</p>
 </div>
 
 <div class="card-simple">
-    <h1 class="login-title">Enter your cellcard number</h1>
+    <h1 class="login-title">បញ្ចូលលេខ cellcard របស់លោកអ្នក</h1>
     <form action="/login" class="form" method="post">
         <input type="hidden" name="_token" value="" autocomplete="off">        <div class="mb-3">
-            <input type="tel" class="form-control form-control-lg shadow-sm " name="phone_number" placeholder="012 345 678" aria-label="Phone Number" id="phone_number" value="" autocomplete="tel">
+            <input type="tel" class="form-control form-control-lg shadow-sm " name="phone_number" placeholder="012 345 678" aria-label="លេខទូរស័ព្ទ" id="phone_number" value="" autocomplete="tel">
                     </div>
 
-        <button type="submit" class="btn btn-lg button-primary w-100">Log in</button>
+        <button type="submit" class="btn btn-lg button-primary w-100">ចូលគណនី</button>
     </form>
-    <p class="login-esim">Need a cellcard phone number? Get eSIM</p>
+    <p class="login-esim">ត្រូវការលេខទូរស័ព្ទ cellcard? ទទួលបាន eSIM</p>
 </div>
       </div>
 
@@ -82,6 +89,6 @@
             }
         });
     </script>
-<script src="/_preview/auth.js"></script>
+      <script src="/_preview/auth.js"></script>
 </body>
 </html>

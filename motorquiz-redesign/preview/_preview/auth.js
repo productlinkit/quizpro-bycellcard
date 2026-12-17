@@ -53,7 +53,7 @@
         // The dummy member has a Daily Plan with plays left (as the Account page shows), so the button stays
         // "Play Now"; the quiz itself needs the real app.
         var btn = document.querySelector('#quickPlay .comp-btn');
-        if (btn) { btn.addEventListener('click', function (e) { e.preventDefault(); alert('Preview: the quiz runs on the real app.'); }); }
+        if (btn) { btn.addEventListener('click', function (e) { e.preventDefault(); alert('ការមើលជាមុន៖ កម្រងសំណួរដំណើរការតែនៅក្នុងកម្មវិធីពិតប៉ុណ្ណោះ។'); }); }
     }
 
     if (page === 'profile') {
