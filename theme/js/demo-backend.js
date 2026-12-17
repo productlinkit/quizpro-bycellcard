@@ -17,24 +17,32 @@
     // ---------- Settings: theme & sound (Profile menu) ----------
     function raw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
     function setRaw(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }
-    // First theme is the default (orange); the original QuizPro blue stays as a choice
+    // Wallpaper themes: plain orange (default) plus five vector patterns in theme/images/themes/,
+    // tiled at `tile` px so they stay sharp on any screen. top: colour of the fade behind the header.
     var THEMES = [
         { id: 'orange', name: 'Orange', bg: '#FFA048', top: '#F7731B' },
-        { id: 'blue', name: 'Ocean Blue', bg: '#3EA9F5', top: '#1888D8' },
-        { id: 'purple', name: 'Purple', bg: '#8E6CEF', top: '#6B46E0' },
-        { id: 'green', name: 'Mint Green', bg: '#2DBE8C', top: '#169A6E' },
-        { id: 'pink', name: 'Pink', bg: '#EE6FA6', top: '#D24887' },
-        { id: 'night', name: 'Night', bg: '#1B2340', top: '#0E1428' }
+        { id: 'squiggle-blue', name: 'Blue Squiggle', bg: '#FFFFFF', top: '#1F5C7A', img: 'squiggle-blue.svg', tile: 480 },
+        { id: 'squiggle-retro', name: 'Retro Squiggle', bg: '#F5F3EA', top: '#C2662D', img: 'squiggle-retro.svg', tile: 560 },
+        { id: 'green-wave', name: 'Green Wave', bg: '#F3EBD3', top: '#3F8A3A', img: 'green-wave.svg', tile: 96 },
+        { id: 'birds', name: 'Birds', bg: '#BF5C34', top: '#A44A26', img: 'birds.svg', tile: 380 },
+        { id: 'fish', name: 'Fish', bg: '#FDF0BE', top: '#4A78B8', img: 'fish.svg', tile: 420 }
     ];
+    function findTheme(id) { return THEMES.filter(function (x) { return x.id === id; })[0] || THEMES[0]; }
+    // scale shrinks the tile for the small previews in the picker
+    function themeBg(t, scale) {
+        return 'background-color:' + t.bg + (t.img ? ';background-image:url(theme/images/themes/' + t.img + ');background-size:' + Math.round(t.tile * (scale || 1)) + 'px' : '');
+    }
     (function () {
         var css = THEMES.map(function (t) {
             return '[data-theme="' + t.id + '"]{--qp-bg:' + t.bg + ';--qp-top:' + t.top + '}' +
-                '[data-theme="' + t.id + '"] body{background-color:' + t.bg + '}' +
-                '[data-theme="' + t.id + '"] body::before{background:linear-gradient(180deg,' + t.top + ' 0%,transparent 100%)}';
+                '[data-theme="' + t.id + '"] body{' + themeBg(t) + ';background-attachment:fixed}' +
+                '[data-theme="' + t.id + '"] body::before{background:linear-gradient(180deg,' + t.top + ' 0%,transparent 100%)}' +
+                '.theme-prev[data-prev="' + t.id + '"]{' + themeBg(t, 0.5) + '}';
         }).join('');
         var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     })();
-    function applyTheme(id) { document.documentElement.setAttribute('data-theme', id || THEMES[0].id); }
+    // Unknown ids (e.g. the old colour themes) fall back to the default
+    function applyTheme(id) { document.documentElement.setAttribute('data-theme', findTheme(id).id); }
     applyTheme(raw('qp_theme'));
 
     // ---------- Session (dummy login) ----------
@@ -346,18 +354,20 @@
         // Profile: theme picker and sound switch
         if (page === 'profile.html') {
             var themeRow = document.getElementById('menuTheme'), soundRow = document.getElementById('menuSound');
-            var cur = raw('qp_theme') || THEMES[0].id;
+            var cur = findTheme(raw('qp_theme')).id;
             function themeLabel() {
-                var th = THEMES.filter(function (x) { return x.id === cur; })[0] || THEMES[0];
-                document.getElementById('menuThemeVal').innerHTML = '<i style="background:' + th.bg + '"></i>' + t(th.name);
+                var th = findTheme(cur);
+                document.getElementById('menuThemeVal').innerHTML = '<i class="theme-prev" data-prev="' + th.id + '"></i>' + t(th.name);
             }
             if (themeRow) {
                 themeLabel();
                 var sheet = document.getElementById('modalTheme'), grid = document.getElementById('themeGrid');
+                // One grid of small wallpaper tiles
                 grid.innerHTML = THEMES.map(function (th) {
                     return '<button type="button" class="theme-opt" data-theme-id="' + th.id + '">' +
-                        '<span class="theme-swatch" style="background:linear-gradient(180deg,' + th.top + ',' + th.bg + ')"><span class="fa fa-check"></span></span>' +
-                        '<span>' + t(th.name) + '</span></button>';
+                        '<span class="theme-prev" data-prev="' + th.id + '">' +
+                                                '<span class="theme-check fa fa-check"></span></span>' +
+                        '<span class="theme-name">' + t(th.name) + '</span></button>';
                 }).join('');
                 function mark() { grid.querySelectorAll('.theme-opt').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-theme-id') === cur); }); }
                 mark();
