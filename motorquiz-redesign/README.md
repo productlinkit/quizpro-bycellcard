@@ -40,8 +40,8 @@ Points to review:
   Prize card title).
 - Home no longer shows the weekly cash amounts ($50/$30/$20); they stay on the Prize page.
 - The Khmer strings were not written by a native speaker and need checking.
-- Home fits one screen with no scroll. On short screens (720px tall or less) the top 3 shows only the leader, and
-  on 640px or less the hint under "Hi, Guest!" is hidden.
+- Home scrolls, and the Play Now button floats just above the bottom nav (`position: fixed`), with a soft fade
+  behind it. The card's entrance animation is off on Home, since a transformed card would move the fixed button.
 - The Blade files were not rendered (no PHP was available); the layout was checked in the static preview only.
 
 To apply: copy `laravel/` over the Laravel repository root, or run `git apply laravel-changes.patch` there and copy
