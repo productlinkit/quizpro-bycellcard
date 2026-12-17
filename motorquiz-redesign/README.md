@@ -32,7 +32,9 @@ Changed files:
 - `resources/views/portal/lucky-draw/_weekly.blade.php`, `resources/views/portal/leaderboard/index.blade.php`: the podium
   always shows places 1, 2 and 3; a place nobody holds yet is an empty step (grey avatar, "—"; on the Leaderboard
   page it keeps its cash prize). Home's top 3 likewise always has three rows.
-- `public/theme/css/motorquiz.css`: styles for those empty podium places (`.mq-pod.is-empty`, appended at the end)
+- `public/theme/css/motorquiz.css`: styles for those empty podium places (`.mq-pod.is-empty`, appended at the end),
+  and the podium steps fixed: the 3D lid on top of each step made it look doubled, so it is gone and the top edge
+  is thinner; the step numbers no longer get cut off
 - `lang/en/portal.php`, `lang/km/portal.php`: `home.hero_play_quiz`, `home.hero_win_motorbike`,
   `home.hero_every_week`, `home.view_full_leaderboard`
 
