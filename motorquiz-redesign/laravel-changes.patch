@@ -27,7 +27,7 @@
          'tickets_hint' => 'ប្រមូលសំបុត្រ ឈ្នះរង្វាន់',
 --- a/public/theme/css/motorquiz-home.css
 +++ b/public/theme/css/motorquiz-home.css
-@@ -0,0 +1,129 @@
+@@ -0,0 +1,131 @@
 +/* MotorQuiz Home redesign: soft peach background, three-line headline, motorbike on a podium with a glint,
 +   the weekly top 3 and a pulsing Play Now button with a shining stroke. Loaded on Home only and
 +   scoped to body.mq-home, so no other page changes. */
@@ -122,7 +122,9 @@
 +.mq-home-lb-rows li.is-me .mq-home-lb-name{color:var(--mq-h-orange-deep)}
 +.mq-home-lb-pts{flex-shrink:0;min-width:68px;text-align:center;padding:4px 12px;border-radius:50rem;font-family:var(--mq-h-ui);font-weight:700;font-size:.9375rem;color:var(--mq-h-text);background:#EEEEF1}
 +.mq-home-lb-rows li.r1 .mq-home-lb-pts{background:linear-gradient(180deg,#FFE9A8,#FFD970)}
-+.mq-home-lb-empty{margin:6px 0 4px;text-align:center;font-family:var(--mq-h-ui);font-size:.875rem;color:var(--mq-muted)}
++/* a place nobody holds yet */
++.mq-home-lb-rows li.is-empty .mq-home-lb-name,.mq-home-lb-rows li.is-empty .mq-home-lb-pts{color:#A6A4B5}
++.mq-home-lb-rows li.is-empty .mq-home-lb-ava{background:#EFEFF2}
 +
 +/* Play Now: floats just above the bottom nav (about 76px tall) while the page scrolls; breathing scale, a light
 +   running around its stroke, and the existing sweep shine */
@@ -157,9 +159,22 @@
 +  .mq-home .comp-btn,.mq-home .comp-btn::before,.mq-prize-stage-bike,.mq-prize-stage-halo,.mq-prize-stage-glint,.mq-sparkle,.mq-hl-2::after,.mq-hl-burst i{animation:none}
 +  .mq-sparkle{opacity:.8}
 +}
+--- a/public/theme/css/motorquiz.css
++++ b/public/theme/css/motorquiz.css
+@@ -634,3 +634,10 @@
+ [data-theme="orange"] .mq-opt{border-color:#F3D9B8;box-shadow:0 6px 14px -10px rgba(12,9,42,.35)}
+ [data-theme="orange"] .mq-opt.on{border-color:var(--mq-orange);box-shadow:0 0 0 4px rgba(255,158,24,.22)}
+ [data-theme="orange"] .card-simple,[data-theme="orange"] .mq-lb-card{box-shadow:0 6px 14px -10px rgba(12,9,42,.35)}
++
++/* podium: a place nobody holds yet (redesign: the podium always shows all three) */
++.mq-pod.is-empty .mq-pod-ava{background:rgba(255,255,255,.18);box-shadow:none}
++.mq-pod.is-empty .mq-pod-ava>*{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.55)}
++.mq-pod.is-empty .mq-pod-name{color:rgba(255,255,255,.55)}
++.mq-pod.is-empty .mq-pod-cash{opacity:.7}
++.mq-pod.is-empty .mq-pod-crown{opacity:.45}
 --- a/resources/views/components/portal/qf-quick-play-card.blade.php
 +++ b/resources/views/components/portal/qf-quick-play-card.blade.php
-@@ -28,14 +28,53 @@
+@@ -28,14 +28,60 @@
  <div class="comp-card mq-hero" id="quickPlay">
  @endif
      <span class="comp-shell" aria-hidden="true"></span>
@@ -203,20 +218,27 @@
 +            <b>{{ __('portal.mq.weekly_leaderboard') }}</b>
 +            <a href="{{ route('lucky-draw.index') }}">{{ __('portal.home.view_full_leaderboard') }} <span aria-hidden="true">&rarr;</span></a>
 +        </div>
-+        @if ($top3->isEmpty())
-+            <p class="mq-home-lb-empty">{{ __('portal.mq.no_players') }}</p>
-+        @else
-+            <ol class="mq-home-lb-rows">
-+                @foreach ($top3 as $player)
-+                    <li class="r{{ $player['position'] }}{{ $player['user_id'] === $myId ? ' is-me' : '' }}">
-+                        <span class="mq-medal">{!! $wreath !!}<b>{{ $player['position'] }}</b></span>
-+                        <span class="mq-home-lb-ava">@if ($player['avatar'])<img src="{{ $player['avatar'] }}" alt="">@else<span class="qf-icon-profile"></span>@endif</span>
-+                        <span class="mq-home-lb-name">{{ $player['name'] }}</span>
-+                        <span class="mq-home-lb-pts">{{ number_format($player['points']) }}</span>
++        {{-- Always three rows: a place nobody holds yet shows as an empty row. --}}
++        <ol class="mq-home-lb-rows">
++            @foreach ([1, 2, 3] as $position)
++                @php $player = $top3->firstWhere('position', $position); @endphp
++                @if (! $player)
++                    <li class="r{{ $position }} is-empty">
++                        <span class="mq-medal">{!! $wreath !!}<b>{{ $position }}</b></span>
++                        <span class="mq-home-lb-ava"><span class="qf-icon-profile"></span></span>
++                        <span class="mq-home-lb-name">&mdash;</span>
++                        <span class="mq-home-lb-pts">&mdash;</span>
 +                    </li>
-+                @endforeach
-+            </ol>
-+        @endif
++                    @continue
++                @endif
++                <li class="r{{ $position }}{{ $player['user_id'] === $myId ? ' is-me' : '' }}">
++                    <span class="mq-medal">{!! $wreath !!}<b>{{ $position }}</b></span>
++                    <span class="mq-home-lb-ava">@if ($player['avatar'])<img src="{{ $player['avatar'] }}" alt="">@else<span class="qf-icon-profile"></span>@endif</span>
++                    <span class="mq-home-lb-name">{{ $player['name'] }}</span>
++                    <span class="mq-home-lb-pts">{{ number_format($player['points']) }}</span>
++                </li>
++            @endforeach
++        </ol>
 +    </section>
  @if ($canPlay)
      <button type="submit" class="comp-btn border-0"><span class="fa fa-play"></span> <span id="compBtn">{{ $btnLabel }}</span></button>
@@ -253,6 +275,123 @@
  
      <x-portal.qf-quick-play-card :allowance="$allowance" :grand-prize="$grandPrize" />
  
+--- a/resources/views/portal/leaderboard/index.blade.php
++++ b/resources/views/portal/leaderboard/index.blade.php
+@@ -29,8 +29,9 @@
+     };
+     $pts = fn (int $points) => trans_choice('portal.mq.pts', $points, ['n' => number_format($points)]);
+ 
+-    // Podium order of the design: second place, the winner, third place (missing places are left out).
+-    $podium = collect([2, 1, 3])->map(fn ($rank) => $standings->firstWhere('position', $rank))->filter();
++    // Podium order of the design: second place, the winner, third place. A place nobody holds yet stays on the
++    // podium as an empty step with its cash prize (redesign: the podium always shows all three).
++    $podium = collect([2, 1, 3])->map(fn ($rank) => $standings->firstWhere('position', $rank) ?? ['position' => $rank, 'empty' => true, 'prize' => $prizes[$rank - 1] ?? 0]);
+     $rows = $standings->filter(fn ($player) => $player['position'] > 3);
+ 
+     // First paint of the countdown (the script below keeps it ticking): days, hours and minutes, as in the design.
+@@ -64,52 +65,64 @@
+     </div>
+ </section>
+ 
+-@if ($standings->isEmpty())
+-    <p class="text-center my-4" style="color:var(--mq-muted)">{{ __('portal.mq.no_players') }}</p>
+-@else
+-    {{-- Top 3 --}}
+-    <section class="mq-stage">
+-        <span class="mq-beam b1" aria-hidden="true"></span><span class="mq-beam b2" aria-hidden="true"></span><span class="mq-beam b3" aria-hidden="true"></span>
+-        <span class="mq-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+-        <div class="mq-podium">
+-            @foreach ($podium as $player)
+-                <div class="mq-pod r{{ $player['position'] }}{{ $player['user_id'] === $myId ? ' is-me' : '' }}">
++{{-- Top 3 (always three places) --}}
++<section class="mq-stage">
++    <span class="mq-beam b1" aria-hidden="true"></span><span class="mq-beam b2" aria-hidden="true"></span><span class="mq-beam b3" aria-hidden="true"></span>
++    <span class="mq-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
++    <div class="mq-podium">
++        @foreach ($podium as $player)
++            @if (! empty($player['empty']))
++                <div class="mq-pod r{{ $player['position'] }} is-empty">
+                     @if ($player['position'] === 1)
+                         <span class="mq-pod-crown qf-icon-crown" aria-hidden="true"></span>
+                     @endif
+-                    {!! $ava('mq-pod-ava', $player['avatar'], $player['position']) !!}
+-                    <span class="mq-pod-name">{{ $player['name'] }}@if ($player['user_id'] === $myId) <em class="mq-lb-you">{{ __('portal.mq.you') }}</em>@endif</span>
+-                    <span class="mq-pod-pts">{{ $pts($player['points']) }}</span>
++                    <span class="mq-pod-ava"><span><span class="qf-icon-profile"></span></span></span>
++                    <span class="mq-pod-name">&mdash;</span>
++                    <span class="mq-pod-pts">&nbsp;</span>
+                     <span class="mq-pod-cash">{{ \App\Support\Leaderboard\WeeklyStandings::money($player['prize']) }}</span>
+                     <span class="mq-pod-step"><b>{{ $player['position'] }}</b></span>
+                 </div>
+-            @endforeach
+-        </div>
+-    </section>
++                @continue
++            @endif
++            <div class="mq-pod r{{ $player['position'] }}{{ $player['user_id'] === $myId ? ' is-me' : '' }}">
++                @if ($player['position'] === 1)
++                    <span class="mq-pod-crown qf-icon-crown" aria-hidden="true"></span>
++                @endif
++                {!! $ava('mq-pod-ava', $player['avatar'], $player['position']) !!}
++                <span class="mq-pod-name">{{ $player['name'] }}@if ($player['user_id'] === $myId) <em class="mq-lb-you">{{ __('portal.mq.you') }}</em>@endif</span>
++                <span class="mq-pod-pts">{{ $pts($player['points']) }}</span>
++                <span class="mq-pod-cash">{{ \App\Support\Leaderboard\WeeklyStandings::money($player['prize']) }}</span>
++                <span class="mq-pod-step"><b>{{ $player['position'] }}</b></span>
++            </div>
++        @endforeach
++    </div>
++</section>
++@if ($standings->isEmpty())
++    <p class="text-center my-3" style="color:var(--mq-muted)">{{ __('portal.mq.no_players') }}</p>
++@endif
+ 
+-    {{-- Positions 4 to 10: the cash places first, then the divider, then the rest --}}
+-    @if ($rows->isNotEmpty())
+-        <div class="card-simple-outer lb-list mq-full">
+-            <ul class="mq-rows">
+-                @foreach ($rows as $player)
+-                    @php $isMe = $player['user_id'] === $myId; @endphp
+-                    <li class="leaderboard-winner{{ $player['prize'] > 0 ? ' is-cash' : '' }}{{ $isMe ? ' is-me' : '' }}" style="--i:{{ $player['position'] - 4 }}">
+-                        <span class="mq-row-rank">{{ $player['position'] }}</span>
+-                        {!! $ava('mq-row-ava', $player['avatar'], $player['position']) !!}
+-                        <span class="mq-row-name"><span class="leaderboard-winner-info-name">{{ $player['name'] }}@if ($isMe) <em class="mq-lb-you">{{ __('portal.mq.you') }}</em>@endif</span><small>{{ $pts($player['points']) }}</small></span>
+-                        @if ($player['prize'] > 0)
+-                            <span class="mq-row-cash">{{ \App\Support\Leaderboard\WeeklyStandings::money($player['prize']) }}</span>
+-                        @elseif ($isMe && $me && $me['gap'] > 0)
+-                            <span class="mq-row-gap">{{ trans_choice('portal.mq.pts_to_top', $me['gap'], ['n' => $me['gap'], 'top' => $places]) }}</span>
+-                        @endif
+-                    </li>
+-                    @if ($player['position'] === $places)
+-                        <li class="mq-zone" aria-hidden="true"><span>{{ __('portal.mq.cash_zone') }}</span></li>
++{{-- Positions 4 to 10: the cash places first, then the divider, then the rest --}}
++@if ($rows->isNotEmpty())
++    <div class="card-simple-outer lb-list mq-full">
++        <ul class="mq-rows">
++            @foreach ($rows as $player)
++                @php $isMe = $player['user_id'] === $myId; @endphp
++                <li class="leaderboard-winner{{ $player['prize'] > 0 ? ' is-cash' : '' }}{{ $isMe ? ' is-me' : '' }}" style="--i:{{ $player['position'] - 4 }}">
++                    <span class="mq-row-rank">{{ $player['position'] }}</span>
++                    {!! $ava('mq-row-ava', $player['avatar'], $player['position']) !!}
++                    <span class="mq-row-name"><span class="leaderboard-winner-info-name">{{ $player['name'] }}@if ($isMe) <em class="mq-lb-you">{{ __('portal.mq.you') }}</em>@endif</span><small>{{ $pts($player['points']) }}</small></span>
++                    @if ($player['prize'] > 0)
++                        <span class="mq-row-cash">{{ \App\Support\Leaderboard\WeeklyStandings::money($player['prize']) }}</span>
++                    @elseif ($isMe && $me && $me['gap'] > 0)
++                        <span class="mq-row-gap">{{ trans_choice('portal.mq.pts_to_top', $me['gap'], ['n' => $me['gap'], 'top' => $places]) }}</span>
+                     @endif
+-                @endforeach
+-            </ul>
+-        </div>
+-    @endif
++                </li>
++                @if ($player['position'] === $places)
++                    <li class="mq-zone" aria-hidden="true"><span>{{ __('portal.mq.cash_zone') }}</span></li>
++                @endif
++            @endforeach
++        </ul>
++    </div>
+ @endif
+ @endsection
+ 
 --- a/resources/views/portal/lucky-draw/_prizes.blade.php
 +++ b/resources/views/portal/lucky-draw/_prizes.blade.php
 @@ -14,11 +14,9 @@
@@ -270,3 +409,92 @@
              <div>
                  <span class="ld-prize-tag">{{ $label($grand) }}</span>
                  <div class="ld-prize-name">{{ $grand->name }}</div>
+--- a/resources/views/portal/lucky-draw/_weekly.blade.php
++++ b/resources/views/portal/lucky-draw/_weekly.blade.php
+@@ -19,47 +19,58 @@
+     };
+     $pts = fn (int $points) => trans_choice('portal.mq.pts', $points, ['n' => number_format($points)]);
+ 
+-    // Podium order of the design: second place, the winner, third place (missing places are left out).
+-    $podium = collect([2, 1, 3])->map(fn ($rank) => $top->firstWhere('position', $rank))->filter();
++    // Podium order of the design: second place, the winner, third place. A place nobody holds yet stays on the
++    // podium as an empty step (redesign: the podium always shows all three).
++    $podium = collect([2, 1, 3])->map(fn ($rank) => $top->firstWhere('position', $rank) ?? ['position' => $rank, 'empty' => true]);
+     $rows = $top->filter(fn ($player) => $player['position'] > 3);
+ @endphp
+ <section class="mq-lb-card">
+     <div class="mq-lb-head">
+         <div><b>{{ __('portal.mq.top_players', ['n' => min(3, $places)]) }}</b></div>
+     </div>
+-    @if ($top->isEmpty())
+-        <p class="text-center my-4" style="color:var(--mq-muted)">{{ __('portal.mq.no_players') }}</p>
+-    @else
+-        <div class="mq-stage mq-stage-in">
+-            <span class="mq-beam b1" aria-hidden="true"></span><span class="mq-beam b2" aria-hidden="true"></span><span class="mq-beam b3" aria-hidden="true"></span>
+-            <span class="mq-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+-            <div class="mq-podium">
+-                @foreach ($podium as $player)
+-                    <div class="mq-pod r{{ $player['position'] }}{{ $player['user_id'] === $myId ? ' is-me' : '' }}">
++    <div class="mq-stage mq-stage-in">
++        <span class="mq-beam b1" aria-hidden="true"></span><span class="mq-beam b2" aria-hidden="true"></span><span class="mq-beam b3" aria-hidden="true"></span>
++        <span class="mq-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
++        <div class="mq-podium">
++            @foreach ($podium as $player)
++                @if (! empty($player['empty']))
++                    <div class="mq-pod r{{ $player['position'] }} is-empty">
+                         @if ($player['position'] === 1)
+                             <span class="mq-pod-crown qf-icon-crown" aria-hidden="true"></span>
+                         @endif
+-                        {!! $ava('mq-pod-ava', $player['avatar'], $player['position']) !!}
+-                        <span class="mq-pod-cash">{{ $pts($player['points']) }}</span>
++                        <span class="mq-pod-ava"><span><span class="qf-icon-profile"></span></span></span>
++                        <span class="mq-pod-cash">&mdash;</span>
+                         <span class="mq-pod-step"><b>{{ $player['position'] }}</b></span>
+                     </div>
+-                @endforeach
+-            </div>
++                    @continue
++                @endif
++                <div class="mq-pod r{{ $player['position'] }}{{ $player['user_id'] === $myId ? ' is-me' : '' }}">
++                    @if ($player['position'] === 1)
++                        <span class="mq-pod-crown qf-icon-crown" aria-hidden="true"></span>
++                    @endif
++                    {!! $ava('mq-pod-ava', $player['avatar'], $player['position']) !!}
++                    <span class="mq-pod-cash">{{ $pts($player['points']) }}</span>
++                    <span class="mq-pod-step"><b>{{ $player['position'] }}</b></span>
++                </div>
++            @endforeach
+         </div>
+-        @if ($rows->isNotEmpty())
+-            <ul class="mq-rows">
+-                <li class="mq-rows-head"><span class="flex-grow-1">{{ __('portal.mq.lb_player') }}</span><span>{{ __('portal.mq.lb_points') }}</span></li>
+-                @foreach ($rows as $player)
+-                    <li class="{{ $player['user_id'] === $myId ? 'is-me' : '' }}">
+-                        <span class="mq-row-rank">{{ $player['position'] }}</span>
+-                        {!! $ava('mq-row-ava', $player['avatar'], $player['position']) !!}
+-                        <span class="mq-row-name">{{ $player['name'] }}@if ($player['user_id'] === $myId) <em class="mq-lb-you">{{ __('portal.mq.you') }}</em>@endif</span>
+-                        <span class="mq-row-cash">{{ $pts($player['points']) }}</span>
+-                    </li>
+-                @endforeach
+-            </ul>
+-        @endif
++    </div>
++    @if ($top->isEmpty())
++        <p class="text-center mt-3 mb-1" style="color:var(--mq-muted)">{{ __('portal.mq.no_players') }}</p>
+     @endif
++    @if ($rows->isNotEmpty())
++        <ul class="mq-rows">
++            <li class="mq-rows-head"><span class="flex-grow-1">{{ __('portal.mq.lb_player') }}</span><span>{{ __('portal.mq.lb_points') }}</span></li>
++            @foreach ($rows as $player)
++                <li class="{{ $player['user_id'] === $myId ? 'is-me' : '' }}">
++                    <span class="mq-row-rank">{{ $player['position'] }}</span>
++                    {!! $ava('mq-row-ava', $player['avatar'], $player['position']) !!}
++                    <span class="mq-row-name">{{ $player['name'] }}@if ($player['user_id'] === $myId) <em class="mq-lb-you">{{ __('portal.mq.you') }}</em>@endif</span>
++                    <span class="mq-row-cash">{{ $pts($player['points']) }}</span>
++                </li>
++            @endforeach
++        </ul>
++    @endif
+ 
+     @if (! auth()->check())
+         <a class="mq-me mq-me-guest" href="{{ route('login') }}"><b>{{ __('portal.mq.login_to_join') }}</b><span class="qf-icon-arrow-right"></span></a>

@@ -60,20 +60,27 @@
             <b>{{ __('portal.mq.weekly_leaderboard') }}</b>
             <a href="{{ route('lucky-draw.index') }}">{{ __('portal.home.view_full_leaderboard') }} <span aria-hidden="true">&rarr;</span></a>
         </div>
-        @if ($top3->isEmpty())
-            <p class="mq-home-lb-empty">{{ __('portal.mq.no_players') }}</p>
-        @else
-            <ol class="mq-home-lb-rows">
-                @foreach ($top3 as $player)
-                    <li class="r{{ $player['position'] }}{{ $player['user_id'] === $myId ? ' is-me' : '' }}">
-                        <span class="mq-medal">{!! $wreath !!}<b>{{ $player['position'] }}</b></span>
-                        <span class="mq-home-lb-ava">@if ($player['avatar'])<img src="{{ $player['avatar'] }}" alt="">@else<span class="qf-icon-profile"></span>@endif</span>
-                        <span class="mq-home-lb-name">{{ $player['name'] }}</span>
-                        <span class="mq-home-lb-pts">{{ number_format($player['points']) }}</span>
+        {{-- Always three rows: a place nobody holds yet shows as an empty row. --}}
+        <ol class="mq-home-lb-rows">
+            @foreach ([1, 2, 3] as $position)
+                @php $player = $top3->firstWhere('position', $position); @endphp
+                @if (! $player)
+                    <li class="r{{ $position }} is-empty">
+                        <span class="mq-medal">{!! $wreath !!}<b>{{ $position }}</b></span>
+                        <span class="mq-home-lb-ava"><span class="qf-icon-profile"></span></span>
+                        <span class="mq-home-lb-name">&mdash;</span>
+                        <span class="mq-home-lb-pts">&mdash;</span>
                     </li>
-                @endforeach
-            </ol>
-        @endif
+                    @continue
+                @endif
+                <li class="r{{ $position }}{{ $player['user_id'] === $myId ? ' is-me' : '' }}">
+                    <span class="mq-medal">{!! $wreath !!}<b>{{ $position }}</b></span>
+                    <span class="mq-home-lb-ava">@if ($player['avatar'])<img src="{{ $player['avatar'] }}" alt="">@else<span class="qf-icon-profile"></span>@endif</span>
+                    <span class="mq-home-lb-name">{{ $player['name'] }}</span>
+                    <span class="mq-home-lb-pts">{{ number_format($player['points']) }}</span>
+                </li>
+            @endforeach
+        </ol>
     </section>
 @if ($canPlay)
     <button type="submit" class="comp-btn border-0"><span class="fa fa-play"></span> <span id="compBtn">{{ $btnLabel }}</span></button>

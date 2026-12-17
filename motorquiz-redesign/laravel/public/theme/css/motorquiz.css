@@ -1,0 +1,643 @@
+/* MotorQuiz additions (plans, play allowance, entries). Uses the existing QuizPro look and colours. */
+:root{--mq-orange:#FF9E18;--mq-ink:#0C092A;--mq-muted:#969696;--mq-green:#47c475;--mq-gold:#FFCC5F;--mq-soft:#FFEBD9}
+
+/* logo: white MotorQuiz logo straight on the coloured header (no background) */
+.logo{width:auto;height:44px}
+.logo a{display:inline-flex;align-items:center;height:100%}
+.logo .mq-logo-img{height:100%;width:auto;object-fit:contain}
+.splash-logo.mq-logo-img{height:72px}
+.modal-header .mq-logo-img{height:34px}
+
+/* pending business rule marker */
+.mq-tbc{display:inline-block;vertical-align:middle;font-size:.625rem;font-weight:bold;letter-spacing:.02em;text-transform:uppercase;background:#FFF6D6;color:#9A6300;border:1px dashed #F0B43C;border-radius:50rem;padding:1px 7px;margin-left:4px;white-space:nowrap}
+
+/* white card */
+.mq-card{background:#fff;border-radius:24px;padding:18px 16px;margin-bottom:24px;color:var(--mq-ink)}
+.mq-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.mq-card-title{font-size:1rem;font-weight:bold;margin:0}
+
+/* plan status pills */
+.mq-pill{display:inline-block;border-radius:50rem;padding:3px 10px;font-size:.6875rem;font-weight:bold;white-space:nowrap}
+.mq-pill.on{background:#E3F7EA;color:#2E9A57}
+.mq-pill.trial{background:#FFF6D6;color:#9A6300}
+.mq-pill.off{background:#F1F1F1;color:var(--mq-muted)}
+
+/* stat tiles */
+.mq-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.mq-stat{background:var(--mq-soft);border-radius:16px;padding:10px 6px;text-align:center;line-height:1.2}
+.mq-stat-ico{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.8125rem;color:#fff;margin-bottom:4px}
+.mq-stat-ico.q{background:#3EA9F5}
+.mq-stat-ico.p{background:var(--mq-orange)}
+.mq-stat-ico.e{background:#8E6CEF}
+.mq-stat b{display:block;font-size:1.25rem}
+.mq-stat small{display:block;font-size:.6875rem;color:var(--mq-muted);font-weight:bold}
+
+/* bonus entry progress */
+.mq-bonus{margin-top:12px;background:#FFF6D6;border-radius:16px;padding:12px;width:100%;text-align:left}
+.mq-bonus-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8125rem;font-weight:bold}
+.mq-bonus-top span{color:#9A6300}
+.mq-bonus-dots{display:grid;gap:6px;margin-top:8px}
+.mq-bonus-dots i{height:10px;border-radius:6px;background:#F6E2A8}
+.mq-bonus-dots i.on{background:var(--mq-gold)}
+.mq-bonus-note{font-size:.75rem;color:#9A6300;margin-top:6px}
+
+/* subscribe.html: one theme colour (orange buttons), simple option list */
+#btnSubscribe{margin-top:16px}
+.mq-lead{color:#fff;font-size:.9375rem;line-height:1.4;margin:0 4px 18px;opacity:.95}
+
+.mq-trial-card{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:16px;color:var(--mq-ink)}
+.mq-trial-text{flex:1;min-width:0}
+.mq-trial-text em{display:block;font-style:normal;font-size:.6875rem;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;color:var(--mq-orange)}
+.mq-trial-text b{display:block;font-size:1.0625rem;line-height:1.3}
+.mq-trial-text small{display:block;font-size:.8125rem;color:var(--mq-muted)}
+.mq-btn-outline{flex-shrink:0;background:#fff;color:var(--mq-orange);border:2px solid var(--mq-orange);border-radius:50rem;font-weight:bold;font-size:.875rem;padding:8px 14px;white-space:nowrap}
+.mq-btn-outline:hover,.mq-btn-outline:focus{background:var(--mq-soft);color:#e8862b;border-color:var(--mq-orange)}
+
+.mq-section-label{color:#fff;font-size:.75rem;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;margin:22px 4px 10px;opacity:.9}
+.mq-plan-list{display:grid;gap:10px}
+.mq-opt{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid #fff;border-radius:20px;padding:16px 44px 16px 16px;color:var(--mq-ink);transition:border-color .2s,box-shadow .2s}
+.mq-opt.on{border-color:var(--mq-orange);box-shadow:0 0 0 4px rgba(255,158,24,.22)}
+.mq-opt:disabled{opacity:.6}
+.mq-opt-main{flex:1;min-width:0}
+.mq-opt-name{display:block;font-weight:bold;font-size:1.0625rem}
+.mq-opt-name small{font-weight:normal;color:var(--mq-muted);font-size:.8125rem}
+.mq-opt-perks{display:block;margin-top:3px;font-size:.8125rem;color:var(--mq-muted)}
+.mq-opt-price{text-align:right;line-height:1.1;flex-shrink:0}
+.mq-opt-price b{display:block;font-size:1.375rem}
+.mq-opt-price small{font-size:.75rem;color:var(--mq-muted)}
+.mq-check{position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:2px solid #D5D5DE}
+.mq-opt.on .mq-check{border-color:var(--mq-orange);background:var(--mq-orange)}
+.mq-opt.on .mq-check::after{content:'';position:absolute;left:5px;top:2px;width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.mq-legal{font-size:.75rem;color:rgba(255,255,255,.92);text-align:center;margin:16px 8px 0;line-height:1.5}
+.mq-opt-badge{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:50rem;background:var(--mq-orange);color:#fff;font-size:.6875rem;font-weight:bold;line-height:1.4}
+.mq-terms-link{color:#fff;font-weight:bold;text-decoration:underline}
+.mq-terms-link:hover,.mq-terms-link:focus{color:#fff;opacity:.85}
+
+/* bottom sheet popups: slide up on phones, centred card on wider screens */
+.mq-sheet .modal-dialog{display:flex;align-items:flex-end;min-height:100%;margin:0 auto;max-width:480px;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.mq-sheet.fade .modal-dialog{transform:translateY(40px)}
+.mq-sheet.show .modal-dialog{transform:none}
+.mq-sheet .modal-content{position:relative;border:0;border-radius:28px 28px 0 0;padding:14px 20px calc(18px + env(safe-area-inset-bottom));text-align:center;color:var(--mq-ink);max-height:92vh;overflow-y:auto}
+@media (min-width:576px){
+    .mq-sheet .modal-dialog{align-items:center;max-width:400px;padding:1rem}
+    .mq-sheet .modal-content{border-radius:28px;padding:22px 24px}
+    .mq-sheet-grab{display:none !important}
+}
+.mq-sheet-grab{display:block;width:44px;height:5px;border-radius:5px;background:#E4E4EC;margin:0 auto 10px}
+.mq-sheet-art{position:relative;width:150px;height:110px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center}
+.mq-sheet-art::before{content:'';position:absolute;inset:14px 18px 4px;border-radius:50%;background:var(--mq-soft)}
+.mq-sheet-art img,.mq-sheet-ill{position:relative;width:128px;height:100px;object-fit:contain;animation:mqSheetPop .5s .1s cubic-bezier(.2,.9,.3,1.4) backwards}
+.mq-sheet-ill{width:84px;height:84px}
+.mq-sheet-ill .ld-ill{width:100%;height:100%}
+@keyframes mqSheetPop{from{opacity:0;transform:translateY(14px) scale(.7)}}
+.mq-sheet-title{font-size:1.25rem;font-weight:bold;margin:0 0 6px}
+.mq-sheet-text{font-size:.875rem;color:#5d5b70;margin:0 0 14px}
+.mq-sheet-link{display:block;width:100%;margin-top:8px;padding:10px;border:0;background:none;color:var(--mq-muted);font-weight:bold;text-decoration:none}
+.mq-sheet-link:hover{color:var(--mq-ink)}
+.mq-confetti i{position:absolute;left:50%;top:50%;width:7px;height:11px;border-radius:2px;opacity:0;animation:mqConf 1.1s .2s ease-out forwards}
+.mq-confetti i:nth-child(odd){background:var(--mq-orange)}.mq-confetti i:nth-child(even){background:var(--mq-gold)}.mq-confetti i:nth-child(3n){background:#3EA9F5}
+.mq-confetti i:nth-child(1){--x:-70px;--y:-40px}.mq-confetti i:nth-child(2){--x:70px;--y:-46px}.mq-confetti i:nth-child(3){--x:-52px;--y:-62px}.mq-confetti i:nth-child(4){--x:54px;--y:-64px}
+.mq-confetti i:nth-child(5){--x:-82px;--y:6px}.mq-confetti i:nth-child(6){--x:84px;--y:2px}.mq-confetti i:nth-child(7){--x:-20px;--y:-72px}.mq-confetti i:nth-child(8){--x:24px;--y:-74px}
+@keyframes mqConf{0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(220deg)}}
+@media (prefers-reduced-motion:reduce){.mq-sheet-art img,.mq-sheet-ill,.mq-confetti i{animation:none}}
+
+/* gameplay HUD: questions left, entries, bonus progress */
+.mq-hud{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.mq-hud-chip,.mq-hud-bonus{display:inline-flex;align-items:center;gap:5px;background:rgba(19,35,79,0.32);color:#fff;border-radius:50rem;padding:4px 10px;font-size:.75rem;font-weight:bold;white-space:nowrap}
+.mq-hud-chip.pop{animation:mqPop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mqPop{40%{transform:scale(1.25);background:var(--mq-gold);color:var(--mq-ink)}}
+.mq-hud-bar{width:52px;height:6px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden}
+.mq-hud-bar i{display:block;height:100%;width:0;background:var(--mq-gold);border-radius:4px;transition:width .4s}
+
+/* leaderboard: monthly cash prize */
+.mq-cash{background:#E3F7EA;color:#2E9A57;font-weight:bold;font-size:.8125rem;border-radius:50rem;padding:4px 10px;white-space:nowrap}
+.lb-sub{color:#fff;text-align:center;font-size:.875rem;margin:-6px 0 14px;opacity:.9}
+.comp-plan{position:relative;z-index:1;display:block;margin-top:10px;font-size:.8125rem;color:var(--mq-muted);font-weight:bold}
+.comp-plan:empty{display:none}
+
+/* bike mascot (replaces the owl): idles on its suspension, wheels spin, exhaust puffs,
+   headlight eye looks around and blinks, tap = wheelie */
+.bike-all{transform-box:view-box;transform-origin:30px 93px;animation:bikeIdle 1.1s ease-in-out infinite}
+.bike-wheel{transform-box:fill-box;transform-origin:50% 50%;animation:bikeSpin 1.1s linear infinite}
+.comp-card:hover .bike-wheel{animation-duration:.35s}
+.bike-puff circle{transform-box:fill-box;transform-origin:50% 50%;animation:bikePuff 1.4s ease-out infinite}
+.bike-puff circle+circle{animation-delay:.7s}
+.bike-speed path{animation:bikeSpeed 1.1s ease-in-out infinite}
+.bike-eye{transition:transform .12s ease-out;animation:bikeLook 3s .7s ease-in-out backwards}
+.is-live .bike-eye,.is-live.splash .bike-eye{animation:none}
+.splash .bike-eye{animation:bikeLook 2.2s .3s ease-in-out backwards}
+.bike-lids{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:bikeBlink 4s infinite}
+.comp-card.hop .bike-all{animation:bikeWheelie .7s cubic-bezier(.3,1.4,.5,1)}
+.comp-card.hop .bike-wheel{animation-duration:.25s}
+@keyframes bikeIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes bikeSpin{to{transform:rotate(360deg)}}
+@keyframes bikePuff{0%{transform:translate(6px,2px) scale(.4);opacity:0}25%{opacity:1}100%{transform:translate(-8px,-6px) scale(1.3);opacity:0}}
+@keyframes bikeSpeed{0%,100%{opacity:.2;transform:translateX(3px)}50%{opacity:.9;transform:none}}
+@keyframes bikeLook{0%,100%{transform:none}12%,26%{transform:translate(-2.5px,0)}38%,52%{transform:translate(2px,-1px)}64%,76%{transform:translate(0,1.5px)}88%{transform:translate(-1.5px,-1px)}}
+@keyframes bikeBlink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+@keyframes bikeWheelie{0%{transform:none}35%{transform:rotate(-16deg) translateY(-4px)}70%{transform:rotate(-4deg)}100%{transform:none}}
+.comp-ill,.splash-owl{filter:drop-shadow(0 12px 10px rgba(12,9,42,0.35))}
+@media (prefers-reduced-motion:reduce){.bike-all,.bike-wheel,.bike-puff circle,.bike-speed path,.bike-eye,.bike-lids{animation:none}}
+.fb-mascot{width:74px;height:62px;left:2px;top:-4px;object-position:50% 50%;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 6px 8px rgba(12,9,42,.45))}
+
+/* bottom nav: Play · Prize · Account (same look as before, three tabs with a small label) */
+.bottom-nav .col{min-width:25%}
+.bottom-nav .nav-box{padding-top:.75rem;padding-bottom:.625rem}
+.bottom-nav .nav-box-ico{display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom-nav .nav-label{font-size:.6875rem;font-weight:bold;line-height:1.2}
+/* The Shop tab uses a Font Awesome glyph: its font is shorter than the quizy-flash one, so the icon is given the same 33px line box as the other tabs. */
+.bottom-nav .nav-box-ico .fa{display:block;height:33px;line-height:33px}
+.mq-lb-more{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px;font-weight:bold;color:#FF9E18;text-decoration:none;border-top:1px solid #EFEEFC}
+.mq-lb-more:hover{color:#e8862b}
+
+/* Account: My plan card */
+.mq-acct{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(150,150,150,0.25)}
+.mq-acct-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.mq-acct-label{display:block;font-size:.6875rem;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;color:var(--mq-muted)}
+.mq-acct-head b{display:block;font-size:1.0625rem;line-height:1.3}
+.mq-acct-date{font-size:.8125rem;color:var(--mq-muted);margin-top:2px}
+.mq-acct-note{font-size:.8125rem;color:var(--mq-muted);margin:4px 0 12px}
+.mq-acct-stats{display:grid;grid-template-columns:repeat(3,1fr);background:#F7F7FA;border-radius:16px;margin:12px 0;padding:10px 0;text-align:center}
+.mq-acct-stats div+div{border-left:1px solid #E6E6EE}
+.mq-acct-stats b{display:block;font-size:1.0625rem;line-height:1.2}
+.mq-acct-stats span{font-size:.6875rem;color:var(--mq-muted);font-weight:bold}
+.mq-acct-link{display:block;width:100%;margin-top:6px;padding:8px;border:0;background:none;color:var(--mq-muted);font-size:.875rem;font-weight:bold}
+.mq-acct-link:hover{color:#dc3545}
+.mq-pill.on{background:var(--mq-soft);color:#C96A12}
+
+/* Purchase error line (Subscribe, Shop): a white pill so red stays readable on every theme gradient; hidden while empty */
+.mq-buy-err{font-size:.8125rem;color:#dc3545;background:#fff;border-radius:12px;padding:6px 10px;margin-top:10px}
+.mq-buy-err:empty{display:none}
+.login-title{font-size:1.5rem;font-weight:bold;line-height:1.3;color:var(--mq-ink);margin:0 0 16px}
+.login-sub{font-size:.875rem;color:#5d5b70;margin:-8px 0 16px}
+.otp-row{display:flex;align-items:stretch;gap:10px}
+.otp-row .form-control{flex:1;min-width:0}
+.otp-chip{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-width:76px;padding:0 12px;border-radius:16px;background:var(--mq-soft);color:#B84703;font-weight:bold;font-variant-numeric:tabular-nums}
+.mq-level-left{color:#fff;text-align:center;font-size:.875rem;font-weight:bold;margin:-8px 0 18px;opacity:.95}
+.mq-acct-plays{display:flex;align-items:center;justify-content:space-between;background:#F7F7FA;border-radius:14px;padding:10px 14px;margin:12px 0;font-size:.875rem;color:var(--mq-muted)}
+.mq-acct-plays b{color:var(--mq-ink);font-size:1rem}
+
+/* Prize tab: A. Weekly Lucky Draw / B. Monthly Leaderboard Rewards */
+.mq-prize-section{color:#fff;font-size:1.125rem;font-weight:bold;margin:8px 4px 12px}
+.mq-prize-section+*{margin-top:0}
+/* page title under the shared header (Prize, Shop): the same left edge and weight as the section headings, a size larger */
+.mq-page-title{color:#fff;font-size:1.375rem;font-weight:bold;text-align:center;margin:0 4px 16px}
+
+/* Monthly leaderboard card: podium (2-1-3), rows 4-5, your rank */
+.mq-lb-card{background:#fff;border-radius:24px;padding:18px 16px 6px;margin-bottom:24px;color:var(--mq-ink)}
+.mq-lb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.mq-lb-head b{display:block;font-size:1.125rem}
+.mq-lb-head small{display:block;font-size:.75rem;color:var(--mq-muted)}
+.mq-podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:6px;margin:22px 0 0}
+.mq-pod{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.mq-pod-crown{color:#FFB800;font-size:1.375rem;line-height:1;margin-bottom:2px;animation:mqCrown 2.4s ease-in-out infinite}
+@keyframes mqCrown{50%{transform:translateY(-3px) rotate(-6deg)}}
+.mq-pod-ava{display:block;width:58px;height:58px;border-radius:50%;padding:3px;background:var(--ring);box-shadow:0 8px 14px -8px rgba(12,9,42,.45)}
+.mq-pod.r1 .mq-pod-ava{width:74px;height:74px}
+.mq-pod-ava>*,.mq-row-ava>*{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;border:2px solid #fff;color:#fff;font-size:1.25rem;object-fit:cover}
+.mq-pod.r1{--ring:linear-gradient(160deg,#FFE07A,#F5A800);--step:linear-gradient(180deg,#FFE9A8,#FFD466)}
+.mq-pod.r2{--ring:linear-gradient(160deg,#EEF1F6,#AEB8C8);--step:linear-gradient(180deg,#F1F3F8,#DCE1EA)}
+.mq-pod.r3{--ring:linear-gradient(160deg,#F7C9A1,#D27D3E);--step:linear-gradient(180deg,#FBE1CB,#F2C29C)}
+.mq-pod-name{display:block;max-width:100%;margin-top:6px;font-size:.8125rem;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mq-pod-pts{font-size:.6875rem;color:var(--mq-muted)}
+.mq-pod-cash{margin:6px 0 8px;background:#fff;border:1.5px solid #F3D9B8;color:#B76E00;font-weight:bold;font-size:.8125rem;border-radius:50rem;padding:2px 10px}
+.mq-pod.r1 .mq-pod-cash{background:#FF9E18;border-color:#FF9E18;color:#fff;font-size:.9375rem;padding:3px 12px}
+.mq-pod-step{display:flex;align-items:flex-start;justify-content:center;width:100%;border-radius:14px 14px 0 0;background:var(--step);padding-top:6px}
+.mq-pod-step b{font-size:1.375rem;color:rgba(12,9,42,.55)}
+.mq-pod.r1 .mq-pod-step{height:74px}.mq-pod.r2 .mq-pod-step{height:52px}.mq-pod.r3 .mq-pod-step{height:40px}
+.mq-pod.is-me .mq-pod-name{color:#C96A12}
+.mq-lb-you{font-style:normal;background:#FF9E18;color:#fff;font-size:.5625rem;border-radius:50rem;padding:1px 6px;vertical-align:middle}
+.mq-rows{list-style:none;margin:0 -16px;padding:0;border-top:1px solid #EFEEFC}
+.mq-rows li{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #EFEEFC}
+.mq-rows li.is-me{background:var(--mq-soft)}
+.mq-row-rank{width:26px;height:26px;flex-shrink:0;border-radius:50%;background:#F4F4F8;color:var(--mq-muted);font-size:.8125rem;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.mq-row-ava{display:block;width:40px;height:40px;flex-shrink:0;border-radius:50%}
+.mq-row-ava>*{border:0;font-size:1rem}
+.mq-row-name{flex:1;min-width:0;font-weight:bold;font-size:.875rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mq-row-name small{display:block;font-weight:normal;font-size:.75rem;color:var(--mq-muted)}
+.mq-row-cash{flex-shrink:0;color:#B76E00;background:#FFF1C9;font-weight:bold;font-size:.8125rem;border-radius:50rem;padding:3px 10px}
+/* Player / Points header over ranks 4-5 (business feedback), in the muted small type of the card's head line */
+.mq-rows li.mq-rows-head{padding-top:8px;padding-bottom:8px;font-size:.75rem;font-weight:bold;color:var(--mq-muted)}
+.mq-me{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#FFF4E8,#FFE7CF);color:var(--mq-ink);text-decoration:none}
+.mq-me-main{flex:1;min-width:0}
+.mq-me-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.mq-me-top b{font-size:.9375rem}
+.mq-me-top span{font-size:.8125rem;font-weight:bold;color:#C96A12}
+.mq-me-bar{display:block;height:6px;border-radius:6px;background:rgba(255,158,24,.22);margin:6px 0 5px;overflow:hidden}
+.mq-me-bar i{display:block;height:100%;border-radius:6px;background:#FF9E18}
+.mq-me small{display:block;font-size:.75rem;color:#8a6a4d}
+.mq-me-guest{justify-content:space-between;font-size:.9375rem}
+.mq-me-guest:hover{color:var(--mq-ink)}
+.mq-lb-card .mq-lb-more{margin:0 -16px;border-top:0}
+@media (prefers-reduced-motion:reduce){.mq-pod-crown{animation:none}}
+
+/* Home: Daily Competition as a little road scene, the bike rides on it; questions left = fuel gauge */
+.comp-card.mq-hero{margin-top:6px;padding:10px 1rem 22px}
+.mq-scene{position:relative;z-index:1;display:block;width:calc(100% + 1rem);height:188px;margin:0 -.5rem 16px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#FFD39B 0%,#FFEBD2 62%,#FFF4E6 100%)}
+.mq-sun{position:absolute;right:46px;top:26px;width:46px;height:46px;border-radius:50%;background:#FFCC5F;box-shadow:0 0 0 10px rgba(255,204,95,.28),0 0 0 22px rgba(255,204,95,.14);animation:mqSun 3.6s ease-in-out infinite}
+@keyframes mqSun{50%{box-shadow:0 0 0 14px rgba(255,204,95,.3),0 0 0 28px rgba(255,204,95,.12)}}
+.mq-cloud{position:absolute;height:14px;border-radius:14px;background:#fff;opacity:.9;animation:mqCloud linear infinite}
+.mq-cloud::before,.mq-cloud::after{content:'';position:absolute;bottom:4px;border-radius:50%;background:#fff}
+.mq-cloud::before{left:10px;width:20px;height:20px}
+.mq-cloud::after{left:24px;width:26px;height:26px}
+.mq-cloud.c1{width:64px;top:30px;animation-duration:22s}
+.mq-cloud.c2{width:48px;top:58px;animation-duration:30s;animation-delay:-12s;opacity:.75}
+.mq-cloud.c3{width:56px;top:18px;animation-duration:26s;animation-delay:-20s;opacity:.6}
+@keyframes mqCloud{from{left:110%}to{left:-30%}}
+.mq-hill{position:absolute;bottom:40px;border-radius:50% 50% 0 0;width:220%;animation:mqHills linear infinite}
+.mq-hill.h1{height:70px;left:0;background:radial-gradient(60px 44px at 12% 100%,#FFB36B 98%,transparent) repeat-x;background-size:180px 70px;animation-duration:16s;opacity:.75}
+.mq-hill.h2{height:52px;left:0;background:radial-gradient(70px 40px at 30% 100%,#FF9E18 98%,transparent) repeat-x;background-size:150px 52px;animation-duration:9s}
+@keyframes mqHills{to{transform:translateX(-50%)}}
+.mq-road{position:absolute;left:0;right:0;bottom:0;height:42px;background:#2B2F5B;border-top:4px solid #3E4475}
+.mq-lane{position:absolute;left:0;right:0;top:17px;height:4px;background:repeating-linear-gradient(90deg,#FFCC5F 0 22px,transparent 22px 44px);animation:mqLane .5s linear infinite}
+@keyframes mqLane{to{background-position:-44px 0}}
+.mq-wind i{position:absolute;left:18px;height:3px;border-radius:3px;background:rgba(255,255,255,.85);animation:mqWind .9s ease-in infinite}
+.mq-wind i:nth-child(1){top:96px;width:34px}
+.mq-wind i:nth-child(2){top:112px;width:22px;animation-delay:.3s}
+.mq-wind i:nth-child(3){top:128px;width:28px;animation-delay:.6s}
+@keyframes mqWind{0%{transform:translateX(60px);opacity:0}30%{opacity:1}100%{transform:translateX(-30px);opacity:0}}
+.mq-hero .comp-ill{top:auto;bottom:26px;width:150px;height:125px;margin-left:-75px;filter:drop-shadow(0 8px 6px rgba(12,9,42,.35))}
+.mq-hero .bike-puff circle{animation-duration:.9s}
+.mq-hero .bike-wheel{animation-duration:.45s}
+.mq-hero .bike-speed{display:none}
+.mq-hero .comp-time{z-index:2;top:20px;right:20px;background:rgba(255,255,255,.9)}
+.mq-hero .comp-rules{margin:10px 0 14px}
+.mq-fuel{position:relative;z-index:1;display:block;width:100%;background:#FFF6EE;border-radius:16px;padding:10px 12px 12px;margin-bottom:16px;text-align:left}
+.mq-fuel[hidden]{display:none}
+.mq-fuel-top{display:flex;align-items:center;justify-content:space-between;font-size:.8125rem;font-weight:bold;color:#5d5b70}
+.mq-fuel-top .fa{color:#F7731B;margin-right:4px}
+.mq-fuel-top b{font-size:1rem;color:var(--mq-ink)}
+.mq-fuel-bar{position:relative;display:block;height:10px;margin-top:8px;border-radius:10px;background:#FFE2C4;overflow:hidden}
+.mq-fuel-bar::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(255,255,255,.9) calc(10% - 2px) 10%)}
+.mq-fuel-bar i{display:block;height:100%;width:100%;border-radius:10px;background:linear-gradient(90deg,#FFB36B,#F7731B);transition:width .6s ease}
+.mq-fuel.low .mq-fuel-bar i{background:linear-gradient(90deg,#F4513B,#F77B5B)}
+.comp-note{display:block;margin-top:8px;font-size:.75rem;font-weight:bold;line-height:1.3;color:#5d5b70}
+.mq-hero>.comp-note{position:relative;z-index:1;margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){.mq-sun,.mq-cloud,.mq-hill,.mq-lane,.mq-wind i{animation:none}}
+
+/* Play Now disabled when the plan has no questions left */
+.comp-btn.is-disabled{background:#D5D5DE;box-shadow:0 4px 0 #B9B9C6;cursor:not-allowed}
+.comp-btn.is-disabled::after,.comp-btn.is-disabled .fa{animation:none}
+.comp-btn.is-disabled .fa{display:none}
+.comp-card[aria-disabled="true"]{cursor:default}
+
+/* Account: My Subscription card (membership-card look) */
+.mq-subcard{border-radius:24px;overflow:hidden;background:#fff;margin-bottom:24px;color:var(--mq-ink);box-shadow:0 10px 22px -16px rgba(12,9,42,.5)}
+.mq-subcard-head{position:relative;overflow:hidden;padding:16px 18px 18px;color:#fff;background:linear-gradient(135deg,#13234F 0%,#2A4590 100%)}
+.mq-subcard.is-trial .mq-subcard-head{background:linear-gradient(135deg,#F7731B 0%,#FFB36B 100%)}
+.mq-subcard.is-off .mq-subcard-head{background:linear-gradient(135deg,#6B6F86 0%,#9A9EB2 100%)}
+.mq-subcard-deco{position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;border:22px solid rgba(255,255,255,.07)}
+.mq-subcard-deco::after{content:'';position:absolute;right:30px;bottom:-60px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.06)}
+.mq-subcard-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mq-subcard-label{font-size:.6875rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.mq-subcard-status{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border-radius:50rem;padding:3px 10px;font-size:.75rem;font-weight:bold}
+.mq-subcard-status i{width:7px;height:7px;border-radius:50%;background:#FFCC5F}
+.mq-subcard.is-on .mq-subcard-status i{background:#7CE3A1}
+.mq-subcard-plan{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:12px}
+.mq-subcard-plan>b{font-size:1.375rem;line-height:1.15}
+.mq-subcard-price{text-align:right;line-height:1;flex-shrink:0}
+.mq-subcard-price b{display:block;font-size:1.625rem}
+.mq-subcard-price small{font-size:.75rem;opacity:.85}
+.mq-subcard-body{padding:14px 18px 18px}
+.mq-subcard-row{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:.875rem;color:#5d5b70}
+.mq-subcard-row+.mq-subcard-row{border-top:1px solid #F0EFF5}
+.mq-subcard-row b{margin-left:auto;color:var(--mq-ink);font-size:.9375rem}
+.mq-subcard-ico{width:30px;height:30px;border-radius:10px;background:var(--mq-soft);color:#F7731B;display:inline-flex;align-items:center;justify-content:center;font-size:.875rem}
+.mq-subcard-bar{margin:4px 0 16px}
+.mq-subcard-bar.low i{background:linear-gradient(90deg,#F4513B,#F77B5B)}
+.mq-subcard-actions{display:grid;grid-template-columns:1fr;gap:10px}
+.mq-subcard-actions .btn{font-size:1rem;padding:.75rem .5rem}
+.mq-subcard-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 20px 4px}
+.mq-subcard-empty img{width:120px;height:96px;object-fit:contain;margin-bottom:6px}
+.mq-subcard-empty b{font-size:1.125rem}
+.mq-subcard-empty span{font-size:.8125rem;color:var(--mq-muted);margin-top:2px}
+
+/* Full leaderboard page */
+.mq-pool{position:relative;overflow:hidden;border-radius:24px;padding:18px;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,#13234F 0%,#2A4590 100%);box-shadow:0 12px 24px -16px rgba(12,9,42,.6)}
+.mq-pool-deco{position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;border:26px solid rgba(255,255,255,.06)}
+.mq-pool-top{position:relative;display:flex;align-items:center;justify-content:space-between}
+.mq-pool-label{display:block;font-size:.75rem;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;opacity:.8}
+.mq-pool-total{display:block;font-size:2.25rem;line-height:1.1;color:#FFCC5F}
+.mq-pool-trophy{font-size:2.75rem;color:#FFCC5F;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));animation:mqCrown 2.6s ease-in-out infinite}
+.mq-pool-count{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:rgba(255,255,255,.12);border-radius:50rem;padding:4px 12px;font-size:.8125rem}
+.mq-pool-count b{font-size:.9375rem;color:#fff}
+.mq-pool-prizes{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}
+.mq-pool-prizes div{background:rgba(255,255,255,.1);border-radius:12px;padding:7px 2px;text-align:center;line-height:1.15}
+.mq-pool-prizes div:first-child{background:rgba(255,204,95,.22)}
+.mq-pool-prizes small{display:block;font-size:.625rem;opacity:.8;font-weight:bold}
+.mq-pool-prizes b{font-size:.9375rem}
+.mq-lb-podium{padding:4px 16px 0}
+.mq-lb-podium .mq-podium{margin-top:16px}
+.mq-lb-podium[hidden]{display:none}
+.mq-full{overflow:hidden}
+.mq-full .mq-rows{margin:0;border-top:0}
+.mq-rows li.is-cash{background:#FFFBF3}
+.mq-rows li.is-me{background:var(--mq-soft)}
+.mq-rows li[hidden]{display:none}
+.mq-row-gap{flex-shrink:0;font-size:.6875rem;color:var(--mq-muted);font-weight:bold}
+.mq-zone{position:relative;display:flex !important;justify-content:center;padding:4px 16px !important;border-bottom:1px solid #EFEEFC;background:#fff}
+.mq-zone::before{content:'';position:absolute;left:16px;right:16px;top:50%;border-top:2px dashed #F3D9B8}
+.mq-zone span{position:relative;background:#fff;padding:0 8px;font-size:.625rem;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#C96A12}
+.mq-mybar{position:fixed;left:0;right:0;bottom:64px;z-index:98;padding:0 12px 10px}
+.mq-mybar-in{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:10px 12px;box-shadow:0 10px 24px -8px rgba(12,9,42,.35);border:2px solid var(--mq-soft)}
+.mq-mybar-main{flex:1;min-width:0}
+.mq-mybar-main b{display:block;font-size:.9375rem;color:var(--mq-ink)}
+.mq-mybar-main small{display:block;font-size:.75rem;color:var(--mq-muted)}
+.mq-mybar-main .mq-me-bar{margin:6px 0 0}
+.mq-mybar-btn{flex-shrink:0;border-radius:50rem;font-weight:bold;padding:8px 16px}
+.mq-full:not(.searching) li.is-pod{display:none}
+.mq-full.searching .mq-zone{display:none !important}
+
+/* ===== Leaderboard with depth (prize pool, stage, raised rows, glass bar) ===== */
+.mq-pool{background:radial-gradient(120% 90% at 85% 0%,rgba(255,204,95,.25) 0,transparent 55%),linear-gradient(140deg,#1B2E66 0%,#13234F 55%,#0E1A3D 100%);box-shadow:0 18px 30px -18px rgba(12,9,42,.8),inset 0 1px 0 rgba(255,255,255,.12)}
+.mq-pool-shine{position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-18deg);animation:mqShine 4.5s ease-in-out infinite}
+@keyframes mqShine{0%,55%{left:-60%}100%{left:130%}}
+.mq-spark{position:absolute;width:12px;height:12px;fill:#FFCC5F;animation:mqTwinkle 2.4s ease-in-out infinite}
+.mq-spark svg{width:100%;height:100%;display:block}
+.mq-spark.s1{right:96px;top:20px}.mq-spark.s2{right:22px;top:84px;width:9px;height:9px;animation-delay:.8s}.mq-spark.s3{right:120px;top:70px;width:7px;height:7px;animation-delay:1.5s}
+@keyframes mqTwinkle{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.mq-pool-total{font-size:2.5rem;background:linear-gradient(180deg,#FFE9A3,#FFB800);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.mq-pool-trophy{width:78px;height:78px;flex-shrink:0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4)) drop-shadow(0 0 18px rgba(255,204,95,.35))}
+.mq-pool-trophy .ld-ill{width:100%;height:100%}
+.mq-pool-count{background:none;padding:0;gap:10px}
+.mq-tiles{display:inline-flex;gap:5px}
+.mq-tiles span{display:inline-flex;align-items:baseline;gap:1px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:4px 8px;font-size:.6875rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.mq-tiles b{font-size:1rem}
+.mq-pool-prizes div{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.mq-pool-prizes div:first-child{background:linear-gradient(180deg,rgba(255,214,102,.45),rgba(255,184,0,.18));border-color:rgba(255,214,102,.5)}
+
+/* stage: dark, spotlights, confetti dots, 3D podium */
+.mq-stage{position:relative;overflow:hidden;border-radius:24px;padding:10px 14px 0;margin-bottom:18px;background:radial-gradient(80% 60% at 50% 0%,rgba(255,255,255,.16) 0,transparent 70%),linear-gradient(180deg,#2A4590 0%,#13234F 100%);box-shadow:0 18px 30px -18px rgba(12,9,42,.8)}
+.mq-stage[hidden]{display:none}
+.mq-beam{position:absolute;top:-30px;width:90px;height:260px;background:linear-gradient(180deg,rgba(255,236,190,.35),transparent 80%);filter:blur(2px);transform-origin:50% 0;animation:mqBeam 5s ease-in-out infinite}
+.mq-beam.b1{left:6%;transform:rotate(-22deg)}.mq-beam.b2{left:calc(50% - 45px);opacity:.9;animation-delay:-1.5s}.mq-beam.b3{right:6%;transform:rotate(22deg);animation-delay:-3s}
+@keyframes mqBeam{50%{opacity:.45}}
+.mq-dots i{position:absolute;width:6px;height:9px;border-radius:2px;opacity:.85;animation:mqFall 4s linear infinite}
+.mq-dots i:nth-child(odd){background:#FFCC5F}.mq-dots i:nth-child(even){background:#FF9E18}.mq-dots i:nth-child(3n){background:#fff}
+.mq-dots i:nth-child(1){left:12%;animation-delay:0s}.mq-dots i:nth-child(2){left:26%;animation-delay:-1.2s}.mq-dots i:nth-child(3){left:40%;animation-delay:-2.6s}.mq-dots i:nth-child(4){left:55%;animation-delay:-.6s}
+.mq-dots i:nth-child(5){left:66%;animation-delay:-3.1s}.mq-dots i:nth-child(6){left:78%;animation-delay:-1.8s}.mq-dots i:nth-child(7){left:88%;animation-delay:-2.2s}.mq-dots i:nth-child(8){left:33%;animation-delay:-3.6s}
+@keyframes mqFall{0%{top:-12px;transform:rotate(0)}100%{top:70%;transform:rotate(320deg);opacity:0}}
+.mq-stage .mq-podium{position:relative;margin-top:14px}
+.mq-stage .mq-pod-name{color:#fff}
+.mq-stage .mq-pod-pts{color:rgba(255,255,255,.7)}
+.mq-stage .mq-pod.is-me .mq-pod-name{color:#FFCC5F}
+.mq-pod{animation:mqPodIn .6s cubic-bezier(.2,.9,.3,1.3) backwards}
+.mq-pod.r2{animation-delay:.12s}.mq-pod.r3{animation-delay:.24s}
+@keyframes mqPodIn{from{opacity:0;transform:translateY(30px)}}
+.mq-pod-ava{box-shadow:0 0 0 4px rgba(255,255,255,.08),0 0 22px var(--glow,rgba(255,255,255,.15)),0 10px 16px -8px rgba(0,0,0,.6)}
+.mq-pod.r1{--glow:rgba(255,204,95,.65)}.mq-pod.r2{--glow:rgba(200,210,230,.45)}.mq-pod.r3{--glow:rgba(230,150,90,.5)}
+.mq-pod-crown{filter:drop-shadow(0 0 8px rgba(255,204,95,.8))}
+.mq-pod-cash{background:linear-gradient(180deg,#FFF6D6,#FFE29A);border:1px solid #F3C557;color:#8A5300;box-shadow:0 4px 8px -4px rgba(0,0,0,.4),inset 0 1px 0 #fff}
+.mq-pod.r1 .mq-pod-cash{background:linear-gradient(180deg,#FFD866,#F5A800);border-color:#FFE9A3;color:#4A2A00;box-shadow:0 6px 14px -4px rgba(245,168,0,.7),inset 0 1px 0 rgba(255,255,255,.7)}
+.mq-pod-step{position:relative;border-radius:10px 10px 0 0;box-shadow:inset 0 8px 0 rgba(255,255,255,.55),inset 0 -14px 20px rgba(0,0,0,.12),inset -10px 0 14px rgba(0,0,0,.08)}
+.mq-pod-step::before{content:'';position:absolute;left:4px;right:4px;top:-7px;height:9px;border-radius:8px 8px 2px 2px;background:var(--step);filter:brightness(1.12);transform:perspective(60px) rotateX(35deg)}
+.mq-pod-step b{position:relative;margin-top:6px;font-size:1.625rem;color:rgba(255,255,255,.95);text-shadow:0 2px 0 rgba(0,0,0,.18),0 -1px 0 rgba(255,255,255,.4)}
+.mq-pod.r2 .mq-pod-step b{color:#7F8AA0;text-shadow:0 1px 0 #fff}
+.mq-pod.r1 .mq-pod-step{--step:linear-gradient(180deg,#FFE48A,#F7B500)}
+.mq-pod.r3 .mq-pod-step{--step:linear-gradient(180deg,#F6C9A2,#D9844A)}
+
+/* rows as raised cards on the page */
+.mq-full{background:transparent;box-shadow:none;overflow:visible}
+.mq-full .mq-rows{display:grid;gap:8px}
+.mq-full .mq-rows li{background:#fff;border:0;border-radius:18px;padding:11px 14px;box-shadow:0 8px 16px -12px rgba(12,9,42,.55),inset 0 -2px 0 rgba(12,9,42,.04);animation:mqRowIn .45s cubic-bezier(.2,.9,.3,1.2) backwards;animation-delay:calc(var(--i,0) * .05s + .3s)}
+@keyframes mqRowIn{from{opacity:0;transform:translateY(14px)}}
+.mq-full .mq-rows li.is-cash{background:linear-gradient(90deg,#FFF7E6,#fff 70%)}
+.mq-full .mq-rows li.is-me{background:linear-gradient(#FFF4E8,#FFF4E8) padding-box,linear-gradient(135deg,#FF9E18,#FFCC5F) border-box;border:2px solid transparent;box-shadow:0 10px 22px -10px rgba(247,115,27,.55)}
+.mq-full .mq-row-rank{background:linear-gradient(180deg,#F7F7FB,#E8E8F0);color:#5d5b70;box-shadow:inset 0 1px 0 #fff,0 2px 4px -2px rgba(0,0,0,.25)}
+.mq-full li.is-cash .mq-row-rank{background:linear-gradient(180deg,#FFE9B8,#FFC970);color:#7A4A00}
+.mq-full .mq-row-ava{box-shadow:0 4px 8px -4px rgba(0,0,0,.35)}
+.mq-full .mq-row-cash{background:linear-gradient(180deg,#FFF6D6,#FFE29A);color:#8A5300;box-shadow:inset 0 1px 0 #fff,0 3px 6px -3px rgba(0,0,0,.3)}
+.mq-full .mq-zone{background:none;border:0;padding:2px 8px !important;box-shadow:none;animation:none}
+.mq-full .mq-zone::before{border-top-color:rgba(255,255,255,.7)}
+.mq-full .mq-zone span{background:#FFA654;color:#fff;border-radius:50rem;padding:2px 10px}
+
+/* your rank: glass bar with a shining progress */
+.mq-mybar-in{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,.9);box-shadow:0 14px 30px -10px rgba(12,9,42,.45)}
+.mq-me-bar i{position:relative;background:linear-gradient(90deg,#FFB36B,#F7731B);overflow:hidden}
+.mq-me-bar i::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:mqBarShine 2.2s ease-in-out infinite}
+@keyframes mqBarShine{to{left:120%}}
+@media (prefers-reduced-motion:reduce){.mq-pool-shine,.mq-spark,.mq-beam,.mq-dots i,.mq-pod,.mq-full .mq-rows li,.mq-me-bar i::after{animation:none}}
+.mq-full .mq-rows li.mq-zone{background:none;box-shadow:none;border:0}
+.mq-stage-in{margin:16px -4px 0;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.mq-lb-card .mq-stage-in+.mq-rows{border-top:0}
+.mq-hero .comp-ill{width:172px;height:143px;margin-left:-86px;bottom:22px}
+
+/* Grand prize: big product photo on top, details below */
+.ld-prize-grand{flex-direction:column;align-items:stretch;text-align:center;padding:14px 14px 16px}
+.ld-prize-grand .ld-prize-ico.lg.photo{width:100%;height:auto;aspect-ratio:16/11;padding:10px;border-radius:14px;background:radial-gradient(70% 70% at 50% 45%,#fff 0,#FFF3E2 100%);box-shadow:inset 0 -14px 22px -14px rgba(247,115,27,.35)}
+.ld-prize-grand .ld-prize-ico.lg.photo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 12px rgba(12,9,42,.25));animation:mqPrizeFloat 4s ease-in-out infinite}
+@keyframes mqPrizeFloat{50%{transform:translateY(-4px)}}
+.ld-prize-grand .ld-prize-name{font-size:1.5rem}
+@media (prefers-reduced-motion:reduce){.ld-prize-grand .ld-prize-ico.lg.photo img{animation:none}}
+
+/* Home: Daily Competition banner (replaces the road scene) */
+.mq-banner{position:relative;z-index:1;display:block;width:calc(100% + 1rem);margin:0 -.5rem 14px;border-radius:18px;overflow:hidden;box-shadow:0 10px 18px -12px rgba(160,60,0,.6);transform:translate(calc(var(--px)*-6px),calc(var(--py)*-4px));transition:transform .3s ease-out}
+.mq-banner img{display:block;width:100%;height:auto;aspect-ratio:900/507;object-fit:cover}
+/* The default banner is the owl mascot (not a wide photo): show it whole instead of cropping it to the banner ratio. */
+.mq-banner.is-default{box-shadow:none}
+.mq-banner.is-default img{object-fit:contain;padding:8px 0}
+.mq-banner-shine{position:absolute;top:0;bottom:0;left:-50%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:mqShine 5s ease-in-out infinite}
+.mq-hero .comp-time{top:20px;right:20px}
+@media (prefers-reduced-motion:reduce){.mq-banner-shine{animation:none}}
+.mq-chip-time{font-variant-numeric:tabular-nums}
+
+/* Splash: logo only. Spins like a coin, rushes toward the viewer, then settles in slow motion */
+.splash-glow{margin-top:-150px}
+.splash-stage{position:relative;display:block;perspective:700px;margin-bottom:6px}
+.splash-logo.mq-splash-logo{display:block;height:auto;width:260px;max-width:72vw;margin:0;background:none;padding:0;transform-origin:50% 50%;
+    animation:mqLogoSpin 1.15s cubic-bezier(.3,.1,.4,1) both,mqLogoRush .32s 1.15s cubic-bezier(.5,0,.9,.4) forwards,mqLogoSettle 1.2s 1.47s cubic-bezier(.12,.75,.2,1) forwards,mqLogoGlow 2.4s 2.6s ease-in-out infinite}
+@keyframes mqLogoSpin{0%{opacity:0;transform:scale(.32) rotateY(-720deg)}25%{opacity:1}100%{opacity:1;transform:scale(.42) rotateY(0deg)}}
+@keyframes mqLogoRush{0%{transform:scale(.42);filter:blur(0)}100%{transform:scale(1.45);filter:blur(5px) drop-shadow(0 0 30px rgba(255,255,255,.9))}}
+@keyframes mqLogoSettle{0%{transform:scale(1.45);filter:blur(4px) drop-shadow(0 0 30px rgba(255,255,255,.9))}100%{transform:scale(1);filter:blur(0) drop-shadow(0 8px 14px rgba(120,40,0,.35))}}
+@keyframes mqLogoGlow{50%{filter:drop-shadow(0 0 16px rgba(255,255,255,.75)) drop-shadow(0 8px 14px rgba(120,40,0,.35))}}
+/* light burst + ring at the moment it rushes forward */
+.splash-rays{position:absolute;left:50%;top:50%;width:620px;height:620px;margin:-340px 0 0 -310px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.28) 0 5deg,transparent 5deg 18deg);-webkit-mask:radial-gradient(circle,transparent 18%,#000 30%,transparent 70%);mask:radial-gradient(circle,transparent 18%,#000 30%,transparent 70%);opacity:0;animation:mqRays .9s 1.2s ease-out both,mqRaysSpin 14s 1.2s linear infinite}
+@keyframes mqRays{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:.45;transform:scale(1)}}
+@keyframes mqRaysSpin{to{rotate:360deg}}
+.splash-ring{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-130px 0 0 -100px;border-radius:50%;border:3px solid rgba(255,255,255,.85);opacity:0;animation:mqRing .8s 1.4s ease-out forwards}
+@keyframes mqRing{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(2.6)}}
+.splash-bar{animation:splashUp .5s 1.6s ease-out backwards}
+.splash-bar i{animation-duration:2.9s !important}
+@media (prefers-reduced-motion:reduce){.splash-logo.mq-splash-logo,.splash-rays,.splash-ring{animation:none;opacity:1}.splash-ring{display:none}}
+/* Grand Prize card uses the same banner as the Play tab */
+.ld-prize-grand .ld-prize-ico.lg.photo{aspect-ratio:900/507;padding:0;background:none;box-shadow:0 8px 16px -10px rgba(160,60,0,.6);overflow:hidden;position:relative}
+.ld-prize-grand .ld-prize-ico.lg.photo img{object-fit:cover;filter:none;animation:none;border-radius:14px}
+.ld-prize-grand .ld-prize-ico.lg.photo::after{content:'';position:absolute;top:0;bottom:0;left:-50%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:mqShine 5s ease-in-out infinite}
+
+/* Level picker: grand prize below the levels */
+.mq-level-prize{display:block;margin-top:6px;background:#fff;border-radius:24px;overflow:hidden;color:var(--mq-ink);text-decoration:none;box-shadow:0 12px 24px -14px rgba(12,9,42,.5);position:relative}
+#level.show .mq-level-prize{animation:lvlIn .45s .3s cubic-bezier(.2,.9,.3,1.25) backwards}
+.mq-level-prize:hover,.mq-level-prize:focus{color:var(--mq-ink)}
+.mq-level-prize-img{position:relative;display:block;overflow:hidden}
+.mq-level-prize-img img{display:block;width:100%;height:auto;aspect-ratio:900/507;object-fit:cover}
+.mq-level-prize-img::after{content:'';position:absolute;top:0;bottom:0;left:-50%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:mqShine 5s ease-in-out infinite}
+.mq-level-prize-text{display:block;padding:12px 48px 14px 16px;line-height:1.25}
+.mq-level-prize-text em{display:inline-block;font-style:normal;font-weight:bold;font-size:.6875rem;color:#5A2A00;background:#FFD866;border-radius:50rem;padding:2px 8px}
+.mq-level-prize-text b{display:block;font-size:1.25rem;margin-top:4px}
+.mq-level-prize-text small{display:block;font-size:.8125rem;color:var(--mq-muted)}
+.mq-level-prize-go{position:absolute;right:16px;bottom:22px;width:30px;height:30px;border-radius:50%;background:var(--mq-soft);color:#F7731B;display:flex;align-items:center;justify-content:center}
+@media (prefers-reduced-motion:reduce){.mq-level-prize-img::after{animation:none}}
+/* compact: small banner thumbnail on the left, text on the right (one row like the level cards) */
+.mq-level-prize{display:flex;align-items:center;gap:12px;padding:10px;border-radius:20px}
+.mq-level-prize-img{flex-shrink:0;width:118px;border-radius:14px}
+.mq-level-prize-text{flex:1;min-width:0;padding:0 34px 0 0}
+.mq-level-prize-text b{font-size:1.0625rem;margin-top:3px}
+.mq-level-prize-text small{font-size:.75rem}
+.mq-level-prize-go{top:50%;bottom:auto;right:12px;margin-top:-15px}
+/* Prize tab: Grand Prize as a side-by-side card (banner left, details right) */
+.ld-prize-grand{flex-direction:row;align-items:center;text-align:left;gap:12px;padding:10px}
+.ld-prize-grand .ld-prize-ico.lg.photo{width:46%;max-width:180px;flex-shrink:0}
+.ld-prize-grand>div{flex:1;min-width:0}
+.ld-prize-grand .ld-prize-name{font-size:1.25rem}
+.ld-prize-grand .ld-prize-qty{font-size:.75rem}
+
+/* Level picker prize card: gift icon when the grand prize has no picture */
+.mq-level-prize-img .fa-gift{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:900/507;background:var(--mq-soft);color:#F7731B;font-size:1.75rem}
+/* Business feedback v3: every call to action is Cellcard orange (#FF9E18), on every theme */
+.button-primary,.button-primary:hover,.button-primary:focus,.btn-on-bg,.btn-on-bg:hover,.btn-on-bg:focus{--edge:#C77700;--glow:rgba(255,158,24,.6);background:linear-gradient(160deg,#FFB547,#FF9E18);color:#fff}
+.comp-btn{background:linear-gradient(160deg,#FFB547,#FF9E18);box-shadow:0 3px 0 #C77700,0 8px 14px -8px rgba(255,158,24,.6)}
+.comp-card:active .comp-btn{box-shadow:0 1px 0 #C77700}
+/* Login: the eSIM line under the button */
+.login-esim{margin:14px 0 0;text-align:center;font-size:.875rem;font-weight:bold;color:var(--mq-ink)}
+/* Home: the logo on a full-width white strip (business feedback v3) */
+.header.mq-header-white{position:relative;margin-top:0;padding:14px 0 12px}
+.header.mq-header-white::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#fff;border-radius:0 0 24px 24px;box-shadow:0 6px 16px -10px rgba(12,9,42,.35)}
+/* the full-width strip must not add a horizontal scroll (clip, unlike hidden, keeps sticky/fixed children working) */
+.content-wrapper{overflow-x:clip}
+/* Home: weekly leaderboard prize strip under the title of the Play Now card */
+.mq-lb-strip{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;margin:0 0 14px;padding:8px 12px;border-radius:16px;background:var(--mq-soft);color:var(--mq-ink);text-decoration:none;font-size:.8125rem}
+.mq-lb-strip b{width:100%;text-align:center}
+.mq-lb-strip span{display:flex;gap:10px}
+.mq-lb-strip i{font-style:normal;font-weight:bold}
+
+/* Avatar photo picker (Home, Account) */
+.mq-ava{position:relative;flex-shrink:0}
+.mq-ava-form{margin:0}
+.mq-ava-form label{cursor:pointer;margin:0}
+.mq-ava-err{position:absolute;left:0;top:100%;width:max-content;max-width:220px;z-index:2;margin-top:6px;padding:6px 10px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(12,9,42,.2);font-size:.8125rem;font-weight:bold;color:#c81e2b}
+
+/* Shop: one card per plan, a tap buys it */
+.mq-shop-list{display:grid;gap:12px}
+.mq-shop-card{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;width:100%;text-align:left;background:#fff;border:0;border-radius:20px;padding:16px;color:var(--mq-ink);text-decoration:none;box-shadow:0 10px 22px -16px rgba(12,9,42,.5)}
+.mq-shop-card .mq-opt-main{flex:1 1 auto;min-width:0}
+.mq-shop-buy{flex-basis:100%;text-align:center;padding:10px;border-radius:50rem;font-weight:bold;color:#fff;background:linear-gradient(160deg,#FFB547,#FF9E18);box-shadow:0 3px 0 #C77700}
+.mq-shop-card:disabled{opacity:.6}
+
+/* Prize page: the grand prize first and very big, its picture centered (the Play-tab rule caps it at 180px, so the cap is lifted) */
+.mq-grand-big .ld-prize-grand{display:block;text-align:center}
+/* the picture fills its frame edge to edge (cover), the frame's rounded corners clip it */
+.mq-grand-big .ld-prize-ico.lg.photo{display:block;width:100%;max-width:none;aspect-ratio:16/9;margin:0 auto 14px;padding:0;overflow:hidden;border-radius:16px;background:none}
+.mq-grand-big .ld-prize-ico.lg.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.mq-grand-big .ld-prize-name{font-size:1.75rem;line-height:1.2}
+.mq-grand-big .ld-prize-qty{font-size:1rem}
+
+/* Prize page: the top 10 lucky draw entries list (rows reuse the leaderboard row styles) */
+.mq-entries .mq-rows li.mq-ent-you{border-top:2px solid #FFCC5F}
+
+/* History: one calendar card per day, under a summary card of the filtered days (business feedback v3) */
+.hist-page.card-simple-outer{background:transparent;border-radius:0}
+.hist-page .history{margin:0;padding:0}
+.hist-page .hist-empty{background:#fff;border-radius:24px}
+.hist-sum{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;padding:16px;margin-bottom:12px;color:var(--mq-ink);box-shadow:0 10px 22px -16px rgba(12,9,42,.5)}
+.hist-ring{--p:0;flex-shrink:0;display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--mq-orange) calc(var(--p)*1%),var(--mq-soft) 0)}
+.hist-ring b{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#fff;font-size:1.0625rem}
+.hist-sum-body{min-width:0;display:flex;flex-direction:column;gap:4px}
+.hist-sum-range{align-self:flex-start;padding:2px 10px;border-radius:50rem;background:var(--mq-soft);color:var(--mq-orange);font-weight:bold;font-size:.75rem}
+.hist-sum-plays{font-size:1.125rem}
+.hist-chips-line{display:flex;flex-wrap:wrap;gap:6px}
+.hist-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:50rem;font-size:.8125rem;font-weight:bold;background:#F3F6FA;color:var(--mq-ink);white-space:nowrap}
+.hist-chip.is-plays{background:var(--mq-soft);color:#C77700}
+.hist-chip.is-right{background:#E3F6EA;color:#047857}
+.hist-chip.is-wrong{background:#FDE7E9;color:#c81e2b}
+.hist-day{display:flex;align-items:center;gap:14px;padding:12px;margin-bottom:12px;border:0;border-radius:24px;background:#fff;box-shadow:0 10px 22px -16px rgba(12,9,42,.5);animation:hist-in .45s ease-out both;animation-delay:calc(var(--i,0)*60ms)}
+.hist-day[hidden]{display:none}
+.hist-cal{flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:72px;overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 4px 12px -4px rgba(12,9,42,.35);line-height:1.15;color:var(--mq-ink)}
+.hist-cal-dow{align-self:stretch;padding:3px 0;background:var(--mq-orange);color:#fff;font-style:normal;font-size:.75rem;font-weight:bold;text-align:center}
+.hist-cal b{font-size:1.75rem;margin-top:2px}
+.hist-cal small{padding-bottom:6px;font-size:.6875rem;font-weight:bold;color:var(--mq-muted)}
+.hist-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.hist-bar{display:flex;align-items:center;gap:8px}
+.hist-bar-track{flex:1;height:10px;border-radius:50rem;overflow:hidden;background:#EEF0F4}
+.hist-bar-track i{display:block;height:100%;border-radius:50rem;background:var(--mq-orange)}
+.hist-bar em{flex-shrink:0;min-width:2.5em;text-align:right;font-style:normal;font-size:.8125rem;font-weight:bold;color:var(--mq-orange)}
+.hist-bar.is-green .hist-bar-track i{background:#2EAF61}
+.hist-bar.is-green em{color:#047857}
+.hist-bar.is-red .hist-bar-track i{background:#E5484D}
+.hist-bar.is-red em{color:#c81e2b}
+.hist-mood{margin:0;font-size:.8125rem;font-weight:bold;color:var(--mq-muted)}
+@keyframes hist-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hist-day{animation:none}}
+/* Prize page: the top 10 entries inside the Weekly Lucky Draw card (owner request) */
+.ld-hero .mq-entries{margin-top:14px}
+.ld-hero .mq-entries .mq-lb-card{margin-bottom:0;box-shadow:0 5px 12px rgba(12,9,42,.12)}
+/* Top 10 entries: a ticket icon before each count; the card clips its rows so a highlighted last row follows the rounded corners */
+.mq-ent-count{display:inline-flex;align-items:center;gap:5px}
+.mq-ent-count .fa{font-size:.875rem;transform:rotate(-15deg)}
+.mq-entries .mq-lb-card{overflow:hidden}
+
+/* Sunset Glow (orange theme): light #FEF2E8 background, so on-background text is dark */
+/* Only what sits straight on the page background changes; white cards, the orange .ld-hero, the navy cards (.mq-subcard-head,
+   .mq-pool, .mq-stage) and coloured pills keep their colours. The five other themes keep the white texts. */
+/* page titles and their back arrow (every page with a .page-header) */
+[data-theme="orange"] .page-header{color:var(--mq-ink)}
+[data-theme="orange"] .page-header-back{color:var(--mq-ink)}
+/* white Bootstrap texts on the page: above the login card, the app version page (marked .mq-on-bg in the views) */
+[data-theme="orange"] .mq-on-bg{color:var(--mq-ink) !important}
+/* Subscribe, Shop */
+[data-theme="orange"] .mq-lead{color:var(--mq-ink)}
+[data-theme="orange"] .mq-section-label{color:#5d5b70;opacity:1}
+[data-theme="orange"] .mq-legal{color:#5d5b70}
+[data-theme="orange"] .mq-terms-link,[data-theme="orange"] .mq-terms-link:hover,[data-theme="orange"] .mq-terms-link:focus{color:var(--mq-ink)}
+/* Prize page section titles, the dashed cash-zone line between the leaderboard rows */
+[data-theme="orange"] .mq-prize-section{color:var(--mq-ink)}
+[data-theme="orange"] .mq-page-title{color:var(--mq-ink)}
+[data-theme="orange"] .mq-full .mq-zone::before{border-top-color:#F3D9B8}
+/* History, FAQ / Terms / Rules, Language, Contact */
+[data-theme="orange"] .hist-count{color:#5d5b70}
+[data-theme="orange"] .rules-intro{color:var(--mq-ink)}
+[data-theme="orange"] .rules-help,[data-theme="orange"] .rules-help:hover{color:var(--mq-ink)}
+[data-theme="orange"] .lang-current{color:var(--mq-ink)}
+[data-theme="orange"] .contact-hero{color:var(--mq-ink)}
+[data-theme="orange"] .contact-hero-sub{color:#5d5b70}
+/* play page: it has no background of its own, so its header (score chip, progress, counters) and the exit link sit on the page */
+[data-theme="orange"] .page-header-score{color:var(--mq-ink)}
+[data-theme="orange"] .play-score{background:#fff}
+[data-theme="orange"] .game-gain{color:#C77700;text-shadow:none}
+[data-theme="orange"] .play-progress i:not(.ok):not(.bad):not(.now){background:#E8C9A0}
+[data-theme="orange"] .play-progress i.now{background:var(--mq-orange);box-shadow:0 0 12px rgba(255,158,24,.6)}
+[data-theme="orange"] .play-count,[data-theme="orange"] .mq-hud-chip,[data-theme="orange"] .mq-hud-bonus{background:#fff;color:var(--mq-ink);box-shadow:0 0 0 1px #F3D9B8}
+[data-theme="orange"] .play-exit{color:#5d5b70}
+/* result page: the line under the ribbon, the light rays behind the avatar */
+[data-theme="orange"] .res-ann{color:var(--mq-ink);text-shadow:none}
+[data-theme="orange"] .res-rays{background:repeating-conic-gradient(from 0deg,rgba(255,158,24,.14) 0deg 10deg,transparent 10deg 24deg)}
+/* splash: orange glow, rays, ring and loading bar instead of white ones */
+[data-theme="orange"] .splash-glow{background:rgba(255,158,24,.22)}
+[data-theme="orange"] .splash-rays{background:repeating-conic-gradient(rgba(255,158,24,.22) 0 5deg,transparent 5deg 18deg)}
+[data-theme="orange"] .splash-ring{border-color:rgba(255,158,24,.7)}
+[data-theme="orange"] .splash-bar{background:#F3D9B8}
+[data-theme="orange"] .splash-bar i{background:var(--mq-orange)}
+/* standard popup header: it used --qp-top, now #FEF2E8 behind a white title, so it stays orange for this theme */
+[data-theme="orange"] .modal-standard .modal-header{background:#F7731B !important}
+/* Account: the current theme's colour dot in the menu row would vanish on the white card */
+[data-theme="orange"] .menu-theme i{box-shadow:inset 0 0 0 2px #F3D9B8}
+/* theme picker: the #FEF2E8 swatch gets a visible ring and a dark check; it is shown under every theme, so this is the
+   one rule not scoped to [data-theme="orange"] (it is scoped to the orange swatch) */
+.theme-opt[data-theme-id="orange"] .theme-swatch{border:2px solid #F3D9B8;color:#C96A12}
+/* on-background classes of pages that are switched off today (quiz browse, search, level picker), kept readable */
+[data-theme="orange"] .lb-sub,[data-theme="orange"] .lb-title,[data-theme="orange"] .mq-level-left{color:var(--mq-ink)}
+[data-theme="orange"] .contact-info,[data-theme="orange"] .contact-faq,[data-theme="orange"] .contact-faq:hover{color:var(--mq-ink)}
+[data-theme="orange"] .search-empty{color:#5d5b70}
+[data-theme="orange"] .quiz-detail-favorite{color:var(--mq-ink)}
+[data-theme="orange"] #level .modal-level-title{color:var(--mq-ink)}
+[data-theme="orange"] .modal-level-title.text-white{color:var(--mq-ink) !important}
+/* white cards and plan options on the cream page: a soft edge and shadow so they do not vanish (the selected plan keeps its orange ring) */
+[data-theme="orange"] .mq-opt{border-color:#F3D9B8;box-shadow:0 6px 14px -10px rgba(12,9,42,.35)}
+[data-theme="orange"] .mq-opt.on{border-color:var(--mq-orange);box-shadow:0 0 0 4px rgba(255,158,24,.22)}
+[data-theme="orange"] .card-simple,[data-theme="orange"] .mq-lb-card{box-shadow:0 6px 14px -10px rgba(12,9,42,.35)}
+
+/* podium: a place nobody holds yet (redesign: the podium always shows all three) */
+.mq-pod.is-empty .mq-pod-ava{background:rgba(255,255,255,.18);box-shadow:none}
+.mq-pod.is-empty .mq-pod-ava>*{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.55)}
+.mq-pod.is-empty .mq-pod-name{color:rgba(255,255,255,.55)}
+.mq-pod.is-empty .mq-pod-cash{opacity:.7}
+.mq-pod.is-empty .mq-pod-crown{opacity:.45}

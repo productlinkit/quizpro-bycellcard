@@ -634,3 +634,10 @@
 [data-theme="orange"] .mq-opt{border-color:#F3D9B8;box-shadow:0 6px 14px -10px rgba(12,9,42,.35)}
 [data-theme="orange"] .mq-opt.on{border-color:var(--mq-orange);box-shadow:0 0 0 4px rgba(255,158,24,.22)}
 [data-theme="orange"] .card-simple,[data-theme="orange"] .mq-lb-card{box-shadow:0 6px 14px -10px rgba(12,9,42,.35)}
+
+/* podium: a place nobody holds yet (redesign: the podium always shows all three) */
+.mq-pod.is-empty .mq-pod-ava{background:rgba(255,255,255,.18);box-shadow:none}
+.mq-pod.is-empty .mq-pod-ava>*{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.55)}
+.mq-pod.is-empty .mq-pod-name{color:rgba(255,255,255,.55)}
+.mq-pod.is-empty .mq-pod-cash{opacity:.7}
+.mq-pod.is-empty .mq-pod-crown{opacity:.45}

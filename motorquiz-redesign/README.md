@@ -29,6 +29,10 @@ Changed files:
   to the Prize page (`lucky-draw.index`), which opens on the grand prize and then the weekly leaderboard, for
   guests too. This replaces the weekly prize strip.
 - `resources/views/portal/lucky-draw/_prizes.blade.php`: the Grand Prize card shows the same prize art as Home
+- `resources/views/portal/lucky-draw/_weekly.blade.php`, `resources/views/portal/leaderboard/index.blade.php`: the podium
+  always shows places 1, 2 and 3; a place nobody holds yet is an empty step (grey avatar, "—"; on the Leaderboard
+  page it keeps its cash prize). Home's top 3 likewise always has three rows.
+- `public/theme/css/motorquiz.css`: styles for those empty podium places (`.mq-pod.is-empty`, appended at the end)
 - `lang/en/portal.php`, `lang/km/portal.php`: `home.hero_play_quiz`, `home.hero_win_motorbike`,
   `home.hero_every_week`, `home.view_full_leaderboard`
 

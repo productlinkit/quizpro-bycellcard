@@ -92,7 +92,9 @@ html body.mq-home::before{content:'';position:fixed;inset:0;height:auto;z-index:
 .mq-home-lb-rows li.is-me .mq-home-lb-name{color:var(--mq-h-orange-deep)}
 .mq-home-lb-pts{flex-shrink:0;min-width:68px;text-align:center;padding:4px 12px;border-radius:50rem;font-family:var(--mq-h-ui);font-weight:700;font-size:.9375rem;color:var(--mq-h-text);background:#EEEEF1}
 .mq-home-lb-rows li.r1 .mq-home-lb-pts{background:linear-gradient(180deg,#FFE9A8,#FFD970)}
-.mq-home-lb-empty{margin:6px 0 4px;text-align:center;font-family:var(--mq-h-ui);font-size:.875rem;color:var(--mq-muted)}
+/* a place nobody holds yet */
+.mq-home-lb-rows li.is-empty .mq-home-lb-name,.mq-home-lb-rows li.is-empty .mq-home-lb-pts{color:#A6A4B5}
+.mq-home-lb-rows li.is-empty .mq-home-lb-ava{background:#EFEFF2}
 
 /* Play Now: floats just above the bottom nav (about 76px tall) while the page scrolls; breathing scale, a light
    running around its stroke, and the existing sweep shine */
