@@ -5,18 +5,19 @@
 
     // Six themes. The default (Sunset Glow) shows the Home artwork (soft clouds) over the top part, fading into white.
     // Two colour themes each have their own light pattern at the top (bubbles, ribbons) over a soft tint, fading into
-    // white the same way. Three are calm illustrated scenes: a sky that lightens
+    // white the same way, and a matching landscape at the bottom (a cloud bank, waves). Three are calm illustrated scenes: a sky that lightens
     // downwards, a small picture in the top corners and a low landscape just above the bottom nav, with the middle
     // left empty so the scene never competes with the content.
     //   base: page colour   deep: stronger colour for popup headers   tint: CSS filter on the clouds
     //   top/decor: a colour theme's tint at the top and its pattern (SVG)
-    //   sky/scene/ground/fill: a scene theme's sky colour, top and bottom pictures (SVG, so they stay sharp) and the
-    //   colour of the landscape's lowest layer, which fills the screen below it
+    //   ground/fill: the landscape at the bottom (colour and scene themes) and its lowest colour, which fills the
+    //   screen below it
+    //   sky/scene: a scene theme's sky colour and top picture (SVG, so it stays sharp)
     var COVER = '/img/motorquiz/home-bg.webp', COVER_WIDE = '/img/motorquiz/home-bg-wide.webp', DIR = '/theme/images/themes/';
     var THEMES = [
         { id: 'orange', name: 'Sunset Glow', base: '#FBF6F3', deep: '#FEF2E8', tint: 'none' },
-        { id: 'sky', name: 'Sky', base: '#FFFFFF', deep: '#3A8FD6', top: '#DDEFFC', decor: 'decor-sky.svg' },
-        { id: 'mint', name: 'Mint', base: '#FFFFFF', deep: '#2FA06B', top: '#DDF6EA', decor: 'decor-mint.svg' },
+        { id: 'sky', name: 'Sky', base: '#FFFFFF', deep: '#3A8FD6', top: '#DDEFFC', decor: 'decor-sky.svg', ground: 'decor-sky-ground.svg', fill: '#EBF5FD' },
+        { id: 'mint', name: 'Mint', base: '#FFFFFF', deep: '#2FA06B', top: '#DDF6EA', decor: 'decor-mint.svg', ground: 'decor-mint-ground.svg', fill: '#A8E5C8' },
         { id: 'sunny', name: 'Sunny Day', base: '#F4FBFE', deep: '#3A8FD6', sky: '#D3F0FC', scene: 'scene-sunny-top.svg', ground: 'scene-sunny-ground.svg', fill: '#A6DB86' },
         { id: 'beach', name: 'Beach', base: '#F7FCFD', deep: '#2E8FA8', sky: '#D8F2F7', scene: 'scene-beach-top.svg', ground: 'scene-beach-ground.svg', fill: '#F6E5C3' },
         { id: 'mountain', name: 'Mountain', base: '#FAF8FE', deep: '#7A5BD0', sky: '#E6DCF8', scene: 'scene-mountain-top.svg', ground: 'scene-mountain-ground.svg', fill: '#C6B3EC' }
@@ -45,18 +46,21 @@
             out += 'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:58vh;z-index:-1;pointer-events:none;background:url(' + DIR + t.decor + ') center top/max(100%,460px) auto no-repeat,linear-gradient(180deg,' + t.top + ',rgba(255,255,255,0));filter:none;' + FADE_DOWN + '}' +
                 p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:70%;background:url(' + DIR + t.decor + ') center top/100% auto no-repeat,linear-gradient(180deg,' + t.top + ',rgba(255,255,255,0));' + FADE_DOWN + '}';
         } else if (t.scene) {
-            // the sky fills the page and lightens downwards; the top picture sits at the top, the landscape a little above
-            // the bottom nav so it shows over it, and its lowest colour fills the screen below it (no empty band)
+            // the sky fills the page and lightens downwards; the top picture sits at the top
             out += 'html' + d + '{background:linear-gradient(180deg,' + t.sky + ' 0,' + t.base + ' 75vh) ' + t.base + ' no-repeat fixed}' +
                 'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:60vw;max-height:300px;z-index:-1;pointer-events:none;background:url(' + DIR + t.scene + ') center top/min(100%,500px) auto no-repeat;-webkit-mask-image:none;mask-image:none;filter:none}' +
-                'html' + d + ' body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(min(30vw,160px) + 96px);z-index:-1;pointer-events:none;background:url(' + DIR + t.ground + ') center top/100% min(30vw,160px) no-repeat,linear-gradient(' + t.fill + ',' + t.fill + ') center bottom/100% 100px no-repeat}' +
                 p + '{background:linear-gradient(180deg,' + t.sky + ' 0,' + t.base + ' 100%)}' +
-                p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:url(' + DIR + t.scene + ') center top/100% auto no-repeat}' +
-                p + '::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:url(' + DIR + t.ground + ') center bottom/100% 100% no-repeat}';
+                p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:url(' + DIR + t.scene + ') center top/100% auto no-repeat}';
         } else {
             out += 'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:64vh;z-index:-1;pointer-events:none;' + clouds(t, COVER) + '}' +
                 '@media (min-aspect-ratio:1/1){html' + d + ' body::before{background-image:url(' + COVER_WIDE + '),' + SKY + '}}' +
                 p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:70%;' + clouds(t, COVER) + '}';
+        }
+        if (t.ground) {
+            // the landscape sits a little above the bottom nav so it shows over it, and its lowest colour fills the
+            // screen below it (no empty band)
+            out += 'html' + d + ' body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(min(30vw,160px) + 96px);z-index:-1;pointer-events:none;background:url(' + DIR + t.ground + ') center top/100% min(30vw,160px) no-repeat,linear-gradient(' + t.fill + ',' + t.fill + ') center bottom/100% 100px no-repeat}' +
+                p + '::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:url(' + DIR + t.ground + ') center bottom/100% 100% no-repeat}';
         }
         if (t.id !== THEMES[0].id) {
             out += ON_BG.split(',').map(function (q) { return d + ' ' + q; }).join(',') + '{color:' + INK + ' !important}';
