@@ -5,7 +5,7 @@
 
     // The first theme is the default (Sunset Glow, a light #FEF2E8 page); the rest are tiled wallpapers
     var THEMES = [
-        { id: 'orange', name: 'Sunset Glow', bg: '#FEF2E8', top: '#FEF2E8' },
+        { id: 'orange', name: 'Sunset Glow', bg: '#FEF2E8', top: '#FEF2E8', cover: '/img/motorquiz/home-bg.webp', coverWide: '/img/motorquiz/home-bg-wide.webp' },
         { id: 'squiggle-blue', name: 'Blue Squiggle', bg: '#FFFFFF', top: '#1F5C7A', img: 'squiggle-blue.svg', tile: 480 },
         { id: 'squiggle-retro', name: 'Retro Squiggle', bg: '#F5F3EA', top: '#C2662D', img: 'squiggle-retro.svg', tile: 560 },
         { id: 'green-wave', name: 'Green Wave', bg: '#F3EBD3', top: '#3F8A3A', img: 'green-wave.svg', tile: 96 },
@@ -15,6 +15,7 @@
 
     // Wallpaper: colour plus an optional vector pattern tiled at `tile` px (scale shrinks it for the picker previews)
     function bgCss(t, scale) {
+        if (t.cover) return 'background-color:' + t.bg + ';background-image:url(' + t.cover + ');background-size:cover;background-position:center top;background-repeat:no-repeat';
         return 'background-color:' + t.bg + (t.img ? ';background-image:url(/theme/images/themes/' + t.img + ');background-size:' + Math.round(t.tile * (scale || 1)) + 'px' : '');
     }
 
@@ -23,7 +24,10 @@
         return '[data-theme="' + t.id + '"]{--qp-bg:' + t.bg + ';--qp-top:' + t.top + '}' +
             '[data-theme="' + t.id + '"] body{' + bgCss(t) + ';background-attachment:fixed}' +
             '[data-theme="' + t.id + '"] body::before{background:linear-gradient(180deg,' + t.top + ' 0%,transparent 100%)}' +
-            '.theme-prev[data-prev="' + t.id + '"]{' + bgCss(t, 0.5) + '}';
+            '.theme-prev[data-prev="' + t.id + '"]{' + bgCss(t, 0.5) + '}' +
+            (t.coverWide ? '@media (min-aspect-ratio:1/1){[data-theme="' + t.id + '"] body{background-image:url(' + t.coverWide + ')}}' : '') +
+            // Home paints its own full-screen art; it only keeps it on the default theme, other themes show their wallpaper
+            (t.cover ? '' : '[data-theme="' + t.id + '"] body.mq-home::before{background:none !important}');
     }).join('');
     var st = document.createElement('style');
     st.textContent = css;

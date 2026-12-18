@@ -5,10 +5,10 @@
 .mq-home{--mq-h-ink:#141A3A;--mq-h-text:#1C1F33;--mq-h-orange:#FF7A1E;--mq-h-orange-deep:#F2551A;--mq-h-font:"Poppins","Nunito",sans-serif;--mq-h-ui:"Inter","Nunito",sans-serif}
 html[lang="km"] body.mq-home{--mq-h-font:"Poppins","Noto Sans Khmer","Nunito",sans-serif;--mq-h-ui:"Inter","Noto Sans Khmer","Nunito",sans-serif}
 
-/* page background: the artwork (portrait on phones, landscape on wide screens), fixed behind the content whatever theme is chosen */
-html body.mq-home{background:#FBF6F3}
-html body.mq-home::before{content:'';position:fixed;inset:0;height:auto;z-index:0;background:url(../../img/motorquiz/home-bg.webp) center top/cover no-repeat}
-@media (min-aspect-ratio:1/1){html body.mq-home::before{background-image:url(../../img/motorquiz/home-bg-wide.webp);background-position:center}}
+/* page background: the artwork (portrait on phones, landscape on wide screens), fixed behind the content on the default theme; the other themes show their own wallpaper (see theme.js) */
+html[data-theme="orange"] body.mq-home{background:#FBF6F3}
+html[data-theme="orange"] body.mq-home::before{content:'';position:fixed;inset:0;height:auto;z-index:0;background:url(../../img/motorquiz/home-bg.webp) center top/cover no-repeat}
+@media (min-aspect-ratio:1/1){html[data-theme="orange"] body.mq-home::before{background-image:url(../../img/motorquiz/home-bg-wide.webp);background-position:center}}
 
 /* header: the logo straight on the background (no white strip) */
 /* roomier page: 20px side gutters (instead of 12px) */
