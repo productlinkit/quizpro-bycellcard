@@ -98,8 +98,8 @@ html body.mq-home::before{content:'';position:fixed;inset:0;height:auto;z-index:
 
 /* Play Now: floats just above the bottom nav (about 76px tall) while the page scrolls; breathing scale, a light
    running around its stroke, and the existing sweep shine */
-.mq-home .comp-btn{position:fixed;z-index:98;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));translate:-50% 0;width:min(440px,calc(100% - 40px));font-family:var(--mq-h-font);font-weight:700;font-size:1.75rem;line-height:1.2;gap:14px;padding:.8rem 1.5rem;background:linear-gradient(180deg,#FFA040 0%,var(--mq-h-orange) 55%,var(--mq-h-orange-deep) 100%);box-shadow:0 5px 0 #C9470C,0 16px 26px -12px rgba(240,90,20,.8),inset 0 2px 0 rgba(255,255,255,.35);animation:mqPulse 1.6s ease-in-out infinite}
-.mq-home .comp-card:active .comp-btn{box-shadow:0 1px 0 #C9470C}
+.mq-home .comp-btn{position:fixed;z-index:98;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));translate:-50% 0;width:min(440px,calc(100% - 40px));font-family:var(--mq-h-font);font-weight:700;font-size:1.75rem;line-height:1.2;gap:14px;padding:.8rem 1.5rem;background:linear-gradient(180deg,#FFB347 0%,#FF9E18 55%,#F28F0C 100%);box-shadow:0 5px 0 #C77700,0 16px 26px -12px rgba(255,158,24,.8),inset 0 2px 0 rgba(255,255,255,.35);animation:mqPulse 1.6s ease-in-out infinite}
+.mq-home .comp-card:active .comp-btn{box-shadow:0 1px 0 #C77700}
 .mq-home .comp-btn::before{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;padding:3px;background:conic-gradient(from var(--mq-ring),rgba(255,255,255,.3) 0deg,rgba(255,255,255,.3) 240deg,#FFF6C8 300deg,#fff 320deg,rgba(255,255,255,.3) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:mqRing 2.2s linear infinite}
 .mq-home .comp-btn .fa{font-size:1.5rem}
 .mq-home .comp-btn.is-disabled{animation:none}
