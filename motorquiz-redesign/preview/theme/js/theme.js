@@ -3,46 +3,59 @@
     function raw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
     function setRaw(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }
 
-    // Six themes, one look: the Home artwork (soft clouds) on the top part of the page, fading into white below.
-    // Each colour theme tints the same artwork with a hue turn, so no extra images are needed. The first theme is
-    // the default (Sunset Glow, the artwork as it is).
-    //   base: page colour below the clouds   deep: stronger colour for popup headers   tint: CSS filter on the clouds
+    // Six themes on a white page. Three show the Home artwork (soft clouds) over the top part, tinted to the theme's
+    // colour and fading into white. Three show a light, sparse pattern at the bottom (fading upwards) under a soft
+    // tint at the top. The first theme is the default (Sunset Glow, the artwork as it is).
+    //   base: page colour   deep: stronger colour for popup headers   tint: CSS filter on the clouds
+    //   top: tint at the top of a pattern theme   img/tile: the pattern and its tile size (px)
     var COVER = '/img/motorquiz/home-bg.webp', COVER_WIDE = '/img/motorquiz/home-bg-wide.webp';
     var THEMES = [
         { id: 'orange', name: 'Sunset Glow', base: '#FBF6F3', deep: '#FEF2E8', tint: 'none' },
         { id: 'sky', name: 'Sky', base: '#FFFFFF', deep: '#3A8FD6', tint: 'hue-rotate(185deg) saturate(1.9)' },
         { id: 'mint', name: 'Mint', base: '#FFFFFF', deep: '#2FA06B', tint: 'hue-rotate(120deg) saturate(1.6)' },
-        { id: 'lavender', name: 'Lavender', base: '#FFFFFF', deep: '#7A5BD0', tint: 'hue-rotate(240deg) saturate(1.7)' },
-        { id: 'rose', name: 'Rose', base: '#FFFFFF', deep: '#D9588A', tint: 'hue-rotate(-35deg) saturate(1.8)' },
-        { id: 'sand', name: 'Sand', base: '#FFFFFF', deep: '#B58A3C', tint: 'hue-rotate(15deg) saturate(1.1)' }
+        { id: 'squiggle-blue', name: 'Blue Squiggle', base: '#FFFFFF', deep: '#1F5C7A', top: '#E4F0F8', img: 'soft-squiggle-blue.svg', tile: 520 },
+        { id: 'squiggle-retro', name: 'Retro Squiggle', base: '#FFFFFF', deep: '#C2662D', top: '#FBEBDD', img: 'soft-squiggle-retro.svg', tile: 560 },
+        { id: 'birds', name: 'Birds', base: '#FFFFFF', deep: '#A44A26', top: '#FCE8DC', img: 'soft-birds.svg', tile: 460 }
     ];
     var INK = '#141A3A';
 
     // Text that sits straight on the page background: dark on every theme (all page colours are light)
     var ON_BG = '.page-header,.page-header-back,.mq-on-bg,.mq-lead,.mq-section-label,.mq-legal,.mq-prize-section,.mq-page-title,.mq-hl-1,.mq-hl-3,.intro,.note,.faq';
 
-    // The clouds: a fixed layer over the top of the page that fades out towards the white below
-    var FADE = '-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)';
-    // A soft peach sky under the artwork, so the top reads as coloured: the tint turns both into the theme's colour.
+    // Clouds: a layer over the top of the page fading out towards the white below, with a soft peach sky under the
+    // artwork so the top reads as coloured (the tint turns both into the theme's colour)
+    var FADE_DOWN = '-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)';
+    var FADE_UP = '-webkit-mask-image:linear-gradient(to top,#000 20%,transparent);mask-image:linear-gradient(to top,#000 20%,transparent)';
     var SKY = 'linear-gradient(180deg,#FFD7B5 0,#FFE9D8 45%,rgba(255,244,236,0) 100%)';
     function clouds(t, cover) {
-        return 'background:url(' + cover + ') center top/cover no-repeat,' + SKY + ';filter:' + t.tint + ';' + FADE;
+        return 'background:url(' + cover + ') center top/cover no-repeat,' + SKY + ';filter:' + t.tint + ';' + FADE_DOWN;
+    }
+    // Pattern: a faint strip at the bottom of the page, fading out upwards (scale shrinks it for the previews)
+    function pattern(t, scale) {
+        return 'background:url(/theme/images/themes/' + t.img + ') center bottom/' + Math.round(t.tile * scale) + 'px repeat;' + FADE_UP;
     }
 
+    // The layers sit at z-index -1: behind every page's content, above only the page colour.
     var css = THEMES.map(function (t) {
-        var d = '[data-theme="' + t.id + '"]';
+        var d = '[data-theme="' + t.id + '"]', p = '.theme-prev[data-prev="' + t.id + '"]';
         var out = 'html' + d + '{background:' + t.base + ';--qp-bg:' + t.base + ';--qp-top:' + t.deep + '}' +
             'html' + d + ' body,html' + d + ' body.mq-home{background:transparent}' +
-            'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:64vh;z-index:0;pointer-events:none;' + clouds(t, COVER) + '}' +
-            '@media (min-aspect-ratio:1/1){html' + d + ' body::before{background-image:url(' + COVER_WIDE + '),' + SKY + '}}' +
-            // picker preview: a small page with the same clouds over white
-            '.theme-prev[data-prev="' + t.id + '"]{background:' + t.base + '}' +
-            '.theme-prev[data-prev="' + t.id + '"]::before{content:"";position:absolute;left:0;right:0;top:0;height:70%;' + clouds(t, COVER) + '}';
+            p + '{background:' + t.base + '}';
+        if (t.img) {
+            out += 'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:46vh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,' + t.top + ',rgba(255,255,255,0));-webkit-mask-image:none;mask-image:none;filter:none}' +
+                'html' + d + ' body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:40vh;z-index:-1;pointer-events:none;' + pattern(t, 1) + '}' +
+                p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,' + t.top + ',rgba(255,255,255,0))}' +
+                p + '::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;' + pattern(t, .32) + '}';
+        } else {
+            out += 'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:64vh;z-index:-1;pointer-events:none;' + clouds(t, COVER) + '}' +
+                '@media (min-aspect-ratio:1/1){html' + d + ' body::before{background-image:url(' + COVER_WIDE + '),' + SKY + '}}' +
+                p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:70%;' + clouds(t, COVER) + '}';
+        }
         if (t.id !== THEMES[0].id) {
             out += ON_BG.split(',').map(function (q) { return d + ' ' + q; }).join(',') + '{color:' + INK + ' !important}';
         }
         return out;
-    }).join('') + '.theme-prev>*{position:relative}.dot-theme.theme-prev::before{height:100%;-webkit-mask-image:none;mask-image:none}';
+    }).join('') + '.theme-prev>*{position:relative}.dot-theme.theme-prev::before{height:100%;-webkit-mask-image:none;mask-image:none}.dot-theme.theme-prev::after{display:none}';
     var st = document.createElement('style');
     st.textContent = css;
     document.head.appendChild(st);
