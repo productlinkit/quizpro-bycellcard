@@ -33,7 +33,8 @@
 
   /* ===== Profile card ===== */
   .profile{display:flex;align-items:center;gap:16px;padding:16px}
-  .avatar{position:relative;width:64px;height:64px;flex:none;cursor:pointer}
+  /* display:block: the label is inline by default, which leaves the camera badge without a box to sit in (Safari put it in the card corner) */
+  .avatar{position:relative;display:block;width:64px;height:64px;flex:none;cursor:pointer}
   .avatar img{width:64px;height:64px;border-radius:50%;display:block}
   .avatar .cam{position:absolute;right:-6px;bottom:-4px;width:24px;height:24px;border-radius:50%;
        background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.12)}
