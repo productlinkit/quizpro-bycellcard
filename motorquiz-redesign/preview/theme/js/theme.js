@@ -17,7 +17,6 @@
         { id: 'squiggle-blue', name: 'Blue Squiggle', base: '#EEF4F7', top: '#CFE3EE', deep: '#1F5C7A', bg: '#FFFFFF', img: 'squiggle-blue.svg', tile: 480, edge: 'bottom' },
         { id: 'squiggle-retro', name: 'Retro Squiggle', base: '#F7F4EC', top: '#F3DCC9', deep: '#C2662D', bg: '#F5F3EA', img: 'squiggle-retro.svg', tile: 560, edge: 'bottom' },
         { id: 'birds', name: 'Birds', base: '#F6E6DC', top: '#F3D3C3', deep: '#A44A26', bg: '#BF5C34', img: 'birds.svg', tile: 380, edge: 'bottom' },
-        { id: 'green-wave', name: 'Green Wave', base: '#F7F1DE', top: '#DCEBCB', deep: '#3F8A3A', bg: '#F3EBD3', img: 'green-wave.svg', tile: 96, edge: 'side' },
         { id: 'fish', name: 'Fish', base: '#FEF6D8', top: '#FBE9A8', deep: '#4A78B8', bg: '#FDF0BE', img: 'fish.svg', tile: 420, edge: 'side' }
     ];
     var INK = '#141A3A';
