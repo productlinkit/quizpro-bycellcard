@@ -52,6 +52,8 @@
             // the sky fills the page and lightens downwards; the top picture sits at the top
             out += 'html' + d + '{background:linear-gradient(180deg,' + t.sky + ' 0,' + t.base + ' 75vh) ' + t.base + ' no-repeat fixed}' +
                 'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:60vw;max-height:300px;z-index:-1;pointer-events:none;background:url(' + DIR + t.scene + ') ' + (t.tile ? 'left top/400px auto repeat-x' : 'center top/min(100%,500px) auto no-repeat') + ';-webkit-mask-image:none;mask-image:none;filter:none}' +
+                // wide screens stay minimal: the top picture sits only in the two top corners, the middle stays clear
+                '@media (min-width:768px){html' + d + ' body::before{background:url(' + DIR + t.scene + ') left top/420px auto no-repeat,url(' + DIR + t.scene + ') right top/420px auto no-repeat}}' +
                 p + '{background:linear-gradient(180deg,' + t.sky + ' 0,' + t.base + ' 100%)}' +
                 p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:url(' + DIR + t.scene + ') ' + (t.tile ? 'left top/180% auto repeat-x' : 'center top/100% auto no-repeat') + '}';
         } else {
@@ -70,11 +72,6 @@
         }
         return out;
     }).join('') +
-        // Wide screens stay minimal: the top and bottom pictures keep to a band around the app column and fade out
-        // towards the sides instead of filling the whole width.
-        '@media (min-width:768px){html[data-theme] body::before,html[data-theme] body::after{left:50%;right:auto;width:min(100vw,960px);transform:translateX(-50%)}' +
-        'html[data-theme] body::after{-webkit-mask-image:linear-gradient(to right,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(to right,transparent,#000 28%,#000 72%,transparent)}' +
-        'html[data-theme] body::before{-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent),linear-gradient(to right,transparent,#000 28%,#000 72%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,#000 55%,transparent),linear-gradient(to right,transparent,#000 28%,#000 72%,transparent);mask-composite:intersect}}' +
         '.theme-prev>*{position:relative}.dot-theme.theme-prev::before{height:100%;-webkit-mask-image:none;mask-image:none}.dot-theme.theme-prev::after{display:none}';
     var st = document.createElement('style');
     st.textContent = css;
