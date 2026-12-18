@@ -27,12 +27,13 @@
 
     var MASK_BOTTOM = '-webkit-mask-image:linear-gradient(to top,#000 25%,transparent);mask-image:linear-gradient(to top,#000 25%,transparent)';
     var MASK_SIDE = '-webkit-mask-image:linear-gradient(to left,#000 30%,transparent);mask-image:linear-gradient(to left,#000 30%,transparent)';
+    var MASK_SIDE_L = '-webkit-mask-image:linear-gradient(to right,#000 30%,transparent);mask-image:linear-gradient(to right,#000 30%,transparent)';
     // The accent image: a coloured strip with the pattern on it, fading out towards the content (scale shrinks it for the previews)
-    function accent(t, sel, size, scale) {
+    function accent(t, sel, size, scale, left) {
         var img = 'background-color:' + t.bg + ';background-image:url(/theme/images/themes/' + t.img + ');background-size:' + Math.round(t.tile * (scale || 1)) + 'px;';
         var box = t.edge === 'bottom'
             ? 'left:0;right:0;bottom:0;height:' + size[0] + ';' + MASK_BOTTOM
-            : 'top:0;bottom:0;right:0;width:' + size[1] + ';' + MASK_SIDE;
+            : (left ? 'top:0;bottom:0;left:0;width:' + size[1] + ';' + MASK_SIDE_L : 'top:0;bottom:0;right:0;width:' + size[1] + ';' + MASK_SIDE);
         return sel + '{content:"";position:absolute;pointer-events:none;' + box + ';' + img + '}';
     }
 
@@ -48,8 +49,13 @@
             '.theme-prev[data-prev="' + t.id + '"]{background:' + (t.cover ? 'url(' + t.cover + ') center top/cover no-repeat ' + t.base : 'linear-gradient(180deg,' + t.top + ' 0,' + t.base + ' 70%) ' + t.base) + '}';
         if (t.img) {
             // the live page: a fixed strip behind the content (z-index -1, above only the page colour)
-            out += 'html' + d + ' body::after{' + accent(t, '', ['26vh', 'min(18vw,96px)']).slice(1, -1).replace('position:absolute', 'position:fixed;z-index:-1') + '}';
-            out += accent(t, '.theme-prev[data-prev="' + t.id + '"]::after', ['34%', '26%'], 0.5);
+            out += 'html' + d + ' body::after{' + accent(t, '', ['26vh', 'min(14vw,72px)']).slice(1, -1).replace('position:absolute', 'position:fixed;z-index:-1') + '}';
+            out += accent(t, '.theme-prev[data-prev="' + t.id + '"]::after', ['34%', '22%'], 0.5);
+            // side images always come in a pair, left and right; only the bottom image may stand alone
+            if (t.edge === 'side') {
+                out += 'html' + d + ' body::before{' + accent(t, '', ['26vh', 'min(14vw,72px)'], 1, true).slice(1, -1).replace('position:absolute', 'position:fixed;z-index:-1') + '}';
+                out += accent(t, '.theme-prev[data-prev="' + t.id + '"]::before', ['34%', '22%'], 0.5, true);
+            }
         }
         if (t.id !== THEMES[0].id) {
             out += ON_BG.split(',').map(function (q) { return d + ' ' + q; }).join(',') + '{color:' + INK + ' !important}';
