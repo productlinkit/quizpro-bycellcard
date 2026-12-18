@@ -5,10 +5,7 @@
 .mq-home{--mq-h-ink:#141A3A;--mq-h-text:#1C1F33;--mq-h-orange:#FF7A1E;--mq-h-orange-deep:#F2551A;--mq-h-font:"Poppins","Nunito",sans-serif;--mq-h-ui:"Inter","Nunito",sans-serif}
 html[lang="km"] body.mq-home{--mq-h-font:"Poppins","Noto Sans Khmer","Nunito",sans-serif;--mq-h-ui:"Inter","Noto Sans Khmer","Nunito",sans-serif}
 
-/* page background: the artwork (portrait on phones, landscape on wide screens), fixed behind the content on the default theme; the other themes show their own wallpaper (see theme.js) */
-html[data-theme="orange"] body.mq-home{background:#FBF6F3}
-html[data-theme="orange"] body.mq-home::before{content:'';position:fixed;inset:0;height:auto;z-index:0;background:url(../../img/motorquiz/home-bg.webp) center top/cover no-repeat}
-@media (min-aspect-ratio:1/1){html[data-theme="orange"] body.mq-home::before{background-image:url(../../img/motorquiz/home-bg-wide.webp);background-position:center}}
+/* page background: the chosen wallpaper fills the top of the screen and fades out (set in theme.js) */
 
 /* header: the logo straight on the background (no white strip) */
 /* roomier page: 20px side gutters (instead of 12px) */
@@ -59,7 +56,7 @@ html[data-theme="orange"] body.mq-home::before{content:'';position:fixed;inset:0
 .mq-prize-stage-bike{position:relative;z-index:1;display:block;aspect-ratio:1100/553;animation:mqFloat 3.6s ease-in-out infinite}
 .mq-home .mq-prize-stage-bike img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(170,70,0,.28))}
 /* wallpaper themes: no pale fade above the nav and no whitish glow, they would show as white patches on the pattern */
-html:not([data-theme="orange"]) .mq-home .comp-card.mq-hero::after{display:none}
+.mq-home .comp-card.mq-hero::after{display:none}
 html:not([data-theme="orange"]) .mq-prize-stage-halo{box-shadow:none;background:radial-gradient(circle at 50% 58%,rgba(255,205,120,.85) 0,rgba(255,170,70,.6) 42%,rgba(255,150,50,.28) 62%,rgba(255,150,50,0) 72%)}
 .mq-prize-stage-glint{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:150% 0;-webkit-mask:url(../../img/motorquiz/home-motorbike.webp) center/100% 100% no-repeat;mask:url(../../img/motorquiz/home-motorbike.webp) center/100% 100% no-repeat;animation:mqGlint 3.2s .6s ease-in-out infinite}
 .mq-sparkle{position:absolute;z-index:2;width:18px;height:18px;margin:-9px 0 0 -9px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #FFD36B);opacity:0;animation:mqTwinkle 2.6s ease-in-out infinite}
@@ -132,3 +129,7 @@ html:not([data-theme="orange"]) .mq-prize-stage-halo{box-shadow:none;background:
   .mq-home .comp-btn,.mq-home .comp-btn::before,.mq-prize-stage-bike,.mq-prize-stage-halo,.mq-prize-stage-glint,.mq-sparkle,.mq-hl-2::after,.mq-hl-burst i{animation:none}
   .mq-sparkle{opacity:.8}
 }
+
+/* glass: frosted panels over the wallpaper */
+.mq-home .home-profile,.mq-home .mq-home-lb,.mq-home .bottom-nav-bg{background:rgba(255,255,255,.5) !important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 12px 30px -14px rgba(60,30,10,.35),inset 0 0 0 1px rgba(255,255,255,.7) !important}
+.mq-home .mq-home-lb-rows li:not(.r1){background:rgba(255,255,255,.55)}

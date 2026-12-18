@@ -5,12 +5,12 @@
 
     // The first theme is the default (Sunset Glow, a light #FEF2E8 page); the rest are tiled wallpapers
     var THEMES = [
-        { id: 'orange', name: 'Sunset Glow', bg: '#FEF2E8', top: '#FEF2E8', cover: '/img/motorquiz/home-bg.webp', coverWide: '/img/motorquiz/home-bg-wide.webp' },
-        { id: 'squiggle-blue', name: 'Blue Squiggle', ink: '#141A3A', bg: '#FFFFFF', top: '#1F5C7A', img: 'squiggle-blue.svg', tile: 480 },
-        { id: 'squiggle-retro', name: 'Retro Squiggle', ink: '#141A3A', bg: '#F5F3EA', top: '#C2662D', img: 'squiggle-retro.svg', tile: 560 },
-        { id: 'green-wave', name: 'Green Wave', ink: '#141A3A', bg: '#F3EBD3', top: '#3F8A3A', img: 'green-wave.svg', tile: 96 },
-        { id: 'birds', name: 'Birds', ink: '#FFFFFF', halo: '#6B2610', bg: '#BF5C34', top: '#A44A26', img: 'birds.svg', tile: 380 },
-        { id: 'fish', name: 'Fish', ink: '#141A3A', bg: '#FDF0BE', top: '#4A78B8', img: 'fish.svg', tile: 420 }
+        { id: 'orange', name: 'Sunset Glow', bg: '#FEF2E8', top: '#FEF2E8', base: '#FBF6F3', cover: '/img/motorquiz/home-bg.webp', coverWide: '/img/motorquiz/home-bg-wide.webp' },
+        { id: 'squiggle-blue', name: 'Blue Squiggle', ink: '#141A3A', base: '#EEF4F7', bg: '#FFFFFF', top: '#1F5C7A', img: 'squiggle-blue.svg', tile: 480 },
+        { id: 'squiggle-retro', name: 'Retro Squiggle', ink: '#141A3A', base: '#F7F4EC', bg: '#F5F3EA', top: '#C2662D', img: 'squiggle-retro.svg', tile: 560 },
+        { id: 'green-wave', name: 'Green Wave', ink: '#141A3A', base: '#F7F1DE', bg: '#F3EBD3', top: '#3F8A3A', img: 'green-wave.svg', tile: 96 },
+        { id: 'birds', name: 'Birds', ink: '#FFFFFF', base: '#F6E6DC', halo: '#6B2610', bg: '#BF5C34', top: '#A44A26', img: 'birds.svg', tile: 380 },
+        { id: 'fish', name: 'Fish', ink: '#141A3A', base: '#FEF6D8', bg: '#FDF0BE', top: '#4A78B8', img: 'fish.svg', tile: 420 }
     ];
 
     // Wallpaper: colour plus an optional vector pattern tiled at `tile` px (scale shrinks it for the picker previews)
@@ -31,8 +31,10 @@
             '.theme-prev[data-prev="' + t.id + '"]{' + bgCss(t, 0.5) + '}' +
             (t.coverWide ? '@media (min-aspect-ratio:1/1){[data-theme="' + t.id + '"] body{background-image:url(' + t.coverWide + ')}}' : '') +
             (t.ink ? ON_BG.split(',').map(function (q) { return '[data-theme="' + t.id + '"] ' + q; }).join(',') + '{color:' + t.ink + ' !important;text-shadow:0 1px 2px ' + (t.halo || t.bg) + ',0 0 8px ' + (t.halo || t.bg) + ',0 0 3px ' + (t.halo || t.bg) + '}' : '') +
-            // Home paints its own full-screen art; it only keeps it on the default theme, other themes show their wallpaper
-            (t.cover ? '' : '[data-theme="' + t.id + '"] body.mq-home::before{background:none !important}');
+            // Home: the wallpaper only fills the top part of the screen and fades into a plain light page below
+            '[data-theme="' + t.id + '"] body.mq-home{background:' + t.base + ';background-image:none}' +
+            '[data-theme="' + t.id + '"] body.mq-home::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:64vh;z-index:0;pointer-events:none;' + bgCss(t) + ';-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent);mask-image:linear-gradient(to bottom,#000 58%,transparent)}' +
+            (t.coverWide ? '@media (min-aspect-ratio:1/1){[data-theme="' + t.id + '"] body.mq-home::before{background-image:url(' + t.coverWide + ')}}' : '');
     }).join('');
     var st = document.createElement('style');
     st.textContent = css;
