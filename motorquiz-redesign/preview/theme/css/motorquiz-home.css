@@ -58,6 +58,9 @@ html[data-theme="orange"] body.mq-home::before{content:'';position:fixed;inset:0
 .mq-prize-stage-halo{position:absolute;z-index:0;left:50%;top:-12%;width:64%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 50% 58%,#FFF8D9 0,#FFE3A0 30%,#FFC774 55%,rgba(255,190,100,.4) 68%,rgba(255,190,100,0) 72%);box-shadow:0 0 50px 10px rgba(255,236,200,.75);animation:mqHalo 3.6s ease-in-out infinite alternate}
 .mq-prize-stage-bike{position:relative;z-index:1;display:block;aspect-ratio:1100/553;animation:mqFloat 3.6s ease-in-out infinite}
 .mq-home .mq-prize-stage-bike img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(170,70,0,.28))}
+/* wallpaper themes: no pale fade above the nav and no whitish glow, they would show as white patches on the pattern */
+html:not([data-theme="orange"]) .mq-home .comp-card.mq-hero::after{display:none}
+html:not([data-theme="orange"]) .mq-prize-stage-halo{box-shadow:none;background:radial-gradient(circle at 50% 58%,rgba(255,205,120,.85) 0,rgba(255,170,70,.6) 42%,rgba(255,150,50,.28) 62%,rgba(255,150,50,0) 72%)}
 .mq-prize-stage-glint{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:150% 0;-webkit-mask:url(../../img/motorquiz/home-motorbike.webp) center/100% 100% no-repeat;mask:url(../../img/motorquiz/home-motorbike.webp) center/100% 100% no-repeat;animation:mqGlint 3.2s .6s ease-in-out infinite}
 .mq-sparkle{position:absolute;z-index:2;width:18px;height:18px;margin:-9px 0 0 -9px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #FFD36B);opacity:0;animation:mqTwinkle 2.6s ease-in-out infinite}
 .mq-sparkle.s1{left:61%;top:21%;animation-delay:.2s}
