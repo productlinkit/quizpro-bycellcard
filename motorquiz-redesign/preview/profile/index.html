@@ -289,7 +289,7 @@
   function closeSheet(id){document.getElementById(id).classList.remove('show')}
   // Theme picker: wallpapers come from theme.js and are saved in the browser, so every page picks them up
   (function(){
-    var KM={'orange':'ពន្លឺថ្ងៃលិច','sky':'មេឃស្រឡះ','mint':'បៃតងស្រាល','sunny':'ថ្ងៃភ្លឺស្វាង','beach':'ឆ្នេរសមុទ្រ','mountain':'ភ្នំ'};
+    var KM={'orange':'ពន្លឺថ្ងៃលិច','garden':'សួនច្បារ','mint':'បៃតងស្រាល','sunny':'ថ្ងៃភ្លឺស្វាង','beach':'ឆ្នេរសមុទ្រ','mountain':'ភ្នំ'};
     var S=window.QP_SETTINGS,grid=document.getElementById('themeGrid');
     if(!S||!grid)return;
     grid.innerHTML=S.THEMES.map(function(t){
