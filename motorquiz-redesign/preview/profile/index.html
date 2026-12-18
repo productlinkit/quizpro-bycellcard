@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="/theme/fontello/css/quizy-flash.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="/theme/js/theme.js?v=1797499556"></script>
+<script src="/theme/js/lang.js?v=1"></script>
 <style>
   :root{
     --bg:#FEF2E8; --ink:#0C092A; --text:#212529; --muted:#6C6A7C; --line:#EFEFF2;
@@ -88,7 +90,7 @@
   .menu .right{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
   .chev{width:9px;height:14px;margin-left:10px;flex:none}
   .flag{width:18px;height:18px;border-radius:50%;object-fit:cover}
-  .dot-theme{width:14px;height:14px;border-radius:50%;border:2px solid #F9C99A;background:#FFF3E6}
+  .dot-theme{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(12,9,42,.12);flex:none}
   .switch{position:relative;width:44px;height:26px;display:inline-block}
   .switch input{opacity:0;width:0;height:0}
   .switch span{position:absolute;inset:0;border-radius:26px;background:#D5D5DB;transition:.2s;cursor:pointer}
@@ -114,10 +116,23 @@
   .actions{display:flex;gap:10px}
   .actions > *{flex:1}
   .btn-ghost{width:100%;padding:12px;border-radius:800px;border:2px solid #EEE;background:#fff;font:inherit;font-weight:700;cursor:pointer}
-  .themes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
-  .theme{display:flex;align-items:center;gap:10px;border:2px solid #EEE;border-radius:14px;padding:10px 12px;background:#fff;font:inherit;font-size:13px;cursor:pointer;text-align:left}
-  .theme i{width:22px;height:22px;border-radius:50%;flex:none}
-  .theme.sel{border-color:var(--o2);background:#FFF8F0}
+  /* Theme picker: centred sheet with wallpaper tiles */
+  .overlay.center{align-items:center;padding:16px}
+  .theme-sheet{border-radius:24px;padding:22px 16px}
+  .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;padding:4px;margin-bottom:18px}
+  .theme-opt{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);min-width:0;cursor:pointer}
+  .theme-prev{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2/3;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(12,9,42,.1)}
+  .theme-check{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--o2);font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(12,9,42,.2);opacity:0;transform:scale(.6);transition:.15s}
+  .theme-opt.on .theme-prev{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--o2)}
+  .theme-opt.on .theme-check{opacity:1;transform:none}
+  .theme-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lang-list{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;text-align:left}
+  .lang-opt{display:flex;align-items:center;gap:14px;width:100%;border:2px solid #EEE;border-radius:16px;padding:12px 14px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}
+  .lang-opt img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none}
+  .lang-opt .fa{margin-left:auto;color:var(--o2);opacity:0}
+  .lang-opt.on{border-color:var(--o2);background:#FFF8F0}
+  .lang-opt.on .fa{opacity:1}
+  .dot-theme.theme-prev{width:14px;height:14px;aspect-ratio:auto;border-radius:50%}
 
   @media (max-width:480px){ .wrap{padding:0 16px} }
 </style>
@@ -185,32 +200,32 @@
   <!-- Menu -->
   <section class="card">
     <ul class="menu">
-      <li><a href="#" data-preview-missing>
+      <li><a href="/history/">
         <span class="ico qf-icon-game"></span>
         ប្រវត្តិ
         <span class="right"><svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
 
-      <li><a href="#" data-preview-missing>
+      <li><a href="#" onclick="openSheet('lang');return false">
         <span class="ico fa fa-language"></span>
         ភាសា
-        <span class="right"><img class="flag" src="/img/flags/flag-km.png" alt="">ខ្មែរ<svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
+        <span class="right"><img class="flag" id="langFlag" src="/img/flags/flag-km.png" alt=""><span id="langName">ខ្មែរ</span><svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
 
       <li><a href="#" onclick="openSheet('theme');return false">
         <span class="ico fa fa-paint-brush"></span>
         រចនាប័ទ្ម
-        <span class="right"><span class="dot-theme"></span><span id="themeName">ពន្លឺថ្ងៃលិច</span><svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
+        <span class="right"><span class="dot-theme theme-prev" id="themeDot" data-prev="orange"></span><span id="themeName">ពន្លឺថ្ងៃលិច</span><svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
 
       <li><a href="#" onclick="return false">
         <span class="ico fa fa-volume-up"></span>
         សំឡេង
-        <span class="right"><label class="switch" onclick="event.stopPropagation()"><input type="checkbox" checked aria-label="សំឡេង"><span></span></label></span></a></li>
+        <span class="right"><label class="switch" onclick="event.stopPropagation()"><input type="checkbox" id="soundSwitch" checked aria-label="សំឡេង"><span></span></label></span></a></li>
 
-      <li><a href="#" data-preview-missing>
+      <li><a href="/terms/">
         <span class="ico qf-icon-attention"></span>
         លក្ខខណ្ឌ និងតម្រូវការ
         <span class="right"><svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
 
-      <li><a href="#" data-preview-missing>
+      <li><a href="/contact/">
         <span class="ico qf-icon-mail"></span>
         ទាក់ទងមកយើង
         <span class="right"><svg class="chev" viewBox="0 0 9 14" fill="none" stroke="#C7C7CF" stroke-width="2"><path d="M1.5 1.5 7 7l-5.5 5.5"/></svg></span></a></li>
@@ -248,19 +263,22 @@
   </div>
 </div>
 
+<!-- Language sheet -->
+<div class="overlay center" id="lang" onclick="if(event.target===this)closeSheet('lang')">
+  <div class="sheet theme-sheet">
+    <h3>ភាសា</h3>
+    <p>ជ្រើសរើសភាសា</p>
+    <div class="lang-list" id="langList"></div>
+    <button type="button" class="btn" onclick="closeSheet('lang')">រួចរាល់</button>
+  </div>
+</div>
+
 <!-- Theme sheet -->
-<div class="overlay" id="theme" onclick="if(event.target===this)closeSheet('theme')">
-  <div class="sheet">
+<div class="overlay center" id="theme" onclick="if(event.target===this)closeSheet('theme')">
+  <div class="sheet theme-sheet">
     <h3>រចនាប័ទ្ម</h3>
-    <p>ជ្រើសរើសពណ៌សម្រាប់កម្មវិធី</p>
-    <div class="themes">
-      <button type="button" class="theme sel"><i style="background:linear-gradient(135deg,#FFB547,#FF9E18)"></i><span>ពន្លឺថ្ងៃលិច</span></button>
-      <button type="button" class="theme"><i style="background:linear-gradient(135deg,#5EE7DF,#1E88E5)"></i><span>ខ្យល់សមុទ្រ</span></button>
-      <button type="button" class="theme"><i style="background:linear-gradient(135deg,#A18CD1,#6A3093)"></i><span>មេឃព្រលប់</span></button>
-      <button type="button" class="theme"><i style="background:linear-gradient(135deg,#7BE495,#1B7F4B)"></i><span>ព្រៃត្រូពិច</span></button>
-      <button type="button" class="theme"><i style="background:linear-gradient(135deg,#FBC2EB,#E86A9E)"></i><span>ផ្កាសាគូរ៉ា</span></button>
-      <button type="button" class="theme"><i style="background:linear-gradient(135deg,#2A4590,#13234F)"></i><span>មេឃពាក់កណ្តាលអធ្រាត្រ</span></button>
-    </div>
+    <p>ជ្រើសរើសផ្ទាំងរូបភាពសម្រាប់កម្មវិធី</p>
+    <div class="theme-grid" id="themeGrid"></div>
     <button type="button" class="btn" onclick="closeSheet('theme')">រួចរាល់</button>
   </div>
 </div>
@@ -268,11 +286,40 @@
 <script>
   function openSheet(id){document.getElementById(id).classList.add('show')}
   function closeSheet(id){document.getElementById(id).classList.remove('show')}
-  document.querySelectorAll('.theme').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('.theme').forEach(x=>x.classList.remove('sel'));
-    b.classList.add('sel');
-    document.getElementById('themeName').textContent=b.querySelector('span').textContent;
-  }));
+  // Theme picker: wallpapers come from theme.js and are saved in the browser, so every page picks them up
+  (function(){
+    var KM={'orange':'ពន្លឺថ្ងៃលិច','squiggle-blue':'ខ្សែកោងពណ៌ខៀវ','squiggle-retro':'ខ្សែកោងបុរាណ','green-wave':'រលកពណ៌បៃតង','birds':'សត្វស្លាប','fish':'ត្រី'};
+    var S=window.QP_SETTINGS,grid=document.getElementById('themeGrid');
+    if(!S||!grid)return;
+    grid.innerHTML=S.THEMES.map(function(t){
+      return '<button type="button" class="theme-opt" data-id="'+t.id+'"><span class="theme-prev" data-prev="'+t.id+'"><span class="theme-check fa fa-check"></span></span><span class="theme-name">'+(KM[t.id]||t.name)+'</span></button>';
+    }).join('');
+    function sync(){
+      var cur=S.getTheme();
+      grid.querySelectorAll('.theme-opt').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-id')===cur)});
+      document.getElementById('themeDot').setAttribute('data-prev',cur);
+      document.getElementById('themeName').textContent=KM[cur]||cur;
+    }
+    grid.addEventListener('click',function(e){var b=e.target.closest('.theme-opt');if(!b)return;S.setTheme(b.getAttribute('data-id'));sync()});
+    sync();
+  })();
+  // Language: three languages, shown by name in their own script; picking one saves it and reloads
+  (function(){
+    var L=window.MQLang,list=document.getElementById('langList');
+    if(!L||!list)return;
+    var cur=L.current();
+    document.getElementById('langFlag').src=cur.flag;
+    document.getElementById('langName').textContent=cur.name;
+    list.innerHTML=L.LANGS.map(function(l){return '<button type="button" class="lang-opt'+(l.code===cur.code?' on':'')+'" data-code="'+l.code+'"><img src="'+l.flag+'" alt=""><span>'+l.name+'</span><span class="fa fa-check"></span></button>'}).join('');
+    list.addEventListener('click',function(e){var b=e.target.closest('.lang-opt');if(!b)return;var c=b.getAttribute('data-code');if(c===cur.code){closeSheet('lang');return}L.set(c)});
+  })();
+  // Sound: saved in the browser; while on, buttons and links make a soft tick
+  (function(){
+    var S=window.QP_SETTINGS,sw=document.getElementById('soundSwitch');
+    if(!S||!sw)return;
+    sw.checked=S.isSoundOn();
+    sw.addEventListener('change',function(){S.setSound(sw.checked);if(sw.checked)S.tick()});
+  })();
   // Preview only: the Daily Plan runs for one day from now; pages that need the real app say so.
   (function(){
     var d=new Date(Date.now()+864e5),p=function(n){return(n<10?'0':'')+n};

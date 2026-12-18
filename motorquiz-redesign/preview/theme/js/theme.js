@@ -3,21 +3,27 @@
     function raw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
     function setRaw(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }
 
-    // The first theme is the default (orange, Sunset Glow: a light #FEF2E8 page, top and bottom); the original blue theme stays as a choice
+    // The first theme is the default (Sunset Glow, a light #FEF2E8 page); the rest are tiled wallpapers
     var THEMES = [
         { id: 'orange', name: 'Sunset Glow', bg: '#FEF2E8', top: '#FEF2E8' },
-        { id: 'blue', name: 'Ocean Breeze', bg: '#3EA9F5', top: '#1888D8' },
-        { id: 'purple', name: 'Twilight Sky', bg: '#8E6CEF', top: '#6B46E0' },
-        { id: 'green', name: 'Tropical Forest', bg: '#2DBE8C', top: '#169A6E' },
-        { id: 'pink', name: 'Cherry Blossom', bg: '#EE6FA6', top: '#D24887' },
-        { id: 'night', name: 'Midnight Sky', bg: '#1B2340', top: '#0E1428' }
+        { id: 'squiggle-blue', name: 'Blue Squiggle', bg: '#FFFFFF', top: '#1F5C7A', img: 'squiggle-blue.svg', tile: 480 },
+        { id: 'squiggle-retro', name: 'Retro Squiggle', bg: '#F5F3EA', top: '#C2662D', img: 'squiggle-retro.svg', tile: 560 },
+        { id: 'green-wave', name: 'Green Wave', bg: '#F3EBD3', top: '#3F8A3A', img: 'green-wave.svg', tile: 96 },
+        { id: 'birds', name: 'Birds', bg: '#BF5C34', top: '#A44A26', img: 'birds.svg', tile: 380 },
+        { id: 'fish', name: 'Fish', bg: '#FDF0BE', top: '#4A78B8', img: 'fish.svg', tile: 420 }
     ];
+
+    // Wallpaper: colour plus an optional vector pattern tiled at `tile` px (scale shrinks it for the picker previews)
+    function bgCss(t, scale) {
+        return 'background-color:' + t.bg + (t.img ? ';background-image:url(/theme/images/themes/' + t.img + ');background-size:' + Math.round(t.tile * (scale || 1)) + 'px' : '');
+    }
 
     // Inject per-theme variable overrides for every theme, including the default one
     var css = THEMES.map(function (t) {
         return '[data-theme="' + t.id + '"]{--qp-bg:' + t.bg + ';--qp-top:' + t.top + '}' +
-            '[data-theme="' + t.id + '"] body{background-color:' + t.bg + '}' +
-            '[data-theme="' + t.id + '"] body::before{background:linear-gradient(180deg,' + t.top + ' 0%,transparent 100%)}';
+            '[data-theme="' + t.id + '"] body{' + bgCss(t) + ';background-attachment:fixed}' +
+            '[data-theme="' + t.id + '"] body::before{background:linear-gradient(180deg,' + t.top + ' 0%,transparent 100%)}' +
+            '.theme-prev[data-prev="' + t.id + '"]{' + bgCss(t, 0.5) + '}';
     }).join('');
     var st = document.createElement('style');
     st.textContent = css;
@@ -43,11 +49,27 @@
 
     applyTheme(raw('qp_theme'));
 
+    // Tap sound: a short soft tick on buttons and links while Sound is on
+    var actx;
+    function tick() {
+        if (!isSoundOn()) return;
+        try {
+            actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+            if (actx.state === 'suspended') actx.resume();
+            var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+            o.type = 'sine'; o.frequency.setValueAtTime(760, t); o.frequency.exponentialRampToValueAtTime(520, t + 0.08);
+            g.gain.setValueAtTime(0.07, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+            o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 0.11);
+        } catch (e) {}
+    }
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a,button') && !e.target.closest('.switch')) tick(); }, true);
+
     window.QP_SETTINGS = {
         THEMES: THEMES,
         getTheme: getTheme,
         setTheme: setTheme,
         isSoundOn: isSoundOn,
-        setSound: setSound
+        setSound: setSound,
+        tick: tick
     };
 })();
