@@ -118,7 +118,7 @@
   .btn-ghost{width:100%;padding:12px;border-radius:800px;border:2px solid #EEE;background:#fff;font:inherit;font-weight:700;cursor:pointer}
   /* Theme picker: centred sheet with wallpaper tiles */
   .overlay.center{align-items:center;padding:16px}
-  .theme-sheet{border-radius:24px;padding:22px 16px}
+  .theme-sheet{border-radius:24px;padding:22px 16px;max-height:88vh;overflow-y:auto}
   .theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;padding:4px;margin-bottom:18px}
   .theme-opt{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:700;color:var(--ink);min-width:0;cursor:pointer}
   .theme-prev{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2/3;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(12,9,42,.1)}
@@ -288,7 +288,7 @@
   function closeSheet(id){document.getElementById(id).classList.remove('show')}
   // Theme picker: wallpapers come from theme.js and are saved in the browser, so every page picks them up
   (function(){
-    var KM={'orange':'ពន្លឺថ្ងៃលិច','squiggle-blue':'ខ្សែកោងពណ៌ខៀវ','squiggle-retro':'ខ្សែកោងបុរាណ','green-wave':'រលកពណ៌បៃតង','birds':'សត្វស្លាប','fish':'ត្រី'};
+    var KM={'orange':'ពន្លឺថ្ងៃលិច','sky':'មេឃស្រឡះ','mint':'បៃតងស្រាល','lavender':'ស្វាយស្រាល','rose':'ផ្កាកុលាប','sand':'ខ្សាច់','squiggle-blue':'ខ្សែកោងពណ៌ខៀវ','squiggle-retro':'ខ្សែកោងបុរាណ','green-wave':'រលកពណ៌បៃតង','birds':'សត្វស្លាប','fish':'ត្រី'};
     var S=window.QP_SETTINGS,grid=document.getElementById('themeGrid');
     if(!S||!grid)return;
     grid.innerHTML=S.THEMES.map(function(t){
