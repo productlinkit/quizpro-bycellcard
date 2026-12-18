@@ -38,11 +38,11 @@
             'html' + d + ' body,html' + d + ' body.mq-home{background:transparent}' +
             p + '{background:' + t.base + '}';
         if (t.scene) {
-            // the sky fills the page and lightens downwards; the top picture sits at the top, the landscape just above
-            // the bottom nav (about 56px of it hides behind the nav)
+            // the sky fills the page and lightens downwards; the top picture sits at the top, the landscape a little above
+            // the bottom nav so it shows over it
             out += 'html' + d + '{background:linear-gradient(180deg,' + t.sky + ' 0,' + t.base + ' 75vh) ' + t.base + ' no-repeat fixed}' +
                 'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:60vw;max-height:300px;z-index:-1;pointer-events:none;background:url(' + DIR + t.scene + ') center top/min(100%,500px) auto no-repeat;-webkit-mask-image:none;mask-image:none;filter:none}' +
-                'html' + d + ' body::after{content:"";position:fixed;left:0;right:0;bottom:56px;height:28vw;max-height:150px;z-index:-1;pointer-events:none;background:url(' + DIR + t.ground + ') center bottom/100% 100% no-repeat}' +
+                'html' + d + ' body::after{content:"";position:fixed;left:0;right:0;bottom:96px;height:30vw;max-height:160px;z-index:-1;pointer-events:none;background:url(' + DIR + t.ground + ') center bottom/100% 100% no-repeat}' +
                 p + '{background:linear-gradient(180deg,' + t.sky + ' 0,' + t.base + ' 100%)}' +
                 p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:url(' + DIR + t.scene + ') center top/100% auto no-repeat}' +
                 p + '::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:url(' + DIR + t.ground + ') center bottom/100% 100% no-repeat}';
