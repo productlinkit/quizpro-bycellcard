@@ -6,11 +6,11 @@
     // The first theme is the default (Sunset Glow, a light #FEF2E8 page); the rest are tiled wallpapers
     var THEMES = [
         { id: 'orange', name: 'Sunset Glow', bg: '#FEF2E8', top: '#FEF2E8', cover: '/img/motorquiz/home-bg.webp', coverWide: '/img/motorquiz/home-bg-wide.webp' },
-        { id: 'squiggle-blue', name: 'Blue Squiggle', bg: '#FFFFFF', top: '#1F5C7A', img: 'squiggle-blue.svg', tile: 480 },
-        { id: 'squiggle-retro', name: 'Retro Squiggle', bg: '#F5F3EA', top: '#C2662D', img: 'squiggle-retro.svg', tile: 560 },
-        { id: 'green-wave', name: 'Green Wave', bg: '#F3EBD3', top: '#3F8A3A', img: 'green-wave.svg', tile: 96 },
-        { id: 'birds', name: 'Birds', bg: '#BF5C34', top: '#A44A26', img: 'birds.svg', tile: 380 },
-        { id: 'fish', name: 'Fish', bg: '#FDF0BE', top: '#4A78B8', img: 'fish.svg', tile: 420 }
+        { id: 'squiggle-blue', name: 'Blue Squiggle', ink: '#141A3A', bg: '#FFFFFF', top: '#1F5C7A', img: 'squiggle-blue.svg', tile: 480 },
+        { id: 'squiggle-retro', name: 'Retro Squiggle', ink: '#141A3A', bg: '#F5F3EA', top: '#C2662D', img: 'squiggle-retro.svg', tile: 560 },
+        { id: 'green-wave', name: 'Green Wave', ink: '#141A3A', bg: '#F3EBD3', top: '#3F8A3A', img: 'green-wave.svg', tile: 96 },
+        { id: 'birds', name: 'Birds', ink: '#FFFFFF', halo: '#6B2610', bg: '#BF5C34', top: '#A44A26', img: 'birds.svg', tile: 380 },
+        { id: 'fish', name: 'Fish', ink: '#141A3A', bg: '#FDF0BE', top: '#4A78B8', img: 'fish.svg', tile: 420 }
     ];
 
     // Wallpaper: colour plus an optional vector pattern tiled at `tile` px (scale shrinks it for the picker previews)
@@ -19,6 +19,10 @@
         return 'background-color:' + t.bg + (t.img ? ';background-image:url(/theme/images/themes/' + t.img + ');background-size:' + Math.round(t.tile * (scale || 1)) + 'px' : '');
     }
 
+    // Text that sits straight on the wallpaper: one ink colour per theme (white on the dark Birds, navy on the light ones),
+    // with a soft halo in the wallpaper colour so it stays readable on top of the pattern
+    var ON_BG = '.page-header,.page-header-back,.mq-on-bg,.mq-lead,.mq-section-label,.mq-legal,.mq-prize-section,.mq-page-title,.mq-hl-1,.mq-hl-3,.intro,.note,.faq';
+
     // Inject per-theme variable overrides for every theme, including the default one
     var css = THEMES.map(function (t) {
         return '[data-theme="' + t.id + '"]{--qp-bg:' + t.bg + ';--qp-top:' + t.top + '}' +
@@ -26,6 +30,7 @@
             '[data-theme="' + t.id + '"] body::before{background:linear-gradient(180deg,' + t.top + ' 0%,transparent 100%)}' +
             '.theme-prev[data-prev="' + t.id + '"]{' + bgCss(t, 0.5) + '}' +
             (t.coverWide ? '@media (min-aspect-ratio:1/1){[data-theme="' + t.id + '"] body{background-image:url(' + t.coverWide + ')}}' : '') +
+            (t.ink ? ON_BG.split(',').map(function (q) { return '[data-theme="' + t.id + '"] ' + q; }).join(',') + '{color:' + t.ink + ' !important;text-shadow:0 1px 2px ' + (t.halo || t.bg) + ',0 0 8px ' + (t.halo || t.bg) + ',0 0 3px ' + (t.halo || t.bg) + '}' : '') +
             // Home paints its own full-screen art; it only keeps it on the default theme, other themes show their wallpaper
             (t.cover ? '' : '[data-theme="' + t.id + '"] body.mq-home::before{background:none !important}');
     }).join('');
