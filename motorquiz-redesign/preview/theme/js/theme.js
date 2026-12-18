@@ -3,17 +3,19 @@
     function raw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
     function setRaw(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }
 
-    // Six themes. The default (Sunset Glow) and two colour themes show the Home artwork (soft clouds) over the top
-    // part, tinted to the theme's colour and fading into white. Three are calm illustrated scenes: a sky that lightens
+    // Six themes. The default (Sunset Glow) shows the Home artwork (soft clouds) over the top part, fading into white.
+    // Two colour themes each have their own light pattern at the top (bubbles, ribbons) over a soft tint, fading into
+    // white the same way. Three are calm illustrated scenes: a sky that lightens
     // downwards, a small picture in the top corners and a low landscape just above the bottom nav, with the middle
     // left empty so the scene never competes with the content.
     //   base: page colour   deep: stronger colour for popup headers   tint: CSS filter on the clouds
+    //   top/decor: a colour theme's tint at the top and its pattern (SVG)
     //   sky/scene/ground: a scene theme's sky colour, top picture and bottom picture (SVG, so they stay sharp)
     var COVER = '/img/motorquiz/home-bg.webp', COVER_WIDE = '/img/motorquiz/home-bg-wide.webp', DIR = '/theme/images/themes/';
     var THEMES = [
         { id: 'orange', name: 'Sunset Glow', base: '#FBF6F3', deep: '#FEF2E8', tint: 'none' },
-        { id: 'sky', name: 'Sky', base: '#FFFFFF', deep: '#3A8FD6', tint: 'hue-rotate(185deg) saturate(1.9)' },
-        { id: 'mint', name: 'Mint', base: '#FFFFFF', deep: '#2FA06B', tint: 'hue-rotate(120deg) saturate(1.6)' },
+        { id: 'sky', name: 'Sky', base: '#FFFFFF', deep: '#3A8FD6', top: '#DDEFFC', decor: 'decor-sky.svg' },
+        { id: 'mint', name: 'Mint', base: '#FFFFFF', deep: '#2FA06B', top: '#DDF6EA', decor: 'decor-mint.svg' },
         { id: 'sunny', name: 'Sunny Day', base: '#F4FBFE', deep: '#3A8FD6', sky: '#D3F0FC', scene: 'scene-sunny-top.svg', ground: 'scene-sunny-ground.svg' },
         { id: 'beach', name: 'Beach', base: '#F7FCFD', deep: '#2E8FA8', sky: '#D8F2F7', scene: 'scene-beach-top.svg', ground: 'scene-beach-ground.svg' },
         { id: 'mountain', name: 'Mountain', base: '#FAF8FE', deep: '#7A5BD0', sky: '#E6DCF8', scene: 'scene-mountain-top.svg', ground: 'scene-mountain-ground.svg' }
@@ -37,7 +39,11 @@
         var out = 'html' + d + '{background:' + t.base + ';--qp-bg:' + t.base + ';--qp-top:' + t.deep + '}' +
             'html' + d + ' body,html' + d + ' body.mq-home{background:transparent}' +
             p + '{background:' + t.base + '}';
-        if (t.scene) {
+        if (t.decor) {
+            // a soft tint at the top with the theme's pattern over it, both fading into white
+            out += 'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:58vh;z-index:-1;pointer-events:none;background:url(' + DIR + t.decor + ') center top/max(100%,460px) auto no-repeat,linear-gradient(180deg,' + t.top + ',rgba(255,255,255,0));filter:none;' + FADE_DOWN + '}' +
+                p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:70%;background:url(' + DIR + t.decor + ') center top/100% auto no-repeat,linear-gradient(180deg,' + t.top + ',rgba(255,255,255,0));' + FADE_DOWN + '}';
+        } else if (t.scene) {
             // the sky fills the page and lightens downwards; the top picture sits at the top, the landscape a little above
             // the bottom nav so it shows over it
             out += 'html' + d + '{background:linear-gradient(180deg,' + t.sky + ' 0,' + t.base + ' 75vh) ' + t.base + ' no-repeat fixed}' +
