@@ -19,11 +19,11 @@
     var COVER = '/img/motorquiz/home-bg.webp', COVER_WIDE = '/img/motorquiz/home-bg-wide.webp', DIR = '/theme/images/themes/';
     var THEMES = [
         { id: 'orange', name: 'Sunset Glow', base: '#FBF6F3', deep: '#FEF2E8', tint: 'none' },
-        { id: 'garden', name: 'Garden', base: '#EAE6C3', deep: '#6F8A4F', sky: '#EAE6C3', scene: 'garden-top.svg', ground: 'garden-ground.svg', fill: '#6F8A4F', tile: true },
         { id: 'mint', name: 'Mint', base: '#FFFFFF', deep: '#2FA06B', top: '#DDF6EA', decor: 'decor-mint.svg', ground: 'decor-mint-ground.svg', fill: '#A8E5C8' },
         { id: 'desert', name: 'Desert', base: '#FBF6EE', deep: '#C98A4B', sky: '#C3E2F5', scene: 'scene-desert-top.svg', ground: 'scene-desert-ground.svg', fill: '#EDD3A6', pano: true },
         { id: 'beach', name: 'Beach', base: '#F4FAFD', deep: '#2E8FA8', sky: '#C2E3F6', scene: 'scene-beach-top.svg', ground: 'scene-beach-ground.svg', fill: '#F1DDB8', pano: true },
-        { id: 'mountain', name: 'Mountain', base: '#F5FBF6', deep: '#4F8F5A', sky: '#CBE9F6', scene: 'scene-mountain-top.svg', ground: 'scene-mountain-ground.svg', fill: '#C5E5A8', pano: true }
+        { id: 'mountain', name: 'Mountain', base: '#F5FBF6', deep: '#4F8F5A', sky: '#CBE9F6', scene: 'scene-mountain-top.svg', ground: 'scene-mountain-ground.svg', fill: '#C5E5A8', pano: true },
+        { id: 'garden', name: 'Garden', base: '#F2F0DC', deep: '#7E9A63', sky: '#F2F0DC', scene: 'garden-top.svg', ground: 'garden-ground.svg', fill: '#A3BC88', tile: true }
     ];
     var INK = '#141A3A';
 
