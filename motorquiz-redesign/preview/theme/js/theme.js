@@ -3,8 +3,8 @@
     function raw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
     function setRaw(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }
 
-    // Six themes. The default (Sunset Glow) and three colour themes show the Home artwork (soft clouds) over the top
-    // part, tinted to the theme's colour and fading into white. Two are calm illustrated scenes: a sky that lightens
+    // Six themes. The default (Sunset Glow) and two colour themes show the Home artwork (soft clouds) over the top
+    // part, tinted to the theme's colour and fading into white. Three are calm illustrated scenes: a sky that lightens
     // downwards, a small picture in the top corners and a low landscape just above the bottom nav, with the middle
     // left empty so the scene never competes with the content.
     //   base: page colour   deep: stronger colour for popup headers   tint: CSS filter on the clouds
@@ -14,9 +14,9 @@
         { id: 'orange', name: 'Sunset Glow', base: '#FBF6F3', deep: '#FEF2E8', tint: 'none' },
         { id: 'sky', name: 'Sky', base: '#FFFFFF', deep: '#3A8FD6', tint: 'hue-rotate(185deg) saturate(1.9)' },
         { id: 'mint', name: 'Mint', base: '#FFFFFF', deep: '#2FA06B', tint: 'hue-rotate(120deg) saturate(1.6)' },
-        { id: 'lavender', name: 'Lavender', base: '#FFFFFF', deep: '#7A5BD0', tint: 'hue-rotate(240deg) saturate(1.7)' },
         { id: 'sunny', name: 'Sunny Day', base: '#F4FBFE', deep: '#3A8FD6', sky: '#D3F0FC', scene: 'scene-sunny-top.svg', ground: 'scene-sunny-ground.svg' },
-        { id: 'beach', name: 'Beach', base: '#F7FCFD', deep: '#2E8FA8', sky: '#D8F2F7', scene: 'scene-beach-top.svg', ground: 'scene-beach-ground.svg' }
+        { id: 'beach', name: 'Beach', base: '#F7FCFD', deep: '#2E8FA8', sky: '#D8F2F7', scene: 'scene-beach-top.svg', ground: 'scene-beach-ground.svg' },
+        { id: 'mountain', name: 'Mountain', base: '#FAF8FE', deep: '#7A5BD0', sky: '#E6DCF8', scene: 'scene-mountain-top.svg', ground: 'scene-mountain-ground.svg' }
     ];
     var INK = '#141A3A';
 
