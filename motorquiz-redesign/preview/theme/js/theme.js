@@ -3,17 +3,19 @@
     function raw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
     function setRaw(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }
 
-    // Six themes on a white page. Three show the Home artwork (soft clouds) over the top part, tinted to the theme's
-    // colour and fading into white. Three show a light, sparse pattern at the bottom (fading upwards) under a soft
-    // tint at the top. The first theme is the default (Sunset Glow, the artwork as it is).
+    // Six themes. Three show the Home artwork (soft clouds) over the top part, tinted to the theme's colour and
+    // fading into white. Two show a light, sparse pattern at the bottom (fading upwards) under a soft tint at the top.
+    // One is a scene: a sky with the sun and clouds at the top and grass above the bottom nav. The first theme is the
+    // default (Sunset Glow, the artwork as it is).
     //   base: page colour   deep: stronger colour for popup headers   tint: CSS filter on the clouds
     //   top: tint at the top of a pattern theme   img/tile: the pattern and its tile size (px)
+    //   sky/scene/ground: a scene theme's sky colour, top picture and bottom picture
     var COVER = '/img/motorquiz/home-bg.webp', COVER_WIDE = '/img/motorquiz/home-bg-wide.webp';
     var THEMES = [
         { id: 'orange', name: 'Sunset Glow', base: '#FBF6F3', deep: '#FEF2E8', tint: 'none' },
         { id: 'sky', name: 'Sky', base: '#FFFFFF', deep: '#3A8FD6', tint: 'hue-rotate(185deg) saturate(1.9)' },
         { id: 'mint', name: 'Mint', base: '#FFFFFF', deep: '#2FA06B', tint: 'hue-rotate(120deg) saturate(1.6)' },
-        { id: 'squiggle-blue', name: 'Blue Squiggle', base: '#FFFFFF', deep: '#1F5C7A', top: '#E4F0F8', img: 'soft-squiggle-blue.svg', tile: 520 },
+        { id: 'sunny', name: 'Sunny Day', base: '#EEF9FE', deep: '#3A8FD6', sky: '#CAF0FD', scene: 'scene-sunny-top.webp', ground: 'scene-sunny-grass.webp' },
         { id: 'squiggle-retro', name: 'Retro Squiggle', base: '#FFFFFF', deep: '#C2662D', top: '#FBEBDD', img: 'soft-squiggle-retro.svg', tile: 560 },
         { id: 'birds', name: 'Birds', base: '#FFFFFF', deep: '#A44A26', top: '#FCE8DC', img: 'soft-birds.svg', tile: 460 }
     ];
@@ -41,7 +43,17 @@
         var out = 'html' + d + '{background:' + t.base + ';--qp-bg:' + t.base + ';--qp-top:' + t.deep + '}' +
             'html' + d + ' body,html' + d + ' body.mq-home{background:transparent}' +
             p + '{background:' + t.base + '}';
-        if (t.img) {
+        if (t.scene) {
+            // the sky fills the page and lightens downwards; the sun and clouds sit at the top, the grass just above
+            // the bottom nav (about 56px of it hides behind the nav)
+            var dir = '/theme/images/themes/';
+            out += 'html' + d + '{background:linear-gradient(180deg,' + t.sky + ' 0,' + t.sky + ' 35vh,' + t.base + ' 80vh) ' + t.base + ' no-repeat fixed}' +
+                'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:62vw;max-height:380px;z-index:-1;pointer-events:none;background:url(' + dir + t.scene + ') center top/min(100%,620px) auto no-repeat;-webkit-mask-image:none;mask-image:none;filter:none}' +
+                'html' + d + ' body::after{content:"";position:fixed;left:0;right:0;bottom:56px;height:28vw;max-height:180px;z-index:-1;pointer-events:none;background:url(' + dir + t.ground + ') center bottom/max(100%,640px) auto no-repeat}' +
+                p + '{background:linear-gradient(180deg,' + t.sky + ' 0,' + t.base + ' 100%)}' +
+                p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:url(' + dir + t.scene + ') center top/100% auto no-repeat}' +
+                p + '::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:url(' + dir + t.ground + ') center bottom/100% auto no-repeat}';
+        } else if (t.img) {
             out += 'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:46vh;z-index:-1;pointer-events:none;background:linear-gradient(180deg,' + t.top + ',rgba(255,255,255,0));-webkit-mask-image:none;mask-image:none;filter:none}' +
                 'html' + d + ' body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:40vh;z-index:-1;pointer-events:none;' + pattern(t, 1) + '}' +
                 p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,' + t.top + ',rgba(255,255,255,0))}' +
