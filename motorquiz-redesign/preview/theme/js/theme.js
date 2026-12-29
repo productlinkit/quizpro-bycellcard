@@ -3,71 +3,68 @@
     function raw(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
     function setRaw(key, v) { try { localStorage.setItem(key, v); } catch (e) {} }
 
-    // Calm themes: a soft page colour (with a tinted top) and, for some, one small image kept to the bottom or the side
-    // so it never sits behind the content. The first theme is the default (Sunset Glow, the Home artwork).
-    //   base: page colour   top: tint at the top   deep: stronger colour for popup headers
-    //   img/bg/tile: the pattern and its colour (accent only)   edge: 'bottom' or 'side'
+    // Six themes. The default (Sunset Glow) shows the Home artwork (soft clouds) over the top part, fading into white.
+    // The other five are calm illustrated scenes: a sky that lightens downwards with the middle left plain, a few
+    // clouds (or vines) at the top and a landscape at the bottom that fills the screen below it, so the scene never
+    // competes with the content. Garden is a flat sage page with hanging vines and rounded bushes.
+    //   base: page colour   deep: stronger colour for popup headers   tint: CSS filter on the clouds
+    //   sky/scene: a scene theme's sky colour and top picture (SVG, so it stays sharp)
+    //   ground/fill: the landscape at the bottom and its lowest colour, which fills the screen below it
+    //   tile: the top and bottom pictures repeat across the width instead of stretching (keeps round shapes round)
+    //   pano: the bottom picture is a panorama that repeats across, centred (its left and right edges meet)
+    var COVER = '/img/motorquiz/home-bg.webp', COVER_WIDE = '/img/motorquiz/home-bg-wide.webp', DIR = '/theme/images/themes/';
     var THEMES = [
-        { id: 'orange', name: 'Sunset Glow', base: '#FBF6F3', bg: '#FEF2E8', top: '#FEF2E8', deep: '#FEF2E8', cover: '/img/motorquiz/home-bg.webp', coverWide: '/img/motorquiz/home-bg-wide.webp' },
-        { id: 'sky', name: 'Sky', base: '#EEF5FB', top: '#BEDDF6', deep: '#3A8FD6' },
-        { id: 'mint', name: 'Mint', base: '#EEF8F2', top: '#BFE9D3', deep: '#2FA06B' },
-        { id: 'lavender', name: 'Lavender', base: '#F4F0FB', top: '#D9CEF5', deep: '#7A5BD0' },
-        { id: 'rose', name: 'Rose', base: '#FDF0F4', top: '#F8CAD8', deep: '#D9588A' },
-        { id: 'sand', name: 'Sand', base: '#F8F3E8', top: '#EBDDBA', deep: '#B58A3C' },
-        { id: 'squiggle-blue', name: 'Blue Squiggle', base: '#EEF4F7', top: '#CFE3EE', deep: '#1F5C7A', bg: '#FFFFFF', img: 'squiggle-blue.svg', tile: 480, edge: 'bottom' },
-        { id: 'squiggle-retro', name: 'Retro Squiggle', base: '#F7F4EC', top: '#F3DCC9', deep: '#C2662D', bg: '#F5F3EA', img: 'squiggle-retro.svg', tile: 560, edge: 'bottom' },
-        { id: 'birds', name: 'Birds', base: '#F6E6DC', top: '#F3D3C3', deep: '#A44A26', bg: '#BF5C34', img: 'birds.svg', tile: 380, edge: 'bottom' },
-        { id: 'fish', name: 'Fish', base: '#FEF6D8', top: '#FBE9A8', deep: '#4A78B8', bg: '#FDF0BE', img: 'fish.svg', tile: 420, edge: 'side' }
+        { id: 'orange', name: 'Sunset Glow', base: '#FBF6F3', deep: '#FEF2E8', tint: 'none' },
+        { id: 'ricefield', name: 'Rice Field', base: '#F6FBF0', deep: '#5E9A4E', sky: '#CBEAF6', scene: 'scene-ricefield-top.svg', ground: 'scene-ricefield-ground.svg', fill: '#BADC94', pano: true },
+        { id: 'desert', name: 'Desert', base: '#FBF6EE', deep: '#C98A4B', sky: '#C3E2F5', scene: 'scene-desert-top.svg', ground: 'scene-desert-ground.svg', fill: '#EDD3A6', pano: true },
+        { id: 'beach', name: 'Beach', base: '#F4FAFD', deep: '#2E8FA8', sky: '#C2E3F6', scene: 'scene-beach-top.svg', ground: 'scene-beach-ground.svg', fill: '#F1DDB8', pano: true },
+        { id: 'mountain', name: 'Mountain', base: '#F5FBF6', deep: '#4F8F5A', sky: '#CBE9F6', scene: 'scene-mountain-top.svg', ground: 'scene-mountain-ground.svg', fill: '#C5E5A8', pano: true },
+        { id: 'garden', name: 'Garden', base: '#F2F0DC', deep: '#7E9A63', sky: '#F2F0DC', scene: 'garden-top.svg', ground: 'garden-ground.svg', fill: '#A3BC88', tile: true }
     ];
     var INK = '#141A3A';
 
     // Text that sits straight on the page background: dark on every theme (all page colours are light)
     var ON_BG = '.page-header,.page-header-back,.mq-on-bg,.mq-lead,.mq-section-label,.mq-legal,.mq-prize-section,.mq-page-title,.mq-hl-1,.mq-hl-3,.intro,.note,.faq';
 
-    var MASK_BOTTOM = '-webkit-mask-image:linear-gradient(to top,#000 25%,transparent);mask-image:linear-gradient(to top,#000 25%,transparent)';
-    var MASK_SIDE = '-webkit-mask-image:linear-gradient(to left,#000 30%,transparent);mask-image:linear-gradient(to left,#000 30%,transparent)';
-    var MASK_SIDE_L = '-webkit-mask-image:linear-gradient(to right,#000 30%,transparent);mask-image:linear-gradient(to right,#000 30%,transparent)';
-    // The accent image: a coloured strip with the pattern on it, fading out towards the content (scale shrinks it for the previews)
-    function accent(t, sel, size, scale, left) {
-        var img = 'background-color:' + t.bg + ';background-image:url(/theme/images/themes/' + t.img + ');background-size:' + Math.round(t.tile * (scale || 1)) + 'px;';
-        var box = t.edge === 'bottom'
-            ? 'left:0;right:0;bottom:0;height:' + size[0] + ';' + MASK_BOTTOM
-            : (left ? 'top:0;bottom:0;left:0;width:' + size[1] + ';' + MASK_SIDE_L : 'top:0;bottom:0;right:0;width:' + size[1] + ';' + MASK_SIDE);
-        return sel + '{content:"";position:absolute;pointer-events:none;' + box + ';' + img + '}';
+    // Clouds: a layer over the top of the page fading out towards the white below, with a soft peach sky under the
+    // artwork so the top reads as coloured (the tint turns both into the theme's colour)
+    var FADE_DOWN = '-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)';
+    var SKY = 'linear-gradient(180deg,#FFD7B5 0,#FFE9D8 45%,rgba(255,244,236,0) 100%)';
+    function clouds(t, cover) {
+        return 'background:url(' + cover + ') center top/cover no-repeat,' + SKY + ';filter:' + t.tint + ';' + FADE_DOWN;
     }
 
+    // The layers sit at z-index -1: behind every page's content, above only the page colour.
     var css = THEMES.map(function (t) {
-        var d = '[data-theme="' + t.id + '"]', page = t.cover
-            ? 'background:' + t.base + ' url(' + t.cover + ') center top/cover fixed no-repeat'
-            : 'background:linear-gradient(180deg,' + t.top + ' 0,' + t.base + ' 42vh) ' + t.base + ' no-repeat fixed';
-        var out = 'html' + d + '{' + page + ';--qp-bg:' + t.base + ';--qp-top:' + t.deep + '}' +
-            'html' + d + ' body{background:transparent}' +
-            d + ' body::before{background:none}' +
-            (t.coverWide ? '@media (min-aspect-ratio:1/1){html' + d + '{background-image:url(' + t.coverWide + ')}}' : '') +
-            // picker preview: a small page with the same colours and accent
-            '.theme-prev[data-prev="' + t.id + '"]{background:' + (t.cover ? 'url(' + t.cover + ') center top/cover no-repeat ' + t.base : 'linear-gradient(180deg,' + t.top + ' 0,' + t.base + ' 70%) ' + t.base) + '}';
-        if (t.img) {
-            // the live page: a fixed strip behind the content (z-index -1, above only the page colour)
-            out += 'html' + d + ' body::after{' + accent(t, '', ['26vh', 'min(14vw,72px)']).slice(1, -1).replace('position:absolute', 'position:fixed;z-index:-1') + '}';
-            out += accent(t, '.theme-prev[data-prev="' + t.id + '"]::after', ['34%', '22%'], 0.5);
-            // side images always come in a pair, left and right; only the bottom image may stand alone
-            if (t.edge === 'side') {
-                out += 'html' + d + ' body::before{' + accent(t, '', ['26vh', 'min(14vw,72px)'], 1, true).slice(1, -1).replace('position:absolute', 'position:fixed;z-index:-1') + '}';
-                out += accent(t, '.theme-prev[data-prev="' + t.id + '"]::before', ['34%', '22%'], 0.5, true);
-            }
+        var d = '[data-theme="' + t.id + '"]', p = '.theme-prev[data-prev="' + t.id + '"]';
+        var out = 'html' + d + '{background:' + t.base + ';--qp-bg:' + t.base + ';--qp-top:' + t.deep + '}' +
+            'html' + d + ' body,html' + d + ' body.mq-home{background:transparent}' +
+            p + '{background:' + t.base + '}';
+        if (t.scene) {
+            // the sky fills the page and lightens downwards; the top picture sits at the top
+            out += 'html' + d + '{background:linear-gradient(180deg,' + t.sky + ' 0,' + t.base + ' 75vh) ' + t.base + ' no-repeat fixed}' +
+                'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:60vw;max-height:300px;z-index:-1;pointer-events:none;background:url(' + DIR + t.scene + ') ' + (t.tile ? 'left top/400px auto repeat-x' : 'center top/min(100%,500px) auto no-repeat') + ';-webkit-mask-image:none;mask-image:none;filter:none}' +
+                // wide screens stay minimal: the top picture sits only in the two top corners, the middle stays clear
+                '@media (min-width:768px){html' + d + ' body::before{background:url(' + DIR + t.scene + ') left top/420px auto no-repeat,url(' + DIR + t.scene + ') right top/420px auto no-repeat}}' +
+                p + '{background:linear-gradient(180deg,' + t.sky + ' 0,' + t.base + ' 100%)}' +
+                p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:url(' + DIR + t.scene + ') ' + (t.tile ? 'left top/180% auto repeat-x' : 'center top/100% auto no-repeat') + '}';
+        } else {
+            out += 'html' + d + ' body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:64vh;z-index:-1;pointer-events:none;' + clouds(t, COVER) + '}' +
+                '@media (min-aspect-ratio:1/1){html' + d + ' body::before{background-image:url(' + COVER_WIDE + '),' + SKY + '}}' +
+                p + '::before{content:"";position:absolute;left:0;right:0;top:0;height:70%;' + clouds(t, COVER) + '}';
+        }
+        if (t.ground) {
+            // the landscape sits a little above the bottom nav so it shows over it, and its lowest colour fills the
+            // screen below it (no empty band)
+            out += 'html' + d + ' body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(min(34vw,170px) + 96px);z-index:-1;pointer-events:none;background:url(' + DIR + t.ground + ') ' + (t.tile ? 'left top/auto min(34vw,170px) repeat-x' : t.pano ? 'center top/auto min(34vw,170px) repeat-x' : 'center top/100% min(34vw,170px) no-repeat') + ',linear-gradient(' + t.fill + ',' + t.fill + ') center bottom/100% 100px no-repeat}' +
+                p + '::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:url(' + DIR + t.ground + ') ' + (t.tile ? 'left bottom/auto 100% repeat-x' : t.pano ? 'center bottom/auto 100% repeat-x' : 'center bottom/100% 100% no-repeat') + '}';
         }
         if (t.id !== THEMES[0].id) {
             out += ON_BG.split(',').map(function (q) { return d + ' ' + q; }).join(',') + '{color:' + INK + ' !important}';
         }
-        // Home: the default theme keeps the artwork on the top part only, fading into the plain page
-        if (t.cover) {
-            out += d + ' body.mq-home::before{content:"";position:fixed;left:0;right:0;top:0;bottom:auto;height:64vh;z-index:0;pointer-events:none;background:url(' + t.cover + ') center top/cover no-repeat;-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent);mask-image:linear-gradient(to bottom,#000 58%,transparent)}' +
-                'html' + d + ' body.mq-home{background:transparent}' +
-                'html' + d + '{background:' + t.base + '}' +
-                '@media (min-aspect-ratio:1/1){' + d + ' body.mq-home::before{background-image:url(' + t.coverWide + ')}}';
-        }
         return out;
-    }).join('') + '.dot-theme.theme-prev::after{display:none}';
+    }).join('') +
+        '.theme-prev>*{position:relative}.dot-theme.theme-prev::before{height:100%;-webkit-mask-image:none;mask-image:none}.dot-theme.theme-prev::after{display:none}';
     var st = document.createElement('style');
     st.textContent = css;
     document.head.appendChild(st);
